@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { telechargerProjet } from '../stockage'
+import { nomFichierPdf, telechargerProjet } from '../stockage'
+import { declencherTelechargement, fabriquerPdf } from '../pdf'
 import { useTitre } from '../titre'
 import { useProjet } from '../useProjet'
 import { moteur } from '../moteur'
@@ -20,6 +21,48 @@ export default function Rapport() {
   const [hauteur, setHauteur] = useState<number | null>(null)
   // Rapport remis en page avec la version actuelle du moteur ; à défaut, celui enregistré à la fin du test.
   const html = useMemo(() => (projet ? (moteur.rendreRapport?.(projet) ?? projet.rapport_html) : undefined), [projet])
+
+  // PDF préparé en arrière-plan dès l'ouverture du rapport : au clic, il est prêt et se
+  // télécharge aussitôt. Un navigateur bloque un téléchargement lancé plus de quelques
+  // secondes après le clic, ce qui arrivait quand on fabriquait le PDF à ce moment-là.
+  const [parametres] = useSearchParams()
+  const demandeDepuisListe = parametres.get('pdf') === '1'
+  const fabrication = useRef<{ html: string; promesse: Promise<string> } | null>(null)
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null)
+  const [pdfAttente, setPdfAttente] = useState(false)
+  const [pdfErreur, setPdfErreur] = useState(false)
+  const [pdfClique, setPdfClique] = useState(false)
+  const pdfAutoFait = useRef(false)
+  useEffect(() => () => { if (pdfUrl) URL.revokeObjectURL(pdfUrl) }, [pdfUrl])
+
+  const preparerPdf = useCallback((source: string): Promise<string> => {
+    if (fabrication.current?.html === source) return fabrication.current.promesse
+    const promesse = fabriquerPdf(source).then((blob) => URL.createObjectURL(blob))
+    fabrication.current = { html: source, promesse }
+    return promesse
+  }, [])
+
+  useEffect(() => {
+    if (!html) return
+    let annule = false
+    setPdfErreur(false)
+    // Laisse d'abord la page et le rapport s'afficher, sauf si l'on vient pour le PDF.
+    const minuteur = window.setTimeout(() => {
+      preparerPdf(html).then(
+        (url) => { if (!annule) setPdfUrl(url) },
+        () => { if (!annule) setPdfErreur(true) },
+      )
+    }, demandeDepuisListe ? 0 : 1200)
+    return () => { annule = true; window.clearTimeout(minuteur) }
+  }, [html, preparerPdf, demandeDepuisListe])
+
+  // Arrivée depuis « Vos prospectives simulées » : le PDF part dès qu'il est prêt.
+  useEffect(() => {
+    if (!demandeDepuisListe || !pdfUrl || !projet || pdfAutoFait.current) return
+    pdfAutoFait.current = true
+    setPdfClique(true)
+    declencherTelechargement(pdfUrl, nomFichierPdf(projet))
+  }, [demandeDepuisListe, pdfUrl, projet])
 
   useTitre(projet ? t('rapport.pour', { organisation: projet.parametres.organisation.nom }) : t('rapport.titre'))
 
@@ -61,6 +104,28 @@ export default function Rapport() {
       observateur?.disconnect()
     }
   }, [mesurer, html])
+
+  async function telechargerLePdf() {
+    if (!projet || !html || pdfAttente) return
+    setPdfClique(true)
+    // Déjà prêt : téléchargement immédiat, dans le geste de l'utilisateur.
+    if (pdfUrl) {
+      declencherTelechargement(pdfUrl, nomFichierPdf(projet))
+      return
+    }
+    setPdfAttente(true)
+    setPdfErreur(false)
+    try {
+      const url = await preparerPdf(html)
+      setPdfUrl(url)
+      declencherTelechargement(url, nomFichierPdf(projet))
+    } catch {
+      fabrication.current = null
+      setPdfErreur(true)
+    } finally {
+      setPdfAttente(false)
+    }
+  }
 
   function imprimer() {
     try {
@@ -112,18 +177,33 @@ export default function Rapport() {
           {t('rapport.pour', { organisation: projet.parametres.organisation.nom })}
         </h1>
         <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-          <button type="button" className="btn btn-primaire" onClick={imprimer} aria-describedby="astuce-pdf">
-            {t('rapport.imprimer')}
+          <button type="button" className="btn btn-primaire" onClick={() => void telechargerLePdf()}
+            disabled={!html || pdfAttente} aria-busy={pdfAttente}>
+            {pdfAttente ? t('rapport.pdf.encours') : t('rapport.pdf')}
           </button>
-          <button type="button" className="btn btn-secondaire" onClick={() => telechargerProjet(projet)}>
-            {t('action.enregistrer')}
+          <button type="button" className="btn btn-secondaire" onClick={imprimer}>
+            {t('rapport.imprimer')}
           </button>
           <Link to="/nouveau" className="btn btn-secondaire">
             {t('action.nouveau')}
           </Link>
         </div>
-        <p id="astuce-pdf" className="mt-3 text-sm text-dark-light">
-          {t('rapport.astuce')}
+        {pdfUrl && pdfClique && (
+          <p className="mt-3 text-sm text-dark-light">
+            {t('rapport.pdf.secours')}{' '}
+            <a href={pdfUrl} download={nomFichierPdf(projet)} className="underline underline-offset-4 hover:text-ocean-dark">
+              {t('rapport.pdf.secours.lien')}
+            </a>
+          </p>
+        )}
+        {pdfErreur && pdfClique && (
+          <p role="alert" className="mt-3 text-sm text-alerte font-medium">{t('rapport.pdf.erreur')}</p>
+        )}
+        <p className="mt-3 text-sm text-dark-light">
+          {t('rapport.sauvegarde')}{' '}
+          <button type="button" className="underline underline-offset-4 hover:text-ocean-dark" onClick={() => telechargerProjet(projet)}>
+            {t('rapport.sauvegarde.lien')}
+          </button>
         </p>
         {prospectiveExploitable(projet) && (
           <section aria-labelledby="passer" className="mt-6 rounded-2xl border border-ocean/40 bg-white p-5 max-w-3xl">

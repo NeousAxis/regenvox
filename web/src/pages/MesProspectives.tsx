@@ -11,7 +11,6 @@ import {
   lireProjet,
   listerProjets,
   supprimerProjet,
-  telechargerProjet,
 } from '../stockage'
 import { enCoursAilleurs, enCoursIci } from '../execution'
 import { useTitre } from '../titre'
@@ -222,14 +221,15 @@ export default function MesProspectives() {
                       >
                         {t('tests.ouvrir')}
                       </Link>
-                      <button
-                        type="button"
-                        className="btn btn-secondaire btn-petit"
-                        onClick={() => telechargerProjet(p)}
-                        aria-label={t('tests.action.label', { action: t('tests.enregistrer'), nom })}
-                      >
-                        {t('tests.enregistrer')}
-                      </button>
+                      {p.rapport_html && (
+                        <Link
+                          to={`/simulation/${encodeURIComponent(p.id)}/rapport?pdf=1`}
+                          className="btn btn-secondaire btn-petit"
+                          aria-label={t('tests.action.label', { action: t('tests.pdf'), nom })}
+                        >
+                          {t('tests.pdf')}
+                        </Link>
+                      )}
                       <button
                         type="button"
                         className="btn btn-danger btn-petit"

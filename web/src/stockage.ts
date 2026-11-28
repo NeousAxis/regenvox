@@ -133,6 +133,10 @@ export function nomFichier(projet: Projet): string {
   return `${slug}_${date}.regenvox.json`
 }
 
+export function nomFichierPdf(projet: Projet): string {
+  return nomFichier(projet).replace(/\.regenvox\.json$/, '_rapport.pdf')
+}
+
 export function telechargerProjet(projet: Projet): void {
   const contenu = JSON.stringify(projet, null, 2)
   const blob = new Blob([contenu], { type: 'application/json' })
