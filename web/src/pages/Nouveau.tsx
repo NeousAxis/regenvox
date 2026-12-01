@@ -15,6 +15,7 @@ import type { Commune } from '../components/RechercheCommune'
 import LienAbonnement from '../components/LienAbonnement'
 import AbonnementSurPlace from '../components/AbonnementSurPlace'
 import SaisieCle, { BlocRassurance, useSaisieCle, validerCle } from '../components/SaisieCle'
+import CiblagePopulation, { CIBLAGE_VIDE, decrireCiblage, lireCiblage, validerCiblage, versCiblage, type CiblageSaisi } from '../components/CiblagePopulation'
 
 // Formulaire guidé en quatre étapes. Rien ne quitte le navigateur, sauf la clé
 // envoyée au fournisseur choisi au moment de la vérifier et de lancer le test.
@@ -39,6 +40,7 @@ interface Brouillon {
   commune: Commune | null
   canton: string
   groupes: GroupeSaisi[]
+  ciblage: CiblageSaisi
   enjeu: string
   objectif: string
   formulation: string
@@ -62,6 +64,7 @@ const BROUILLON_VIDE: Brouillon = {
   commune: null,
   canton: '',
   groupes: [],
+  ciblage: CIBLAGE_VIDE,
   enjeu: '',
   objectif: '',
   formulation: '',
@@ -79,6 +82,7 @@ function brouillonInitial(): Brouillon {
   const fusion = { ...BROUILLON_VIDE, ...b }
   if (!Array.isArray(fusion.groupes)) fusion.groupes = []
   if (!Array.isArray(fusion.formats)) fusion.formats = []
+  fusion.ciblage = lireCiblage(fusion.ciblage)
   if (typeof fusion.etape !== 'number' || fusion.etape < 1 || fusion.etape > TOTAL_ETAPES) fusion.etape = 1
   return fusion
 }
@@ -114,6 +118,15 @@ function niveauEffectif(b: Brouillon): Niveau | '' {
 
 const entier = (s: string): number | null => (/^\d+$/.test(s.trim()) ? Number(s.trim()) : null)
 
+// Territoire saisi, s'il est complet (sert aussi au comptage OFS du panel ciblé).
+function territoireSaisi(b: Brouillon): Territoire | undefined {
+  if (modePopulation(b) !== 'territoire') return undefined
+  const niveau = niveauEffectif(b)
+  if (niveau === 'commune') return b.commune ? { niveau, commune_num: b.commune.num } : undefined
+  if (niveau === 'canton') return CANTONS.some((c) => c.sigle === b.canton) ? { niveau, canton: b.canton } : undefined
+  return niveau === 'suisse' ? { niveau } : undefined
+}
+
 function validerEtape(etape: number, b: Brouillon): Erreurs {
   const e: Erreurs = {}
   if (etape === 1) {
@@ -128,6 +141,7 @@ function validerEtape(etape: number, b: Brouillon): Erreurs {
       if (!niveau) e['pop-niveau'] = 'erreur.niveau'
       if (niveau === 'commune' && !b.commune) e['commune'] = 'erreur.commune'
       if (niveau === 'canton' && !CANTONS.some((c) => c.sigle === b.canton)) e['pop-canton'] = 'erreur.canton'
+      Object.assign(e, validerCiblage(b.ciblage, territoireSaisi(b)))
     }
     if (mode === 'groupes') {
       if (b.groupes.length === 0) e['groupe-ajouter'] = 'erreur.groupes'
@@ -171,6 +185,8 @@ function construireParametres(b: Brouillon, langue: 'fr' | 'en'): ParametresTest
     if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
     else if (niveau === 'canton') p.territoire = { niveau, canton: b.canton }
     else p.territoire = { niveau: 'suisse' }
+    const ciblage = versCiblage(b.ciblage)
+    if (ciblage) p.ciblage = ciblage
   } else {
     p.groupes = b.groupes.map((g) => ({
       nom: g.nom.trim(),
@@ -508,9 +524,11 @@ export default function Nouveau() {
 
   const descriptionPopulation = (): string => {
     if (mode === 'territoire') {
-      if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})` : ''
-      if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` })
-      if (niveau === 'suisse') return t('recap.suisse')
+      const detail = decrireCiblage(b.ciblage, t)
+      const cible = detail ? `. ${t('recap.ciblage', { detail })}` : ''
+      if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})${cible}` : ''
+      if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` }) + cible
+      if (niveau === 'suisse') return t('recap.suisse') + cible
       return ''
     }
     const total = b.groupes.reduce((s, g) => s + (entier(g.effectif) ?? 0), 0)
@@ -704,6 +722,8 @@ export default function Nouveau() {
                         <MessageErreur id="pop-canton-erreur">{err('pop-canton')}</MessageErreur>
                       </div>
                     )}
+
+                    <CiblagePopulation valeur={b.ciblage} onChange={(m) => setB((x) => ({ ...x, ciblage: { ...x.ciblage, ...m } }))} territoire={territoireSaisi(b)} erreur={err} />
                   </>
                 )}
 

@@ -2,7 +2,7 @@
 // IndexedDB pour les projets, fichier .regenvox.json pour les enregistrer où l'on veut,
 // localStorage pour la clé API (seulement si l'utilisateur le demande),
 // sessionStorage pour le brouillon du formulaire.
-import type { CleApi, EtatEtape, Fournisseur, Groupe, ParametresTest, Projet, Territoire, TypeOrganisation } from './moteur'
+import type { Ciblage, CleApi, EtatEtape, Fournisseur, Groupe, ParametresTest, Projet, Territoire, TypeOrganisation } from './moteur'
 
 const NOM_BASE = 'regenvox'
 const VERSION_BASE = 2
@@ -193,6 +193,22 @@ function validerTerritoire(v: unknown): Territoire {
   return t
 }
 
+function validerCiblage(v: unknown): Ciblage {
+  if (!estObjet(v)) throw new ErreurImport('format')
+  const c: Ciblage = {}
+  if (v.age_min !== undefined) c.age_min = nombre(v.age_min)
+  if (v.age_max !== undefined) c.age_max = nombre(v.age_max)
+  if (v.nationalite === 'suisses' || v.nationalite === 'etrangers') c.nationalite = v.nationalite
+  else if (v.nationalite !== undefined) throw new ErreurImport('format')
+  if (v.sexe === 'femmes' || v.sexe === 'hommes') c.sexe = v.sexe
+  else if (v.sexe !== undefined) throw new ErreurImport('format')
+  if (v.communaute !== undefined) {
+    if (!estObjet(v.communaute)) throw new ErreurImport('format')
+    c.communaute = { nom: texte(v.communaute.nom, 200), taille: nombre(v.communaute.taille) }
+  }
+  return c
+}
+
 function validerGroupe(v: unknown): Groupe {
   if (!estObjet(v)) throw new ErreurImport('format')
   return {
@@ -226,6 +242,7 @@ function validerParametres(v: unknown): ParametresTest {
     if (!Array.isArray(v.groupes)) throw new ErreurImport('format')
     p.groupes = v.groupes.map(validerGroupe)
   }
+  if (v.ciblage !== undefined) p.ciblage = validerCiblage(v.ciblage)
   return p
 }
 

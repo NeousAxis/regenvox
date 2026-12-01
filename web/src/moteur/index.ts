@@ -10,6 +10,9 @@ export interface CleApi { fournisseur: Fournisseur; cle: string; adresse?: strin
 export interface Groupe { nom: string; effectif: number; age_min: number; age_max: number }
 export type TypeOrganisation = "commune" | "administration" | "ecole" | "entreprise" | "ong";
 export interface Territoire { niveau: "commune" | "canton" | "suisse"; commune_num?: number; canton?: string } // canton = sigle, ex. "VD"
+// Panel ciblé (territoire seulement, voir src/ciblage.ts) : tranche d'âge (mineurs dès 12 ans), nationalité, sexe,
+// communauté sans chiffre public dont l'organisation déclare la taille. Absent : 16 ans et plus, sans filtre.
+export interface Ciblage { age_min?: number; age_max?: number; nationalite?: "suisses" | "etrangers"; sexe?: "femmes" | "hommes"; communaute?: { nom: string; taille: number } }
 export interface ParametresTest {
   langue: "fr" | "en";
   organisation: { type: TypeOrganisation; nom: string };
@@ -17,6 +20,7 @@ export interface ParametresTest {
   groupes?: Groupe[];        // ecole, entreprise, ong (si membres)
   demarche: { enjeu: string; objectif: string; formulation: string; formats: string[]; horizon_mois: number };
   profondeur?: "standard" | "approfondi"; // approfondi : abonnement seulement (panel de 96, 5 ou 6 formulations)
+  ciblage?: Ciblage;         // territoire seulement
 }
 export interface Abonnement { nom: string; approfondi: boolean; periode: "mois" | "total"; plafond_usd: number; restant_usd: number; expire: string }
 export interface OffreGratuite { restant_reseau: number; budget_ok: boolean }
@@ -38,7 +42,8 @@ export interface Moteur {
   creer(p: ParametresTest): Projet; // projet initial, étapes à faire, rien n'est lancé
   executer(projet: Projet, cle: CleApi, suivi: (p: Projet) => void, signal?: AbortSignal): Promise<Projet>; // lance ou reprend ; appelle suivi à chaque changement
   verifierCle(cle: CleApi): Promise<{ ok: boolean; message?: string; modeles?: string[]; abonnement?: Abonnement; gratuit?: OffreGratuite }>; // modeles : pour « autre » ; abonnement : pour « regenvox » ; gratuit : offre ouverte et tests restants
-  rendreRapport?(projet: Projet): string | null; // rapport d'un test terminé remis en page avec la version actuelle, sans appel à l'IA
+  rendreRapport?(projet: Projet): string | null;
+  effectifCible?(t: Territoire, c: Ciblage): Promise<number | null>; // personnes qui correspondent aux critères selon l'OFS (sans la communauté) ; null si le territoire n'a pas ces effectifs // rapport d'un test terminé remis en page avec la version actuelle, sans appel à l'IA
 }
 
 import { moteurMaquette } from "./maquette";

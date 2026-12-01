@@ -7,9 +7,10 @@ import * as memoire from "./fs";
 import fournisseurs from "../../../../fournisseurs.json";
 import { ETAPES, executerTest, type Appel } from "../../../../src/pipeline";
 import { construireCas, type SourceTerritoire } from "../../../../src/plateforme";
+import { effectifCible, normaliserCiblage } from "../../../../src/ciblage";
 import { renderRapportPlateforme } from "../../../../src/rapport";
 import { appelAnthropic, appelMistral, appelOpenAI, modelesOpenAI, appelCompatible, listerModelesCompatibles, appelRelais, etatAbonnement, etatGratuit, ticketGratuit, type Requete, type ClientMistral } from "../../../../src/appels";
-import type { Moteur, Projet, ParametresTest, CleApi, Etape } from "../index";
+import type { Moteur, Projet, ParametresTest, CleApi, Etape, Territoire, Ciblage } from "../index";
 
 const RACINE = "/moteur";
 // Relais des abonnements : à côté du serveur de collecte, sauf adresse donnée à la construction.
@@ -196,6 +197,13 @@ export const moteurNavigateur: Moteur = {
     } finally {
       memoire.vider();
     }
+  },
+
+  // Panel ciblé : nombre de personnes qui correspondent aux critères selon l'OFS, montré dans le formulaire avant le lancement.
+  async effectifCible(t: Territoire, c: Ciblage) {
+    const src = await territoire({ territoire: t } as ParametresTest);
+    const s = src?.panel.structure_ages;
+    return s ? effectifCible(s, normaliserCiblage({ ...c, communaute: undefined }) ?? {}) : null;
   },
 
   async verifierCle(cle: CleApi) {
