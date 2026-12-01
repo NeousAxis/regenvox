@@ -11562,10 +11562,3602 @@
      ]
     }
    }
+  },
+  "6621": {
+   "num": 6621,
+   "nom": "Genève",
+   "canton": "GE",
+   "decoupage": "16 secteurs statistiques (OCSTAT)",
+   "etat": "état de septembre 2026",
+   "quartiers": {
+    "01": {
+     "id": "01",
+     "nom": "Cité-Centre",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Cité-Centre de la ville de Genève (sous-secteurs : Hollande, Rues-Basses-Fusterie, Rues-Basses-Longemalle, Rond-Point-de-Rive, Glacis-de-Rive, Les Tranchées, Saint-Léger, Conseil-Général, Les Bastions, Cité, Bourg-de-Four). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Cité-Centre (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 5855,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1161,
+        "part_etrangers": 0.473
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.2038,
+        "part_etrangers": 0.619
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.181,
+        "part_etrangers": 0.685
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1631,
+        "part_etrangers": 0.601
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1491,
+        "part_etrangers": 0.475
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0905,
+        "part_etrangers": 0.324
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0963,
+        "part_etrangers": 0.287
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.5278,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5131,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,05) pour retrouver la part publiée pour le secteur (52,8 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (51,3 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Cité-Centre (Genève) : 6 580 habitants (état de septembre 2026), dont 52,8 % de nationalité étrangère et 51,3 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 15,2 % de moins de 20 ans, 33,0 % de 20 à 39 ans, 35,1 % de 40 à 64 ans, 11,4 % de 65 à 79 ans, 5,2 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 3,2 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "02": {
+     "id": "02",
+     "nom": "Saint-Gervais / Chantepoulet",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Saint-Gervais / Chantepoulet de la ville de Genève (sous-secteurs : Seujet, James-FAZY, Cornavin, Dorcière, Saint-Gervais-Les Bergues, Saint-Gervais-Temple). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Saint-Gervais / Chantepoulet (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 4085,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1035,
+        "part_etrangers": 0.496
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.211,
+        "part_etrangers": 0.648
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1917,
+        "part_etrangers": 0.718
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1723,
+        "part_etrangers": 0.63
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.154,
+        "part_etrangers": 0.497
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0906,
+        "part_etrangers": 0.339
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0769,
+        "part_etrangers": 0.3
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.5602,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.4937,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,1) pour retrouver la part publiée pour le secteur (56,0 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (49,4 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Saint-Gervais / Chantepoulet (Genève) : 4 636 habitants (état de septembre 2026), dont 56,0 % de nationalité étrangère et 49,4 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 15,5 % de moins de 20 ans, 32,9 % de 20 à 39 ans, 36,9 % de 40 à 64 ans, 10,6 % de 65 à 79 ans, 4,2 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 2,3 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "03": {
+     "id": "03",
+     "nom": "Délices / Grottes",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Délices / Grottes de la ville de Genève (sous-secteurs : Les Délices, DASSIER, Prairie, Les Grottes, Les Cropettes, Montbrillant). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Délices / Grottes (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 11604,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1082,
+        "part_etrangers": 0.449
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.1924,
+        "part_etrangers": 0.587
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1868,
+        "part_etrangers": 0.651
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1748,
+        "part_etrangers": 0.571
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1581,
+        "part_etrangers": 0.45
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0933,
+        "part_etrangers": 0.307
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0863,
+        "part_etrangers": 0.272
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.5027,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5127,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,99) pour retrouver la part publiée pour le secteur (50,3 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (51,3 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Délices / Grottes (Genève) : 13 242 habitants (état de septembre 2026), dont 50,3 % de nationalité étrangère et 51,3 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 16,3 % de moins de 20 ans, 30,7 % de 20 à 39 ans, 37,3 % de 40 à 64 ans, 11,1 % de 65 à 79 ans, 4,7 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 6,4 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "04": {
+     "id": "04",
+     "nom": "Pâquis / Navigation",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Pâquis / Navigation de la ville de Genève (sous-secteurs : Pâquis-temple, Pâquis-Môle, Pâquis-Navigation, Pâquis-centre, Mont-Blanc, WILSON). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Pâquis / Navigation (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 9633,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.0973,
+        "part_etrangers": 0.541
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.2215,
+        "part_etrangers": 0.707
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.2014,
+        "part_etrangers": 0.783
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1737,
+        "part_etrangers": 0.687
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.148,
+        "part_etrangers": 0.542
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0809,
+        "part_etrangers": 0.37
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0772,
+        "part_etrangers": 0.328
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.6172,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.4971,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,2) pour retrouver la part publiée pour le secteur (61,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (49,7 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Pâquis / Navigation (Genève) : 10 728 habitants (état de septembre 2026), dont 61,7 % de nationalité étrangère et 49,7 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 13,2 % de moins de 20 ans, 35,3 % de 20 à 39 ans, 37,3 % de 40 à 64 ans, 9,9 % de 65 à 79 ans, 4,3 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 5,2 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "11": {
+     "id": "11",
+     "nom": "Champel / Roseraie",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Champel / Roseraie de la ville de Genève (sous-secteurs : La Roseraie, Hôpital, Malombré, Parc BERTRAND, Plateau-de-Champel, Miremont, Les Falaises, Les Crêts-de-Champel, Le Bout-du-Monde, Beau-Séjour, Tour-de-Champel, La Colline, Champel, Crêts-de-Champel). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Champel / Roseraie (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 16007,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1154,
+        "part_etrangers": 0.413
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.1792,
+        "part_etrangers": 0.54
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1815,
+        "part_etrangers": 0.598
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1541,
+        "part_etrangers": 0.524
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1366,
+        "part_etrangers": 0.414
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0904,
+        "part_etrangers": 0.282
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.1426,
+        "part_etrangers": 0.25
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.4498,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5396,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,91) pour retrouver la part publiée pour le secteur (45,0 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (54,0 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Champel / Roseraie (Genève) : 18 832 habitants (état de septembre 2026), dont 45,0 % de nationalité étrangère et 54,0 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 18,5 % de moins de 20 ans, 29,3 % de 20 à 39 ans, 32,3 % de 40 à 64 ans, 11,6 % de 65 à 79 ans, 8,2 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 9,2 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "12": {
+     "id": "12",
+     "nom": "La Cluse / Philosophes",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique La Cluse / Philosophes de la ville de Genève (sous-secteurs : Les Philosophes, Saint-François, Augustins, DANCET, Les Minoteries). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur La Cluse / Philosophes (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 14442,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1041,
+        "part_etrangers": 0.465
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.2396,
+        "part_etrangers": 0.608
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1819,
+        "part_etrangers": 0.674
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1644,
+        "part_etrangers": 0.591
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1425,
+        "part_etrangers": 0.467
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0895,
+        "part_etrangers": 0.318
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0781,
+        "part_etrangers": 0.282
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.5268,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5167,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,03) pour retrouver la part publiée pour le secteur (52,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (51,7 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur La Cluse / Philosophes (Genève) : 16 242 habitants (état de septembre 2026), dont 52,7 % de nationalité étrangère et 51,7 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 14,4 % de moins de 20 ans, 35,9 % de 20 à 39 ans, 34,8 % de 40 à 64 ans, 10,8 % de 65 à 79 ans, 4,1 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 7,9 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "13": {
+     "id": "13",
+     "nom": "Jonction / Plainpalais",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Jonction / Plainpalais de la ville de Genève (sous-secteurs : La Jonction, Coulouvrenière-Rois, Quai du Rhône, Les Savoises, Plaine de Plainpalais, Du-BOIS-MELLY, ANSERMET, Vélodrome, Village-Suisse, Sainte-Clotilde). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Jonction / Plainpalais (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 14262,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1202,
+        "part_etrangers": 0.45
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.2261,
+        "part_etrangers": 0.588
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1875,
+        "part_etrangers": 0.651
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.164,
+        "part_etrangers": 0.571
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1415,
+        "part_etrangers": 0.451
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0847,
+        "part_etrangers": 0.307
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0759,
+        "part_etrangers": 0.273
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.5089,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5136,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,0) pour retrouver la part publiée pour le secteur (50,9 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (51,4 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Jonction / Plainpalais (Genève) : 16 317 habitants (état de septembre 2026), dont 50,9 % de nationalité étrangère et 51,4 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 16,2 % de moins de 20 ans, 35,5 % de 20 à 39 ans, 34,2 % de 40 à 64 ans, 9,9 % de 65 à 79 ans, 4,1 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 7,9 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "14": {
+     "id": "14",
+     "nom": "Bâtie / Acacias",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Bâtie / Acacias de la ville de Genève (sous-secteurs : Saint-Georges-Bâtie, La Queue-d'Arve, La Gravière, Les Vernets, Parc des Acacias, BOISSONNAS, WYSS, Le-ROYER). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Bâtie / Acacias (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 5675,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1096,
+        "part_etrangers": 0.455
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.27,
+        "part_etrangers": 0.594
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.2159,
+        "part_etrangers": 0.658
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1595,
+        "part_etrangers": 0.577
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1142,
+        "part_etrangers": 0.456
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0737,
+        "part_etrangers": 0.311
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0573,
+        "part_etrangers": 0.276
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.5271,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5042,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,01) pour retrouver la part publiée pour le secteur (52,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (50,4 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Bâtie / Acacias (Genève) : 6 745 habitants (état de septembre 2026), dont 52,7 % de nationalité étrangère et 50,4 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 19,5 % de moins de 20 ans, 38,4 % de 20 à 39 ans, 31,0 % de 40 à 64 ans, 8,1 % de 65 à 79 ans, 2,9 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 3,3 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "21": {
+     "id": "21",
+     "nom": "Eaux-Vives / Lac",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Eaux-Vives / Lac de la ville de Genève (sous-secteurs : Pierres-du-Niton, Maison-Royale, La Grange, Frontenex, Les Allières, Tulipiers, Les Vollandes, Villereuse, Eaux-Vives-Jeu-de-l'Arc, Eaux-Vives-Vollandes, Montchoisy, Jargonnant). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Eaux-Vives / Lac (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 19354,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.092,
+        "part_etrangers": 0.434
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.2062,
+        "part_etrangers": 0.568
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.2046,
+        "part_etrangers": 0.629
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1634,
+        "part_etrangers": 0.552
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1426,
+        "part_etrangers": 0.435
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0933,
+        "part_etrangers": 0.297
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0981,
+        "part_etrangers": 0.263
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.4873,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5205,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,96) pour retrouver la part publiée pour le secteur (48,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (52,1 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Eaux-Vives / Lac (Genève) : 22 479 habitants (état de septembre 2026), dont 48,7 % de nationalité étrangère et 52,1 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 17,2 % de moins de 20 ans, 31,8 % de 20 à 39 ans, 34,5 % de 40 à 64 ans, 11,0 % de 65 à 79 ans, 5,5 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 10,9 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "22": {
+     "id": "22",
+     "nom": "Florissant / Malagnou",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Florissant / Malagnou de la ville de Genève (sous-secteurs : De-BEAUMONT, De-ROCHES, Belmont, La Grande-Boissière, La Petite-Boisière, La Florence, Eugène-PITTARD, Florissant, KRIEG, Contamines). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Florissant / Malagnou (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 13598,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1051,
+        "part_etrangers": 0.389
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.1491,
+        "part_etrangers": 0.508
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1994,
+        "part_etrangers": 0.563
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1713,
+        "part_etrangers": 0.494
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1436,
+        "part_etrangers": 0.39
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.1008,
+        "part_etrangers": 0.266
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.1308,
+        "part_etrangers": 0.236
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.4248,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5383,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,86) pour retrouver la part publiée pour le secteur (42,5 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (53,8 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Florissant / Malagnou (Genève) : 16 543 habitants (état de septembre 2026), dont 42,5 % de nationalité étrangère et 53,8 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 21,9 % de moins de 20 ans, 25,1 % de 20 à 39 ans, 34,0 % de 40 à 64 ans, 11,8 % de 65 à 79 ans, 7,2 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 8,1 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "31": {
+     "id": "31",
+     "nom": "Sécheron / Prieuré",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Sécheron / Prieuré de la ville de Genève (sous-secteurs : Sécheron, Mon-Repos, Le Prieuré, Valais). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Sécheron / Prieuré (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 5978,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1168,
+        "part_etrangers": 0.493
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.1847,
+        "part_etrangers": 0.644
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1872,
+        "part_etrangers": 0.714
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.186,
+        "part_etrangers": 0.626
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1536,
+        "part_etrangers": 0.494
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0846,
+        "part_etrangers": 0.337
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0872,
+        "part_etrangers": 0.299
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.5523,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5235,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,09) pour retrouver la part publiée pour le secteur (55,2 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (52,4 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Sécheron / Prieuré (Genève) : 6 964 habitants (état de septembre 2026), dont 55,2 % de nationalité étrangère et 52,4 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 18,2 % de moins de 20 ans, 30,3 % de 20 à 39 ans, 36,8 % de 40 à 64 ans, 9,9 % de 65 à 79 ans, 4,9 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 3,4 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "32": {
+     "id": "32",
+     "nom": "ONU / Rigot",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique ONU / Rigot de la ville de Genève (sous-secteurs : APPIA, Le Grand-Morillon, Ariana, RIGOT, La Voie-Creuse). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur ONU / Rigot (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 2837,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.2157,
+        "part_etrangers": 0.569
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.2633,
+        "part_etrangers": 0.744
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1554,
+        "part_etrangers": 0.824
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1272,
+        "part_etrangers": 0.723
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1131,
+        "part_etrangers": 0.571
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.08,
+        "part_etrangers": 0.389
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0451,
+        "part_etrangers": 0.345
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.6445,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5361,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,26) pour retrouver la part publiée pour le secteur (64,4 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (53,6 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur ONU / Rigot (Genève) : 3 229 habitants (état de septembre 2026), dont 64,4 % de nationalité étrangère et 53,6 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 15,7 % de moins de 20 ans, 46,1 % de 20 à 39 ans, 27,2 % de 40 à 64 ans, 8,9 % de 65 à 79 ans, 2,1 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 1,6 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "33": {
+     "id": "33",
+     "nom": "Grand-Pré / Vermont",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Grand-Pré / Vermont de la ville de Genève (sous-secteurs : Le Grand-Pré, CHANDIEU, Varembé, Vermont, Beaulieu). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Grand-Pré / Vermont (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 9042,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.0848,
+        "part_etrangers": 0.42
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.1761,
+        "part_etrangers": 0.548
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1945,
+        "part_etrangers": 0.607
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1723,
+        "part_etrangers": 0.533
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1501,
+        "part_etrangers": 0.421
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.1162,
+        "part_etrangers": 0.287
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.106,
+        "part_etrangers": 0.254
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.4628,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5301,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,93) pour retrouver la part publiée pour le secteur (46,3 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (53,0 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Grand-Pré / Vermont (Genève) : 10 471 habitants (état de septembre 2026), dont 46,3 % de nationalité étrangère et 53,0 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 16,5 % de moins de 20 ans, 27,9 % de 20 à 39 ans, 36,4 % de 40 à 64 ans, 13,6 % de 65 à 79 ans, 5,6 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 5,1 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "34": {
+     "id": "34",
+     "nom": "Bouchet / Moillebeau",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Bouchet / Moillebeau de la ville de Genève (sous-secteurs : Le Mervelet, Colladon, La Tourelle, De-BUDE, Les Genêts, Moillebeau, La Forêt, Le Bouchet, Les Crêts). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Bouchet / Moillebeau (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 14710,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1162,
+        "part_etrangers": 0.391
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.1377,
+        "part_etrangers": 0.511
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1859,
+        "part_etrangers": 0.566
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1785,
+        "part_etrangers": 0.496
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1426,
+        "part_etrangers": 0.392
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.1006,
+        "part_etrangers": 0.267
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.1386,
+        "part_etrangers": 0.237
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.4232,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5297,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,86) pour retrouver la part publiée pour le secteur (42,3 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (53,0 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Bouchet / Moillebeau (Genève) : 17 928 habitants (état de septembre 2026), dont 42,3 % de nationalité étrangère et 53,0 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 22,5 % de moins de 20 ans, 23,7 % de 20 à 39 ans, 34,1 % de 40 à 64 ans, 11,7 % de 65 à 79 ans, 7,9 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 8,7 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "35": {
+     "id": "35",
+     "nom": "Charmilles / Châtelaine",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Charmilles / Châtelaine de la ville de Genève (sous-secteurs : Parc-des-Sports, Les Franchises, Cité-Vieusseux, LIOTARD, Servette-Poterie, Servette-Surinam, GEISENDORF, La Dôle, Les Charmilles, La Bourgogne, SOUBEYRAN). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Charmilles / Châtelaine (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 20628,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.1091,
+        "part_etrangers": 0.43
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.1814,
+        "part_etrangers": 0.562
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.1882,
+        "part_etrangers": 0.622
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1668,
+        "part_etrangers": 0.546
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1535,
+        "part_etrangers": 0.431
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0921,
+        "part_etrangers": 0.294
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.1089,
+        "part_etrangers": 0.261
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.4755,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5217,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,95) pour retrouver la part publiée pour le secteur (47,5 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (52,2 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Charmilles / Châtelaine (Genève) : 24 242 habitants (état de septembre 2026), dont 47,5 % de nationalité étrangère et 52,2 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 19,0 % de moins de 20 ans, 28,8 % de 20 à 39 ans, 35,1 % de 40 à 64 ans, 10,9 % de 65 à 79 ans, 6,2 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 11,8 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    },
+    "36": {
+     "id": "36",
+     "nom": "Saint-Jean / Aire",
+     "ville": "Genève",
+     "ville_num": 6621,
+     "canton": "GE",
+     "description": "Secteur statistique Saint-Jean / Aire de la ville de Genève (sous-secteurs : Camille-MARTIN, Concorde, Saint-Jean-Falaises, Saint-Jean-De-GALLATIN, Campagne-MASSET, Nant-Cayla). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
+     "panel": {
+      "univers": "résidents du secteur Saint-Jean / Aire (Genève) âgés de 16 ans et plus",
+      "population_16_plus": {
+       "valeur": 8549,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)"
+      },
+      "tranches_age": [
+       {
+        "tranche": "16-24",
+        "min": 16,
+        "max": 24,
+        "part": 0.111,
+        "part_etrangers": 0.379
+       },
+       {
+        "tranche": "25-34",
+        "min": 25,
+        "max": 34,
+        "part": 0.167,
+        "part_etrangers": 0.496
+       },
+       {
+        "tranche": "35-44",
+        "min": 35,
+        "max": 44,
+        "part": 0.193,
+        "part_etrangers": 0.549
+       },
+       {
+        "tranche": "45-54",
+        "min": 45,
+        "max": 54,
+        "part": 0.1737,
+        "part_etrangers": 0.482
+       },
+       {
+        "tranche": "55-64",
+        "min": 55,
+        "max": 64,
+        "part": 0.1597,
+        "part_etrangers": 0.38
+       },
+       {
+        "tranche": "65-74",
+        "min": 65,
+        "max": 74,
+        "part": 0.0978,
+        "part_etrangers": 0.259
+       },
+       {
+        "tranche": "75+",
+        "min": 75,
+        "max": 92,
+        "part": 0.0978,
+        "part_etrangers": 0.23
+       }
+      ],
+      "source_age": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG)",
+      "part_etrangers": {
+       "valeur": 0.42,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "part_femmes": {
+       "valeur": 0.5314,
+       "source": "OCSTAT, statistique cantonale de la population par sous-secteur statistique, état de septembre 2026 (OCS_POPULATION_SSECTEUR, SITG), tous âges"
+      },
+      "agriculteurs": {
+       "part_16_plus": 0,
+       "source": "aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)",
+       "surechantillon": 0,
+       "age_min": 20,
+       "age_max": 70,
+       "part_bio": 0.25,
+       "orientation": "d'élevage et de vigne ou de vergers",
+       "part_hommes": 0.917,
+       "part_suisses": 0.833
+      },
+      "activites_actifs": [
+       {
+        "activite": "ouvrier·ère ou technicien·ne dans l'industrie",
+        "part": 0.18
+       },
+       {
+        "activite": "artisan·e ou indépendant·e du bâtiment",
+        "part": 0.1
+       },
+       {
+        "activite": "employé·e de commerce, de bureau ou d'administration",
+        "part": 0.24
+       },
+       {
+        "activite": "professionnel·le de la santé, du social ou de l'éducation",
+        "part": 0.18
+       },
+       {
+        "activite": "employé·e de la vente, de la restauration ou du transport",
+        "part": 0.12
+       },
+       {
+        "activite": "cadre ou profession libérale",
+        "part": 0.12
+       },
+       {
+        "activite": "parent au foyer ou sans emploi",
+        "part": 0.06
+       }
+      ],
+      "source_activites": "hypothèse : les professions des résidents ne sont pas publiées dans la nomenclature du panel ; répartition générique, la même pour toutes les communes, tous les cantons et la Suisse (établie pour la Suisse romande) ; reprise de la ville de Genève, aucune donnée par quartier",
+      "partis": [
+       {
+        "parti": "PS",
+        "part": 0.2303
+       },
+       {
+        "parti": "Les Vert-e-s",
+        "part": 0.1694
+       },
+       {
+        "parti": "UDC",
+        "part": 0.1351
+       },
+       {
+        "parti": "PLR",
+        "part": 0.1322
+       },
+       {
+        "parti": "MCG",
+        "part": 0.1145
+       },
+       {
+        "parti": "Vert'libéraux",
+        "part": 0.0631
+       },
+       {
+        "parti": "Le Centre",
+        "part": 0.0598
+       },
+       {
+        "parti": "un petit parti local",
+        "part": 0.0595
+       },
+       {
+        "parti": "POP ou solidaritéS",
+        "part": 0.036
+       }
+      ],
+      "source_partis": "OFS, élections au Conseil national 2023, force des partis à Genève (partis à 0,5 % et plus, renormalisés) ; résultats de la ville entière, aucun résultat publié par quartier",
+      "lieux_de_vie": [
+       {
+        "lieu": "centre-ville ou quartier d'immeubles",
+        "part": 0.6
+       },
+       {
+        "lieu": "quartier résidentiel ou de villas",
+        "part": 0.35
+       },
+       {
+        "lieu": "hameau ou zone agricole",
+        "part": 0.05
+       }
+      ],
+      "hypotheses": [
+       "Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), 205 424 habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS (211 152 à fin 2025).",
+       "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,84) pour retrouver la part publiée pour le secteur (42,0 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+       "Part de femmes : part publiée pour le secteur, tous âges confondus (53,1 %).",
+       "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
+       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
+       "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
+       "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
+       "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
+      ]
+     },
+     "contexte_factuel": [
+      "Secteur Saint-Jean / Aire (Genève) : 10 246 habitants (état de septembre 2026), dont 42,0 % de nationalité étrangère et 53,1 % de femmes (OCSTAT).",
+      "Âges dans le secteur : 20,4 % de moins de 20 ans, 27,4 % de 20 à 39 ans, 35,9 % de 40 à 64 ans, 10,9 % de 65 à 79 ans, 5,4 % de 80 ans et plus (même source).",
+      "Ville de Genève : 205 424 habitants selon la même source ; le secteur en compte 5,0 %.",
+      "Élections au Conseil national 2023 : premier parti à Genève, PS (22,9 %) (OFS)."
+     ],
+     "sources": [
+      {
+       "label": "OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, état de septembre 2026, couche OCS_POPULATION_SSECTEUR du SITG",
+       "url": "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+      },
+      {
+       "label": "OCSTAT : méthodologie de la statistique cantonale de la population",
+       "url": "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+      },
+      {
+       "label": "OFS, STATPOP 2025 : population résidante permanente selon la commune, le canton, la nationalité, le sexe et l'âge (px-x-0102010000_101)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0102010000_101/px-x-0102010000_101.px"
+      },
+      {
+       "label": "OFS, relevé des structures agricoles 2025 : exploitations, emplois et surface agricole utile par commune, canton et Suisse (px-x-0702000000_104)",
+       "url": "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-0702000000_104/px-x-0702000000_104.px"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : force des partis par commune, canton et Suisse",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json"
+      },
+      {
+       "label": "OFS, élections au Conseil national 2023 : métadonnées (noms des partis)",
+       "url": "https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : état au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date=27-10-2026"
+      },
+      {
+       "label": "OFS, répertoire officiel des communes de Suisse : mutations du 23.10.2023 au 27.10.2026",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/mutations?startPeriod=23-10-2023&endPeriod=27-10-2026&includeTerritoryExchange=false"
+      },
+      {
+       "label": "OFS, niveaux géographiques de la Suisse : district, typologie des communes 2020, typologie urbain-rural 2020, région linguistique",
+       "url": "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=27-10-2026&labelLanguages=fr"
+      }
+     ]
+    }
+   }
   }
  },
  "non_retenues": {
-  "Berne": "Statistik Stadt Bern publie la population par Stadtteil selon l'origine et le sexe en tableaux PDF seulement (T 01.04.040) : pas de fichier lisible par machine.",
-  "Genève": "L'OCSTAT découpe la ville en 16 secteurs et 101 sous-secteurs statistiques, mais aucun tableau récent par âge et origine à ce niveau n'a été trouvé."
+  "Berne": "Statistik Stadt Bern publie la population par Stadtteil selon l'origine et le sexe en tableaux PDF seulement (T 01.04.040) : pas de fichier lisible par machine."
  }
 }

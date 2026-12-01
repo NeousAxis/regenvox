@@ -7,13 +7,16 @@
 #     détaillée de la commune (OFS STATPOP 2025).
 #   Zurich : Ville de Zurich, Bevölkerungsamt, population par quartier, âge, sexe et origine (BEV390OD3903), année 2025 :
 #     tranches et parts calculées directement, sans estimation.
+#   Genève : OCSTAT, statistique cantonale de la population par sous-secteur statistique (couche OCS_POPULATION_SSECTEUR
+#     du SITG), regroupée par secteur statistique de la Ville de Genève : âge, sexe et origine. Tranches exactes ; part
+#     d'étrangers par tranche estimée (seul le total des étrangers est publié par sous-secteur).
 # Ce qui n'est pas publié par quartier (vote au Conseil national 2023, activités, lieux de vie) est repris de la ville
 # (data/communes_ch.json) et déclaré dans les hypothèses du panel. Aucun chiffre n'est inventé.
-# Berne et Genève ne sont pas retenues : voir NON_RETENUES plus bas.
+# Berne n'est pas retenue : voir NON_RETENUES plus bas.
 # Usage : python3 -I scripts/build_quartiers_ch.py <dossier des téléchargements> <racine du moteur>
 # Les fichiers absents du dossier sont téléchargés ; ceux déjà présents sont relus tels quels (reconstruction hors ligne).
 # Les fichiers téléchargés sont des données : ils ne sont jamais exécutés ni interprétés comme des instructions.
-import csv, datetime, html, itertools, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
+import csv, datetime, html, itertools, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 
 if len(sys.argv) != 3:
@@ -40,10 +43,21 @@ ZH_PAGE = "https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_alter
 ZH_CSV = ZH_PAGE + "/download/BEV390OD3903.csv"
 ZH_YEAR = "2025"
 
+GE_NUM = 6621
+GE_SERVICE = "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
+GE_QUERY = GE_SERVICE + f"/query?where=NO_COMMUNE%3D{GE_NUM}&outFields=*&returnGeometry=false&f=json"
+GE_METHODE = "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
+# Noms des 16 secteurs statistiques de la Ville de Genève, accentués ; vérifiés contre les noms en capitales de la couche.
+GE_SECTEURS = {
+    "01": "Cité-Centre", "02": "Saint-Gervais / Chantepoulet", "03": "Délices / Grottes", "04": "Pâquis / Navigation",
+    "11": "Champel / Roseraie", "12": "La Cluse / Philosophes", "13": "Jonction / Plainpalais", "14": "Bâtie / Acacias",
+    "21": "Eaux-Vives / Lac", "22": "Florissant / Malagnou", "31": "Sécheron / Prieuré", "32": "ONU / Rigot",
+    "33": "Grand-Pré / Vermont", "34": "Bouchet / Moillebeau", "35": "Charmilles / Châtelaine", "36": "Saint-Jean / Aire",
+}
+
 # Vérifié le 01.12.2026 : pas de tableau officiel lisible par machine donnant, par quartier, l'âge et la part d'étrangers.
 NON_RETENUES = {
     "Berne": "Statistik Stadt Bern publie la population par Stadtteil selon l'origine et le sexe en tableaux PDF seulement (T 01.04.040) : pas de fichier lisible par machine.",
-    "Genève": "L'OCSTAT découpe la ville en 16 secteurs et 101 sous-secteurs statistiques, mais aucun tableau récent par âge et origine à ce niveau n'a été trouvé.",
 }
 
 
@@ -133,6 +147,46 @@ def r4(x):
 
 def nom_espace(s):
     return re.sub(r"\s*/\s*", " / ", s.strip())
+
+
+# Groupes du panel (0-15 compris pour le calage de la part d'étrangers) -> tranches d'âge qui les composent.
+AGREGATS = [("0-15", [(0, 15)]), ("16-24", [(16, 19), (20, 24)]), ("25-34", [(25, 34)]), ("35-44", [(35, 39), (40, 44)]), ("45-54", [(45, 54)]),
+            ("55-64", [(55, 64)]), ("65-74", [(65, 74)]), ("75+", [(75, 79), (80, 200)])]
+
+
+def statpop_ages(numero):
+    """Structure par âge détaillée d'une commune (OFS STATPOP 2025, population résidante permanente), par nationalité."""
+    q = {"query": [
+        {"code": "Jahr", "selection": {"filter": "item", "values": [POP_YEAR]}},
+        {"code": "Kanton (-) / Bezirk (>>) / Gemeinde (......)", "selection": {"filter": "item", "values": [str(numero)]}},
+        {"code": "Bevölkerungstyp", "selection": {"filter": "item", "values": ["1"]}},
+        {"code": "Staatsangehörigkeit (Kategorie)", "selection": {"filter": "item", "values": ["1", "2"]}},
+        {"code": "Geschlecht", "selection": {"filter": "item", "values": ["-99999"]}},
+        {"code": "Alter", "selection": {"filter": "item", "values": [str(a) for a in range(0, 101)]}},
+    ], "response": {"format": "json-stat2"}}
+    out = {}  # (âge, "Suisse" | "Étranger") -> effectif
+    for k, v in jsonstat(fetch(f"statpop_{POP_YEAR}_{numero}_ages.json", POP_URL, q)):
+        out[(int(k[5].split()[0]), k[3])] = v or 0
+    assert {n for _, n in out} == {"Suisse", "Étranger"} and len(out) == 202
+    return out
+
+
+def effectif(sp, a0, a1, nat=None):
+    return sum(v for (a, n), v in sp.items() if a0 <= a <= a1 and (nat is None or n == nat))
+
+
+def parts_etrangers_commune(sp):
+    return {g: sum(effectif(sp, a0, a1, "Étranger") for a0, a1 in m) / sum(effectif(sp, a0, a1) for a0, a1 in m) for g, m in AGREGATS}
+
+
+def caler_etrangers(n_ag, f_commune, etrangers, nom):
+    """Part d'étrangers par groupe d'âge : celle de la commune, multipliée par un même facteur qui redonne le nombre publié
+    d'étrangers du quartier (tous âges)."""
+    facteur = etrangers / sum(n_ag[g] * f_commune[g] for g in n_ag)
+    f_q = {g: f_commune[g] * facteur for g in n_ag}
+    assert all(0 <= v <= 1 for v in f_q.values()), (nom, f_q)
+    assert abs(sum(n_ag[g] * f_q[g] for g in n_ag) - etrangers) < 1e-6
+    return facteur, f_q
 
 
 communes = json.load(open(os.path.join(ROOT, "data", "communes_ch.json"), encoding="utf-8"))
@@ -227,36 +281,19 @@ for c, (n, _) in ls.items():
     if c >= 100:
         secteurs.setdefault(c // 100, []).append(nom_espace(n))
 
-# Structure par âge détaillée de la commune (OFS STATPOP 2025, population résidante permanente), par nationalité.
-q = {"query": [
-    {"code": "Jahr", "selection": {"filter": "item", "values": [POP_YEAR]}},
-    {"code": "Kanton (-) / Bezirk (>>) / Gemeinde (......)", "selection": {"filter": "item", "values": [str(LSNE_NUM)]}},
-    {"code": "Bevölkerungstyp", "selection": {"filter": "item", "values": ["1"]}},
-    {"code": "Staatsangehörigkeit (Kategorie)", "selection": {"filter": "item", "values": ["1", "2"]}},
-    {"code": "Geschlecht", "selection": {"filter": "item", "values": ["-99999"]}},
-    {"code": "Alter", "selection": {"filter": "item", "values": [str(a) for a in range(0, 101)]}},
-], "response": {"format": "json-stat2"}}
-statpop = {}  # (âge, "Suisse" | "Étranger") -> effectif
-for k, v in jsonstat(fetch(f"statpop_{POP_YEAR}_{LSNE_NUM}_ages.json", POP_URL, q)):
-    statpop[(int(k[5].split()[0]), k[3])] = v or 0
-assert {n for _, n in statpop} == {"Suisse", "Étranger"} and len(statpop) == 202
-STATPOP_LSNE = sum(statpop.values())
+statpop_lsne = statpop_ages(LSNE_NUM)
+STATPOP_LSNE = sum(statpop_lsne.values())
 
 
 def commune(a0, a1, nat=None):
-    return sum(v for (a, n), v in statpop.items() if a0 <= a <= a1 and (nat is None or n == nat))
+    return effectif(statpop_lsne, a0, a1, nat)
 
 
 # Morceaux : (min, max, grand groupe publié du quartier) ; ils couvrent tous les âges.
 MORCEAUX = [(0, 15, "0-19"), (16, 19, "0-19"), (20, 24, "20-39"), (25, 34, "20-39"), (35, 39, "20-39"), (40, 44, "40-64"),
             (45, 54, "40-64"), (55, 64, "40-64"), (65, 74, "65-79"), (75, 79, "65-79"), (80, 200, "80+")]
 GROUPE = {g: (a0, a1) for g, a0, a1 in LSNE_GROUPES}
-# Groupes du panel (0-15 compris pour le calage de la part d'étrangers) -> morceaux qui les composent.
-AGREGATS = [("0-15", [(0, 15)]), ("16-24", [(16, 19), (20, 24)]), ("25-34", [(25, 34)]), ("35-44", [(35, 39), (40, 44)]), ("45-54", [(45, 54)]),
-            ("55-64", [(55, 64)]), ("65-74", [(65, 74)]), ("75+", [(75, 79), (80, 200)])]
-etr_commune = {g: sum(commune(a0, a1, "Étranger") for a0, a1 in m) for g, m in AGREGATS}
-tot_commune = {g: sum(commune(a0, a1) for a0, a1 in m) for g, m in AGREGATS}
-f_commune = {g: etr_commune[g] / tot_commune[g] for g in tot_commune}
+f_commune = parts_etrangers_commune(statpop_lsne)
 
 qs_lsne = {}
 for c in codes_q:
@@ -279,11 +316,7 @@ for c in codes_q:
         assert abs(sum(v for (a0, a1), v in est.items() if GROUPE[g][0] <= a0 <= GROUPE[g][1]) - grands[g]) < 1e-6
     n_ag = {g: sum(est[x] for x in m) for g, m in AGREGATS}
     assert abs(sum(n_ag.values()) - total) < 1e-6
-    # Part d'étrangers par tranche : celle de la commune, multipliée par un facteur qui redonne la part publiée du quartier.
-    facteur = (etrangers / total) / (sum(n_ag[g] * f_commune[g] for g in n_ag) / total)
-    f_q = {g: f_commune[g] * facteur for g in n_ag}
-    assert all(0 <= v <= 1 for v in f_q.values()), (nom, f_q)
-    assert abs(sum(n_ag[g] * f_q[g] for g in n_ag) - etrangers) < 1e-6
+    facteur, f_q = caler_etrangers(n_ag, f_commune, etrangers, nom)
     n16 = total - n_ag["0-15"]
     tranches = [{"tranche": t, "min": a0, "max": a1, "part": round(n_ag[t] / n16, 4), "part_etrangers": round(f_q[t], 3)} for t, a0, a1 in TRANCHES]
     nb_men, men1, taille = num(m["B"]), num(m["C"]), m["I"]
@@ -361,6 +394,80 @@ villes[str(ZH_NUM)] = {
     "decoupage": "34 quartiers statistiques (Ville de Zurich)",
     "etat": f"année {ZH_YEAR}",
     "quartiers": qs_zh,
+}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Genève
+ge_c, ge_p = ville(GE_NUM)
+with open(fetch(f"geneve_ocs_population_ssecteur_{GE_NUM}.json", GE_QUERY), encoding="utf-8") as f:
+    couche = json.load(f)
+assert not couche.get("exceededTransferLimit"), "réponse tronquée"
+ss = [x["attributes"] for x in couche["features"]]
+dates = {x["DATE_REF"] for x in ss}
+assert len(dates) == 1, dates
+GE_DATE = dates.pop()  # « MM-AAAA »
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+GE_ETAT = f"état de {MOIS[int(GE_DATE[:2]) - 1]} {GE_DATE[3:]}"
+AGES_GE = {f"AGE_{a:02d}": (a, a) for a in range(20)} | {f"AGE_{a}_{a + 4}": (a, a + 4) for a in range(20, 100, 5)} | {"AGE_100_PLUS": (100, 200)}
+
+
+def sans_accent(t):
+    return re.sub(r"[\s/-]+", " ", "".join(ch for ch in unicodedata.normalize("NFD", t) if unicodedata.category(ch) != "Mn").upper())
+
+
+par_secteur = {}
+for x in ss:
+    assert set(AGES_GE) <= set(x), "colonnes d'âge inattendues"
+    assert x["POP"] == x["POP_CH"] + x["POP_ETR"] == x["POP_HOMMES"] + x["POP_FEMMES"] == sum(x[k] for k in AGES_GE), x["SSECTEUR_7"]
+    assert GE_SECTEURS[x["SECTEUR"]] and sans_accent(GE_SECTEURS[x["SECTEUR"]]) == sans_accent(x["NOM_SECTEUR"]), x["NOM_SECTEUR"]
+    par_secteur.setdefault(x["SECTEUR"], []).append(x)
+assert sorted(par_secteur) == sorted(GE_SECTEURS), sorted(par_secteur)
+TOTAL_GE = sum(x["POP"] for x in ss)
+statpop_ge = statpop_ages(GE_NUM)
+f_commune_ge = parts_etrangers_commune(statpop_ge)
+qs_ge = {}
+for code, lst in sorted(par_secteur.items()):
+    nom = GE_SECTEURS[code]
+    tot = lambda champ: sum(x[champ] for x in lst)
+    total, etrangers, femmes = tot("POP"), tot("POP_ETR"), tot("POP_FEMMES")
+
+    def age(a0, a1):
+        # Les colonnes publiées (âge simple jusqu'à 19 ans, puis par 5 ans) tombent exactement sur les bornes des tranches.
+        cols = [k for k, (b0, b1) in AGES_GE.items() if a0 <= b0 and b1 <= a1]
+        assert sum(AGES_GE[k][1] - AGES_GE[k][0] + 1 for k in cols if k != "AGE_100_PLUS") == min(a1, 99) - a0 + 1 or a1 == 200
+        return sum(tot(k) for k in cols)
+
+    n_ag = {g: sum(age(a0, a1) for a0, a1 in m) for g, m in AGREGATS}
+    assert sum(n_ag.values()) == total, nom
+    facteur, f_q = caler_etrangers(n_ag, f_commune_ge, etrangers, nom)
+    n16 = total - n_ag["0-15"]
+    tranches = [{"tranche": t, "min": a0, "max": a1, "part": round(n_ag[t] / n16, 4), "part_etrangers": round(f_q[t], 3)} for t, a0, a1 in TRANCHES]
+    src = f"OCSTAT, statistique cantonale de la population par sous-secteur statistique, {GE_ETAT} (OCS_POPULATION_SSECTEUR, SITG)"
+    contexte = [
+        f"Secteur {nom} ({ge_c['nom']}) : {milliers(total)} habitants ({GE_ETAT}), dont {pct(etrangers / total)} % de nationalité étrangère et {pct(femmes / total)} % de femmes (OCSTAT).",
+        f"Âges dans le secteur : {pct(age(0, 19) / total)} % de moins de 20 ans, {pct(age(20, 39) / total)} % de 20 à 39 ans, {pct(age(40, 64) / total)} % de 40 à 64 ans, {pct(age(65, 79) / total)} % de 65 à 79 ans, {pct(age(80, 200) / total)} % de 80 ans et plus (même source).",
+        f"Ville de {ge_c['nom']} : {milliers(TOTAL_GE)} habitants selon la même source ; le secteur en compte {pct(total / TOTAL_GE)} %.",
+    ]
+    sources = [
+        {"label": f"OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, {GE_ETAT}, couche OCS_POPULATION_SSECTEUR du SITG", "url": GE_SERVICE},
+        {"label": "OCSTAT : méthodologie de la statistique cantonale de la population", "url": GE_METHODE},
+    ]
+    hyp = [
+        f"Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), {milliers(TOTAL_GE)} habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS ({milliers(sum(statpop_ge.values()))} à fin 2025).",
+        f"Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur ({str(round(facteur, 2)).replace('.', ',')}) pour retrouver la part publiée pour le secteur ({pct(etrangers / total)} %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+        f"Part de femmes : part publiée pour le secteur, tous âges confondus ({pct(femmes / total)} %).",
+    ]
+    detail = f"sous-secteurs : {', '.join(x['NOM_SSECTEUR'] for x in sorted(lst, key=lambda x: x['SSECTEUR_7']))}"
+    e = entree(ge_c, ge_p, code, nom, detail, tranches, n16, etrangers / total, src + ", tous âges", femmes / total, src + ", tous âges", src, contexte, sources, hyp)
+    e["description"] = e["description"].replace(f"Quartier statistique {nom} de la ville", f"Secteur statistique {nom} de la ville")
+    e["panel"]["univers"] = f"résidents du secteur {nom} ({ge_c['nom']}) âgés de 16 ans et plus"
+    qs_ge[code] = e
+
+villes[str(GE_NUM)] = {
+    "num": GE_NUM, "nom": ge_c["nom"], "canton": ge_c["canton"],
+    "decoupage": "16 secteurs statistiques (OCSTAT)",
+    "etat": GE_ETAT,
+    "quartiers": qs_ge,
 }
 
 out = {"genere_le": datetime.date.today().isoformat(), "villes": villes, "non_retenues": NON_RETENUES}
