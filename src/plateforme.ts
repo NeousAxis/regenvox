@@ -3,6 +3,7 @@
 import type { CaseFile } from "./requests.js";
 import type { PanelSpec, GroupeSpec } from "./demographe.js";
 import { mots, type TypeOrganisation } from "./vocabulaire.js";
+import { normaliserCiblage, panelCible, type Ciblage, type PanelCible, type StructureAges } from "./ciblage.js";
 
 export interface ParametresPlateforme {
   organisation: { type: TypeOrganisation; nom: string };
@@ -11,11 +12,13 @@ export interface ParametresPlateforme {
   demarche: { enjeu: string; objectif: string; formulation: string; formats: string[]; horizon_mois: number };
   // Test approfondi (abonnement) : panel deux fois plus grand et plus de formulations. Absent : test standard.
   profondeur?: "standard" | "approfondi";
+  // Panel ciblé (territoire seulement) : tranche d'âge, nationalité, sexe, communauté déclarée. Absent : 16 ans et plus.
+  ciblage?: Ciblage;
 }
 
 // Entrée de data/communes_ch.json (commune, canton ou Suisse) ou de data/quartiers_ch.json (quartier : ville renseignée).
 export interface SourceTerritoire {
-  panel: PanelSpec;
+  panel: PanelSpec & { structure_ages?: StructureAges };
   cible: { nom: string; canton: string; pays: string; description: string; ville?: string };
   contexte_factuel: string[];
   sources?: { label: string; url: string }[];
@@ -46,6 +49,7 @@ export function construireCas(id: string, p: ParametresPlateforme, territoire: S
   let contexte: string[];
   let agricole = false;
   let sources = territoire?.sources ?? [];
+  let cible_panel: PanelCible | null = null;
   if (p.groupes?.length) {
     const gs = p.groupes.map((g) => ({ ...g, nom: nettoie(g.nom) }));
     const total = gs.reduce((s, g) => s + g.effectif, 0);
@@ -74,13 +78,23 @@ export function construireCas(id: string, p: ParametresPlateforme, territoire: S
     const niveau = p.territoire.niveau;
     cible = { type: niveau, nom: territoire.cible.nom, canton: territoire.cible.canton, pays: "CH", description: territoire.cible.description, ...(territoire.cible.ville ? { ville: territoire.cible.ville } : {}) };
     contexte = territoire.contexte_factuel;
-    const ag = territoire.panel.agriculteurs;
+    // Effectifs par âge, nationalité et sexe : utiles au seul panel ciblé, jamais copiés dans le panel par défaut.
+    const { structure_ages: _structure, ...base0 } = territoire.panel;
+    let base: PanelSpec = base0;
+    const ciblage = normaliserCiblage(p.ciblage);
+    if (ciblage) {
+      const r = panelCible(territoire.panel, ciblage, { N, organisation: org.nom });
+      base = r.panel;
+      contexte = [...contexte, r.contexte];
+      cible_panel = r.info;
+    }
+    const ag = base.agriculteurs;
     const proportionnel = Math.round(ag.part_16_plus * N);
     agricole = ag.part_16_plus > 0 && demarcheAgricole(d);
     panel = {
-      ...territoire.panel,
+      ...base,
       agriculteurs: { ...ag, surechantillon: agricole ? Math.max(proportionnel, Math.round((SURECHANTILLON_AGRICOLE * N) / TAILLE_PANEL)) : proportionnel },
-      hypotheses: agricole ? [...territoire.panel.hypotheses, "La démarche touche l'agriculture (d'après les mots de l'enjeu, de l'objectif ou de la formulation) : les agriculteurs sont suréchantillonnés pour que leur avis puisse être lu à part."] : territoire.panel.hypotheses,
+      hypotheses: agricole ? [...base.hypotheses, "La démarche touche l'agriculture (d'après les mots de l'enjeu, de l'objectif ou de la formulation) : les agriculteurs sont suréchantillonnés pour que leur avis puisse être lu à part."] : base.hypotheses,
     };
   }
   const cas: CaseFile = {
@@ -99,6 +113,7 @@ export function construireCas(id: string, p: ParametresPlateforme, territoire: S
     sources,
     ...(agricole ? { acteurs_cles: { groupe: "agriculteurs", activite_regex: "agricult" } } : {}),
     ...(approfondi ? { angles_voulus: ANGLES_APPROFONDI } : {}),
+    ...(cible_panel ? { panel_cible: cible_panel } : {}),
   };
   const m = mots(cas);
   const objectif = nettoie(d.objectif).replace(/[.!?]+$/, "");

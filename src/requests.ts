@@ -1,5 +1,6 @@
 // Construction des messages « user » de chaque agent à partir de l'état du run.
 import type { FormulateurOut, PersonaOut, PersonaSkeleton, SociologueOut, ContradicteurOut, GardienOut, FacilitateurOut } from "./schemas.js";
+import type { PanelCible } from "./ciblage.js";
 
 export interface CaseFile {
   id: string;
@@ -24,6 +25,8 @@ export interface CaseFile {
   // Test approfondi (abonnement) : nombre de formulations demandé au Formulateur. Absent : 3 ou 4.
   angles_voulus?: { min: number; max: number };
   sources?: { label: string; url: string }[];
+  // Panel ciblé (src/ciblage.ts) : population visée, provenance des chiffres, avertissement de fiabilité.
+  panel_cible?: PanelCible;
 }
 
 export function userFormulateur(c: CaseFile) {
@@ -58,6 +61,8 @@ export function userPersona(c: CaseFile, s: PersonaSkeleton, f: FormulateurOut) 
     `- lieu de vie dans la commune : ${s.lieu_de_vie}`,
     `- sensibilité politique : ${s.parti_proche ? "proche de " + s.parti_proche : "non renseignée"}`,
     `- électeur ou électrice au niveau fédéral : ${s.electeur ? "oui" : "non"}`,
+    ...(s.mineur ? [`- moins de 18 ans : tu vas à l'école ou tu es en formation et tu vis chez tes parents ou l'un d'eux ; tu n'as ni droit de vote ni parti, et tu parles comme un·e jeune de ton âge, avec tes propres préoccupations`] : []),
+    ...(c.panel_cible?.communaute ? [`- appartenance : tu fais partie de la communauté « ${c.panel_cible.communaute.nom} ». C'est une part de qui tu es, pas tout : ton avis dépend aussi de ton âge, de ton activité, de ta famille et de tes convictions. Ne joue pas un cliché.`] : []),
     ``,
     `Tu vis à ${c.cible.nom} (${c.cible.canton}). ${c.cible.description}`,
     `Faits publics sur la commune :`,
@@ -119,7 +124,7 @@ export function userNiveau(c: CaseFile, f: FormulateurOut, population: number) {
   return [
     `Qui lance la démarche : ${c.organisation?.nom ?? c.cible.nom}.`,
     `Population concernée : ${c.cible.description}`,
-    `Effectif concerné : ${population} personnes${c.cible.type === "organisation" ? "" : " de 16 ans et plus"}.`,
+    `Effectif concerné : ${population} personnes${c.panel_cible ? ` (population ciblée : ${c.panel_cible.libelle})` : c.cible.type === "organisation" ? "" : " de 16 ans et plus"}.`,
     `Faits publics sur la commune :`,
     ...c.contexte_factuel.map((x) => "- " + x),
     ``,
@@ -289,7 +294,7 @@ ${f.angles.map((a) => `${a.id}. ${a.formulation}`).join("\n")}
 ${metrics.controle ? `0. Angle témoin, à ne jamais recommander : ${metrics.controle.formulation}` : ""}
 Métriques calculées par angle (resonance 0-10 = accueil initial ; soutien = part qui soutient la démarche à horizon, après propagation ; coporteurs = part qui soutient ET viendrait agir concrètement ; resistance = part d'opposition active ; participation = intentions de donner son avis en ligne ou de venir en atelier ; acteurs_cles = mêmes indicateurs pour les agriculteurs) :
 ${JSON.stringify(metrics.angles.map((a: any) => ({ angle_id: a.angle_id, ...a.metrics })), null, 1)}
-${metrics.mobilisation ? `Mobilisation par format (probabilités déclarées de participer réellement, moyennes pondérées, converties en habitants de 16 ans et plus) : ${JSON.stringify(metrics.mobilisation.angles.map((a: any) => ({ angle_id: a.angle_id, formats: a.formats, effet_invitation: a.effet_invitation, agriculteurs: a.acteurs_cles })))} ; format préféré : ${JSON.stringify(metrics.mobilisation.formats_preferes)}` : ""}
+${metrics.mobilisation ? `Mobilisation par format (probabilités déclarées de participer réellement, moyennes pondérées, ${c.panel_cible ? "converties en personnes de la population ciblée" : "converties en habitants de 16 ans et plus"}) : ${JSON.stringify(metrics.mobilisation.angles.map((a: any) => ({ angle_id: a.angle_id, formats: a.formats, effet_invitation: a.effet_invitation, agriculteurs: a.acteurs_cles })))} ; format préféré : ${JSON.stringify(metrics.mobilisation.formats_preferes)}` : ""}
 ${[metrics.controle, metrics.controle_objectif].filter(Boolean).map((t: any) => `Angle témoin (${t.pourquoi}) : « ${t.formulation} » : ${JSON.stringify(t.metrics)}`).join("\n")}
 Réactions des ${ps.length} personas du panel :
 ${JSON.stringify(compactPersonas(ps, skels))}`;

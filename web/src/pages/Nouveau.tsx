@@ -17,6 +17,7 @@ import type { QuartierChoisi } from '../components/ChoixQuartier'
 import LienAbonnement from '../components/LienAbonnement'
 import AbonnementSurPlace from '../components/AbonnementSurPlace'
 import SaisieCle, { BlocRassurance, clePerso, useSaisieCle, validerCle } from '../components/SaisieCle'
+import CiblagePopulation, { CIBLAGE_VIDE, decrireCiblage, lireCiblage, validerCiblage, versCiblage, type CiblageSaisi } from '../components/CiblagePopulation'
 import ImportDecidim from '../components/ImportDecidim'
 import type { OrigineCommune } from '../components/ImportDecidim'
 import { validerLienDecidim } from '../../../src/decidim'
@@ -47,6 +48,7 @@ interface Brouillon {
   quartier: QuartierChoisi | null // facultatif : un quartier de la commune, si sa ville publie des chiffres par quartier
   canton: string
   groupes: GroupeSaisi[]
+  ciblage: CiblageSaisi
   enjeu: string
   objectif: string
   formulation: string
@@ -72,6 +74,7 @@ const BROUILLON_VIDE: Brouillon = {
   quartier: null,
   canton: '',
   groupes: [],
+  ciblage: CIBLAGE_VIDE,
   enjeu: '',
   objectif: '',
   formulation: '',
@@ -90,6 +93,7 @@ function brouillonInitial(): Brouillon {
   const fusion = { ...BROUILLON_VIDE, ...b }
   if (!Array.isArray(fusion.groupes)) fusion.groupes = []
   if (!Array.isArray(fusion.formats)) fusion.formats = []
+  fusion.ciblage = lireCiblage(fusion.ciblage)
   fusion.decidim = validerLienDecidim(fusion.decidim) ?? null
   const q = fusion.quartier as unknown
   if (!(typeof q === 'object' && q !== null && typeof (q as QuartierChoisi).id === 'string' && typeof (q as QuartierChoisi).nom === 'string')) fusion.quartier = null
@@ -128,6 +132,18 @@ function niveauEffectif(b: Brouillon): Niveau | '' {
 
 const entier = (s: string): number | null => (/^\d+$/.test(s.trim()) ? Number(s.trim()) : null)
 
+// Panel ciblé : commune, canton ou Suisse ; pas un quartier (aucun effectif OFS par âge, nationalité et sexe).
+const ciblagePossible = (b: Brouillon) => modePopulation(b) === 'territoire' && !b.quartier
+
+// Territoire saisi, s'il est complet (sert au comptage OFS du panel ciblé).
+function territoireSaisi(b: Brouillon): Territoire | undefined {
+  if (!ciblagePossible(b)) return undefined
+  const niveau = niveauEffectif(b)
+  if (niveau === 'commune') return b.commune ? { niveau, commune_num: b.commune.num } : undefined
+  if (niveau === 'canton') return CANTONS.some((c) => c.sigle === b.canton) ? { niveau, canton: b.canton } : undefined
+  return niveau === 'suisse' ? { niveau } : undefined
+}
+
 function validerEtape(etape: number, b: Brouillon): Erreurs {
   const e: Erreurs = {}
   if (etape === 1) {
@@ -142,6 +158,7 @@ function validerEtape(etape: number, b: Brouillon): Erreurs {
       if (!niveau) e['pop-niveau'] = 'erreur.niveau'
       if (niveau === 'commune' && !b.commune) e['commune'] = 'erreur.commune'
       if (niveau === 'canton' && !CANTONS.some((c) => c.sigle === b.canton)) e['pop-canton'] = 'erreur.canton'
+      if (ciblagePossible(b)) Object.assign(e, validerCiblage(b.ciblage, territoireSaisi(b)))
     }
     if (mode === 'groupes') {
       if (b.groupes.length === 0) e['groupe-ajouter'] = 'erreur.groupes'
@@ -186,6 +203,8 @@ function construireParametres(b: Brouillon, langue: 'fr' | 'en'): ParametresTest
     else if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
     else if (niveau === 'canton') p.territoire = { niveau, canton: b.canton }
     else p.territoire = { niveau: 'suisse' }
+    const ciblage = ciblagePossible(b) ? versCiblage(b.ciblage) : undefined
+    if (ciblage) p.ciblage = ciblage
   } else {
     p.groupes = b.groupes.map((g) => ({
       nom: g.nom.trim(),
@@ -563,10 +582,12 @@ export default function Nouveau() {
 
   const descriptionPopulation = (): string => {
     if (mode === 'territoire') {
+      const detail = b.quartier ? '' : decrireCiblage(b.ciblage, t)
+      const cible = detail ? `. ${t('recap.ciblage', { detail })}` : ''
       if (niveau === 'commune' && b.commune && b.quartier) return t('recap.quartier', { quartier: b.quartier.nom, ville: b.commune.nom, canton: b.commune.canton })
-      if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})` : ''
-      if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` })
-      if (niveau === 'suisse') return t('recap.suisse')
+      if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})${cible}` : ''
+      if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` }) + cible
+      if (niveau === 'suisse') return t('recap.suisse') + cible
       return ''
     }
     const total = b.groupes.reduce((s, g) => s + (entier(g.effectif) ?? 0), 0)
@@ -772,6 +793,8 @@ export default function Nouveau() {
                         <MessageErreur id="pop-canton-erreur">{err('pop-canton')}</MessageErreur>
                       </div>
                     )}
+
+                    {ciblagePossible(b) && <CiblagePopulation valeur={b.ciblage} onChange={(m) => setB((x) => ({ ...x, ciblage: { ...x.ciblage, ...m } }))} territoire={territoireSaisi(b)} erreur={err} />}
                   </>
                 )}
 

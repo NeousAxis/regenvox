@@ -59,7 +59,9 @@ export type Lieu = 'village' | 'ville' | 'quartier' | 'canton' | 'suisse' | 'eco
 export function lieuDe(p: Projet): Lieu {
   const t = p.parametres.territoire
   if (t?.niveau === 'commune') {
-    const adultes = lire<{ population_16_plus?: { valeur: number } }>(p, `cases/${p.id}/panel.json`)?.population_16_plus?.valeur ?? 0
+    // Panel ciblé : la taille du lieu reste celle de tout le territoire, pas celle de la population ciblée.
+    const sp = lire<{ population_16_plus?: { valeur: number }; ciblage?: { population_territoire_16_plus: number } }>(p, `cases/${p.id}/panel.json`)
+    const adultes = sp?.ciblage?.population_territoire_16_plus ?? sp?.population_16_plus?.valeur ?? 0
     return adultes >= 8500 ? 'ville' : 'village'
   }
   if (t?.niveau === 'quartier') return 'quartier'
