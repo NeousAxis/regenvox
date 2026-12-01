@@ -38,7 +38,7 @@ const etapesInitiales = (): Etape[] => ETAPES.map((e) => ({ cle: e.cle, libelle:
 async function clientAppel(cle: CleApi, projet?: string): Promise<Appel> {
   if (cle.fournisseur === "regenvox") return async (r: Requete) => appelRelais(SERVEUR_IA, { code: cle.cle }, r);
   if (cle.fournisseur === "gratuit") {
-    if (!projet) throw new Error("La simulation gratuite sert à tester une démarche : pour cette action, utilisez un code d'abonnement.");
+    if (!projet) throw new Error("La simulation gratuite sert à tester une démarche : pour cette action, utilisez un code d'abonnement ou votre propre clé API.");
     const ticket = await ticketGratuit(SERVEUR_IA, projet);
     return async (r: Requete) => {
       try {
@@ -144,7 +144,8 @@ export const moteurNavigateur: Moteur = {
     const caseId = pr.id;
     const runId = pr.id;
     try {
-      if (pr.parametres.profondeur === "approfondi" && cle.fournisseur !== "regenvox") throw new Error("La simulation approfondie demande un abonnement RegenVox : choisissez « Abonnement RegenVox » et saisissez votre code.");
+      // Simulation approfondie : abonnement RegenVox ou clé API personnelle, jamais la simulation gratuite.
+      if (pr.parametres.profondeur === "approfondi" && cle.fournisseur === "gratuit") throw new Error("La simulation approfondie demande un abonnement RegenVox ou votre propre clé API.");
       if (!memoire.existsSync(`${RACINE}/cases/${caseId}/case.json`)) {
         const [src, ref] = await Promise.all([territoire(pr.parametres), lire<SourceTerritoire>("donnees/suisse.json.gz")]);
         const graine = 20261027 + Math.floor(Math.random() * 1e6);
@@ -240,11 +241,11 @@ function messageErreur(e: any): string {
   if (relais === "ferme") return "Les abonnements ne sont pas ouverts sur ce serveur pour le moment.";
   if (relais === "cle_serveur") return "Le service RegenVox est momentanément indisponible : réessayez plus tard, votre simulation reprendra où elle s'est arrêté.";
   // Test gratuit : chaque refus propose l'abonnement.
-  if (relais === "gratuit_ferme") return "La simulation gratuite n'est pas proposée pour le moment : utilisez un code d'abonnement.";
-  if (relais === "gratuit_budget") return "Les simulations gratuites de ce mois sont épuisées : utilisez un code d'abonnement.";
-  if (relais === "gratuit_epuise") return "Les simulations gratuites du jour ont été utilisées depuis votre réseau : réessayez demain, ou utilisez un code d'abonnement.";
-  if (relais === "gratuit_occupe") return "Plusieurs simulations gratuites sont en cours en ce moment : réessayez dans quelques minutes, ou utilisez un code d'abonnement.";
-  if (relais === "plafond_gratuit") return "Cette simulation gratuite a atteint sa limite de coût : pour la terminer, reprenez-la avec un code d'abonnement.";
+  if (relais === "gratuit_ferme") return "La simulation gratuite n'est pas proposée pour le moment : utilisez un code d'abonnement ou votre propre clé API.";
+  if (relais === "gratuit_budget") return "Les simulations gratuites de ce mois sont épuisées : utilisez un code d'abonnement ou votre propre clé API.";
+  if (relais === "gratuit_epuise") return "Les simulations gratuites du jour ont été utilisées depuis votre réseau : réessayez demain, ou utilisez un code d'abonnement ou votre propre clé API.";
+  if (relais === "gratuit_occupe") return "Plusieurs simulations gratuites sont en cours en ce moment : réessayez dans quelques minutes, ou utilisez un code d'abonnement ou votre propre clé API.";
+  if (relais === "plafond_gratuit") return "Cette simulation gratuite a atteint sa limite de coût : pour la terminer, reprenez-la avec un code d'abonnement ou votre propre clé API.";
   if (relais === "ticket") return "Cette simulation gratuite a expiré : reprenez-la pour en ouvrir une nouvelle.";
   const statut = e?.status ?? e?.statusCode;
   if (statut === 401 || statut === 403) return "Clé refusée par le fournisseur : vérifiez qu'elle est correcte et active.";
