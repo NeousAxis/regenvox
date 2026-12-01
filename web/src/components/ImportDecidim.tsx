@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { TranslationKey } from '../i18n/translations'
-import { ErreurDecidim, communeDepuisNom, lireDemarche } from '../../../src/decidim'
+import { ErreurDecidim, communeDepuisNom, lireDemarche, quartierDepuisPerimetre } from '../../../src/decidim'
 import type { DemarcheDecidim, LienDecidim } from '../../../src/decidim'
 import type { Commune } from './RechercheCommune'
+import { chargerQuartiers } from './ChoixQuartier'
+import type { QuartierChoisi } from './ChoixQuartier'
 import { Aide, MessageErreur, decritPar } from './Champ'
 
 // Partir d'une démarche publiée sur Decidim : l'adresse collée (ou reçue par le lien profond /nouveau?decidim=…)
@@ -37,14 +39,14 @@ export default function ImportDecidim({
   lien: LienDecidim | null
   adresseInitiale?: string | null
   visible: boolean
-  onImport: (r: DemarcheDecidim, commune: Commune | null, origine: OrigineCommune) => void
+  onImport: (r: DemarcheDecidim, commune: Commune | null, origine: OrigineCommune, quartier: QuartierChoisi | null) => void
   onRetirer: () => void
 }) {
   const { t, lang } = useLanguage()
   const [adresse, setAdresse] = useState(adresseInitiale ?? '')
   const [encours, setEncours] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
-  const [resultat, setResultat] = useState<{ commune: Commune | null; origine: OrigineCommune } | null>(null)
+  const [resultat, setResultat] = useState<{ commune: Commune | null; origine: OrigineCommune; quartier: QuartierChoisi | null } | null>(null)
   const lance = useRef(false)
 
   async function importer(texte: string) {
@@ -64,8 +66,14 @@ export default function ImportDecidim({
         commune = communeDepuisNom(r.organisation, liste)
         origine = commune ? 'nom' : null
       }
-      setResultat({ commune, origine })
-      onImport(r, commune, origine)
+      // Démarche limitée à un quartier sur Decidim : le panel vise ce quartier si sa ville publie des chiffres par quartier.
+      let quartier: QuartierChoisi | null = null
+      if (commune && r.perimetre) {
+        const ville = (await chargerQuartiers().catch(() => [])).find((v) => v.num === commune!.num)
+        quartier = ville ? quartierDepuisPerimetre(r.perimetre, ville.quartiers) : null
+      }
+      setResultat({ commune, origine, quartier })
+      onImport(r, commune, origine, quartier)
     } catch (e) {
       setErreur(messageErreurDecidim(e, t))
     } finally {
@@ -111,9 +119,11 @@ export default function ImportDecidim({
           </p>
           {resultat && (
             <p className="text-dark-light">
-              {resultat.commune
-                ? t(resultat.origine === 'instance' ? 'decidim.import.commune' : 'decidim.import.communeNom', { commune: `${resultat.commune.nom} (${resultat.commune.canton})` })
-                : t('decidim.import.sansCommune')}
+              {resultat.commune && resultat.quartier
+                ? t('decidim.import.quartier', { quartier: resultat.quartier.nom, commune: `${resultat.commune.nom} (${resultat.commune.canton})` })
+                : resultat.commune
+                  ? t(resultat.origine === 'instance' ? 'decidim.import.commune' : 'decidim.import.communeNom', { commune: `${resultat.commune.nom} (${resultat.commune.canton})` })
+                  : t('decidim.import.sansCommune')}
             </p>
           )}
           <p className="text-dark-light">{t('decidim.import.relire')}</p>

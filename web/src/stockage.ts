@@ -187,10 +187,12 @@ function nombre(v: unknown): number {
 function validerTerritoire(v: unknown): Territoire {
   if (!estObjet(v)) throw new ErreurImport('format')
   const niveau = v.niveau
-  if (niveau !== 'commune' && niveau !== 'canton' && niveau !== 'suisse') throw new ErreurImport('format')
+  if (niveau !== 'commune' && niveau !== 'canton' && niveau !== 'suisse' && niveau !== 'quartier') throw new ErreurImport('format')
   const t: Territoire = { niveau }
   if (v.commune_num !== undefined) t.commune_num = nombre(v.commune_num)
   if (v.canton !== undefined) t.canton = texte(v.canton, 10)
+  if (v.quartier !== undefined) t.quartier = texte(v.quartier, 20)
+  if (niveau === 'quartier' && (t.commune_num === undefined || !t.quartier)) throw new ErreurImport('format')
   return t
 }
 

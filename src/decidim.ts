@@ -218,12 +218,13 @@ const texteDe = (v: unknown, langue: string) => texteSimple(typeof v === "string
 // Champs d'un espace (processus ou assemblée), sans ceux que la plateforme refuse.
 const TEXTES_ESPACE = ["subtitle", "shortDescription", "description", "participatoryScope", "target", "purposeOfAction"];
 const champsEspace = (sans: Set<string>, dates: boolean) =>
-  ["id", "slug", `title ${T}`, ...TEXTES_ESPACE.filter((c) => !sans.has(c)).map((c) => `${c} ${T}`), ...(dates ? ["startDate", "endDate"].filter((c) => !sans.has(c)) : [])].join(" ");
+  ["id", "slug", `title ${T}`, ...TEXTES_ESPACE.filter((c) => !sans.has(c)).map((c) => `${c} ${T}`), ...(dates ? ["startDate", "endDate"].filter((c) => !sans.has(c)) : []), ...(sans.has("scope") ? [] : [`scope { name ${T} }`])].join(" ");
 
 export interface DemarcheDecidim {
   lien: LienDecidim;
   organisation: string | null; // nom proposé pour l'organisation
   commune_num: number | null; // commune servie par la plateforme, si elle est connue
+  perimetre: string | null; // périmètre (« scope ») de la démarche sur Decidim, souvent un quartier
   champs: { enjeu: string; objectif: string; formulation: string };
 }
 
@@ -302,6 +303,7 @@ export async function lireDemarche(texte: string, langue: string, f: Requeteur =
     },
     organisation: connue?.organisation ?? (nomPlateforme || null),
     commune_num: connue?.commune_num ?? null,
+    perimetre: texteDe(espace.scope?.name, langue) || null,
     champs,
   };
 }
@@ -367,6 +369,15 @@ export function communeDepuisNom<C extends { num: number; nom: string }>(nom: st
     return n.length >= 4 && texte.includes(` ${n} `);
   });
   return trouvees.length === 1 ? trouvees[0] : null;
+}
+
+// Quartier statistique dont le nom correspond au périmètre Decidim (« Sous-Gare/Ouchy » et « Sous-Gare / Ouchy »).
+export function quartierDepuisPerimetre<Q extends { id: string; nom: string }>(perimetre: string | null, quartiers: Q[]): Q | null {
+  if (!perimetre) return null;
+  const cle = (s: string) => sansAccents(s).replace(/[^a-z0-9]+/g, " ").trim();
+  const p = cle(perimetre);
+  const trouves = quartiers.filter((q) => cle(q.nom) === p);
+  return trouves.length === 1 ? trouves[0] : null;
 }
 
 // ---------- Contrôle d'un lien relu depuis un fichier ou le stockage ----------

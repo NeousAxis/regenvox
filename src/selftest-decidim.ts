@@ -10,6 +10,7 @@ import {
   joindreTitre,
   lireDemarche,
   lireParticipation,
+  quartierDepuisPerimetre,
   sectionDecidim,
   texteSimple,
   titreProposition,
@@ -94,6 +95,13 @@ assert.equal(communeDepuisNom("Renens participe", index)?.num, 5591);
 assert.equal(communeDepuisNom("Genève et Lausanne ensemble", index), null);
 assert.equal(communeDepuisNom("Canton de Vaud", index), null);
 
+// Périmètre Decidim et quartiers statistiques
+const quartiersLausanne = [{ id: "1", nom: "Centre" }, { id: "6", nom: "Sous-Gare / Ouchy" }, { id: "16", nom: "Bossons / Blécherette" }];
+assert.equal(quartierDepuisPerimetre("Sous-Gare/Ouchy", quartiersLausanne)?.id, "6");
+assert.equal(quartierDepuisPerimetre("Bossons/Blecherette", quartiersLausanne)?.id, "16");
+assert.equal(quartierDepuisPerimetre("Ville entière", quartiersLausanne), null);
+assert.equal(quartierDepuisPerimetre(null, quartiersLausanne), null);
+
 // Requêtes adaptées : une plateforme sans introspection, sans « metrics », avec des noms traduits (comme Zurich).
 const appels: string[] = [];
 const faux = async (_url: string, init: RequestInit): Promise<Response> => {
@@ -117,6 +125,7 @@ assert.equal(zh.commune_num, 261);
 assert.equal(zh.organisation, "Stadt Zürich");
 assert.deepEqual(zh.champs, { enjeu: "Das Klimaforum ist eine Plattform.", objectif: "Die Stadt Zürich will bis 2040 klimaneutral werden.", formulation: "Klimaforum Zürich : Gemeinsam Netto Null 2040!" });
 assert.deepEqual(zh.lien.espace, { type: "ParticipatoryProcess", id: "5", slug: "klimaforumzuerich", titre: "Klimaforum Zürich" });
+assert.equal(zh.perimetre, null);
 const rz = await lireParticipation(zh.lien, faux);
 assert.deepEqual(rz.mesures, { participants: 3, meetings: 2 });
 assert.equal(rz.source, "stats");

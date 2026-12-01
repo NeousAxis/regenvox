@@ -6,17 +6,17 @@ import { mots, type TypeOrganisation } from "./vocabulaire.js";
 
 export interface ParametresPlateforme {
   organisation: { type: TypeOrganisation; nom: string };
-  territoire?: { niveau: "commune" | "canton" | "suisse"; commune_num?: number; canton?: string };
+  territoire?: { niveau: "commune" | "canton" | "suisse" | "quartier"; commune_num?: number; canton?: string; quartier?: string };
   groupes?: GroupeSpec[];
   demarche: { enjeu: string; objectif: string; formulation: string; formats: string[]; horizon_mois: number };
   // Test approfondi (abonnement) : panel deux fois plus grand et plus de formulations. Absent : test standard.
   profondeur?: "standard" | "approfondi";
 }
 
-// Entrée de data/communes_ch.json (commune, canton ou Suisse).
+// Entrée de data/communes_ch.json (commune, canton ou Suisse) ou de data/quartiers_ch.json (quartier : ville renseignée).
 export interface SourceTerritoire {
   panel: PanelSpec;
-  cible: { nom: string; canton: string; pays: string; description: string };
+  cible: { nom: string; canton: string; pays: string; description: string; ville?: string };
   contexte_factuel: string[];
   sources?: { label: string; url: string }[];
 }
@@ -72,7 +72,7 @@ export function construireCas(id: string, p: ParametresPlateforme, territoire: S
   } else {
     if (!territoire || !p.territoire) throw new Error("Territoire manquant.");
     const niveau = p.territoire.niveau;
-    cible = { type: niveau, nom: territoire.cible.nom, canton: territoire.cible.canton, pays: "CH", description: territoire.cible.description };
+    cible = { type: niveau, nom: territoire.cible.nom, canton: territoire.cible.canton, pays: "CH", description: territoire.cible.description, ...(territoire.cible.ville ? { ville: territoire.cible.ville } : {}) };
     contexte = territoire.contexte_factuel;
     const ag = territoire.panel.agriculteurs;
     const proportionnel = Math.round(ag.part_16_plus * N);

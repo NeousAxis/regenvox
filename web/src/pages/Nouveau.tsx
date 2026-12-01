@@ -12,17 +12,21 @@ import { useTitre } from '../titre'
 import { Aide, MessageErreur, decritPar } from '../components/Champ'
 import RechercheCommune from '../components/RechercheCommune'
 import type { Commune } from '../components/RechercheCommune'
+import ChoixQuartier from '../components/ChoixQuartier'
+import type { QuartierChoisi } from '../components/ChoixQuartier'
 import LienAbonnement from '../components/LienAbonnement'
 import AbonnementSurPlace from '../components/AbonnementSurPlace'
 import SaisieCle, { BlocRassurance, clePerso, useSaisieCle, validerCle } from '../components/SaisieCle'
 import ImportDecidim from '../components/ImportDecidim'
+import type { OrigineCommune } from '../components/ImportDecidim'
 import { validerLienDecidim } from '../../../src/decidim'
 import type { DemarcheDecidim, LienDecidim } from '../../../src/decidim'
 
 // Formulaire guidé en quatre étapes. Rien ne quitte le navigateur, sauf la clé
 // envoyée au fournisseur choisi au moment de la vérifier et de lancer le test.
 
-type Niveau = Territoire['niveau']
+// Le quartier n'est pas un niveau à choisir : il se choisit après la commune (ChoixQuartier).
+type Niveau = Exclude<Territoire['niveau'], 'quartier'>
 type PublicOng = '' | 'territoire' | 'membres'
 
 interface GroupeSaisi {
@@ -40,6 +44,7 @@ interface Brouillon {
   publicOng: PublicOng
   niveau: Niveau | ''
   commune: Commune | null
+  quartier: QuartierChoisi | null // facultatif : un quartier de la commune, si sa ville publie des chiffres par quartier
   canton: string
   groupes: GroupeSaisi[]
   enjeu: string
@@ -64,6 +69,7 @@ const BROUILLON_VIDE: Brouillon = {
   publicOng: '',
   niveau: '',
   commune: null,
+  quartier: null,
   canton: '',
   groupes: [],
   enjeu: '',
@@ -85,6 +91,8 @@ function brouillonInitial(): Brouillon {
   if (!Array.isArray(fusion.groupes)) fusion.groupes = []
   if (!Array.isArray(fusion.formats)) fusion.formats = []
   fusion.decidim = validerLienDecidim(fusion.decidim) ?? null
+  const q = fusion.quartier as unknown
+  if (!(typeof q === 'object' && q !== null && typeof (q as QuartierChoisi).id === 'string' && typeof (q as QuartierChoisi).nom === 'string')) fusion.quartier = null
   if (typeof fusion.etape !== 'number' || fusion.etape < 1 || fusion.etape > TOTAL_ETAPES) fusion.etape = 1
   return fusion
 }
@@ -174,7 +182,8 @@ function construireParametres(b: Brouillon, langue: 'fr' | 'en'): ParametresTest
   }
   if (modePopulation(b) === 'territoire') {
     const niveau = niveauEffectif(b) as Niveau
-    if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
+    if (niveau === 'commune' && b.quartier) p.territoire = { niveau: 'quartier', commune_num: b.commune?.num, quartier: b.quartier.id }
+    else if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
     else if (niveau === 'canton') p.territoire = { niveau, canton: b.canton }
     else p.territoire = { niveau: 'suisse' }
   } else {
@@ -405,7 +414,7 @@ export default function Nouveau() {
   const erreursCleVisibles = montrerErreursCle ? erreursCle : {}
 
   // Démarche lue sur Decidim : enjeu, objectif et formulation repris de la page publique ; commune de la plateforme.
-  function importerDecidim(r: DemarcheDecidim, commune: Commune | null) {
+  function importerDecidim(r: DemarcheDecidim, commune: Commune | null, _origine: OrigineCommune, quartier: QuartierChoisi | null) {
     setB((x) => {
       const s: Brouillon = {
         ...x,
@@ -417,10 +426,10 @@ export default function Nouveau() {
       if (!x.nom.trim() && r.organisation) s.nom = r.organisation.slice(0, 200)
       if (commune) {
         if (!x.type) s.type = 'commune'
-        if (s.type === 'commune') s.commune = commune
-        if (s.type === 'ong' && x.publicOng === 'territoire') {
-          s.niveau = 'commune'
+        if (s.type === 'commune' || (s.type === 'ong' && x.publicOng === 'territoire')) {
+          if (s.type === 'ong') s.niveau = 'commune'
           s.commune = commune
+          s.quartier = quartier
         }
       }
       return s
@@ -554,6 +563,7 @@ export default function Nouveau() {
 
   const descriptionPopulation = (): string => {
     if (mode === 'territoire') {
+      if (niveau === 'commune' && b.commune && b.quartier) return t('recap.quartier', { quartier: b.quartier.nom, ville: b.commune.nom, canton: b.commune.canton })
       if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})` : ''
       if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` })
       if (niveau === 'suisse') return t('recap.suisse')
@@ -727,12 +737,16 @@ export default function Nouveau() {
                         <RechercheCommune
                           id="commune"
                           valeur={b.commune}
-                          onChange={(c) => maj({ commune: c })}
+                          onChange={(c) => maj({ commune: c, quartier: null })}
                           erreur={err('commune')}
                           idErreur="commune-erreur"
                         />
                         <MessageErreur id="commune-erreur">{err('commune')}</MessageErreur>
                       </div>
+                    )}
+
+                    {niveau === 'commune' && b.commune && (
+                      <ChoixQuartier communeNum={b.commune.num} valeur={b.quartier} onChange={(q) => maj({ quartier: q })} />
                     )}
 
                     {niveau === 'canton' && (
