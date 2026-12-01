@@ -446,7 +446,7 @@ const nf = (x: number) => x.toLocaleString("fr-CH");
 const date = (j: string | null) => (j ? j.split("-").reverse().join(".") : null);
 
 const LIBELLES: Record<Mesure, string> = {
-  participants: "Participants : personnes distinctes ayant agi sur la plateforme",
+  participants: "Participants : personnes distinctes ayant agi sur la plateforme avec leur compte",
   proposals: "Propositions déposées",
   accepted_proposals: "Propositions acceptées",
   votes: "Votes de soutien aux propositions",
@@ -464,7 +464,8 @@ export interface EstimationResume {
 }
 
 // Mesuré et simulé côte à côte, sans rapport ni verdict : le décompte de Decidim ne voit que la plateforme.
-export function sectionDecidim(lien: LienDecidim, est: EstimationResume | null, aujourdhui = new Date()): string {
+// simuleLe : date de la simulation (ISO). Elle dit si l'estimation précède la démarche ou si elle a été faite après son ouverture.
+export function sectionDecidim(lien: LienDecidim, est: EstimationResume | null, simuleLe: string | null = null, aujourdhui = new Date()): string {
   const r = lien.releve;
   if (!r) return "";
   const lignes = MESURES.filter((m) => r.mesures[m] !== undefined && (m === "participants" || r.mesures[m]! > 0))
@@ -475,6 +476,11 @@ export function sectionDecidim(lien: LienDecidim, est: EstimationResume | null, 
   const fin = r.fin ? (enCours ? `ouverte jusqu'au ${date(r.fin)}` : `close le ${date(r.fin)}`) : "sans date de fin";
   const periode = r.debut || r.fin ? `Démarche ${r.debut ? `ouverte le ${date(r.debut)}, ${fin.replace(/^ouverte /, "")}` : fin}.` : "";
   const avis = est?.formats.find((x) => x.format === "avis_en_ligne");
+  const jourSimule = simuleLe && /^\d{4}-\d{2}-\d{2}/.test(simuleLe) ? simuleLe.slice(0, 10) : null;
+  const avant = !!(jourSimule && r.debut && jourSimule < r.debut);
+  const apres = !!(jourSimule && r.debut && jourSimule >= r.debut);
+  const titreSimule = avant ? "Simulé par RegenVox avant la démarche" : jourSimule ? `Simulé par RegenVox le ${date(jourSimule)}` : "Simulé par RegenVox";
+  const quand = avant ? "estimé avant la démarche" : jourSimule ? `estimé le ${date(jourSimule)}` : "estimé par la simulation";
   const simules = (est?.formats ?? [])
     .map((x) => `<tr><td>${x.format === "avis_en_ligne" ? `<b>${esc(NOMS_FORMATS[x.format] ?? x.format)}</b>` : esc(NOMS_FORMATS[x.format] ?? x.format)}</td><td class="n">${x.format === "avis_en_ligne" ? `<b>${nf(x.participants)}</b>` : nf(x.participants)}</td><td class="n">${nf(x.bas)} à ${nf(x.haut)}</td></tr>`)
     .join("");
@@ -483,10 +489,10 @@ export function sectionDecidim(lien: LienDecidim, est: EstimationResume | null, 
 <p class="small">Démarche liée : <a href="${esc(lien.adresse)}">${esc(titre)}</a> (${esc(new URL(lien.instance).hostname)}). ${esc(periode)}</p>
 <div class="grid2"><div><div class="eyebrow">Mesuré par Decidim</div>
 ${lignes ? `<div class="tbl"><table style="min-width:0"><tbody>${lignes}</tbody></table></div>` : `<p>Cette plateforme ne publie aucun chiffre de participation pour cette démarche.</p>`}
-<p class="small">${r.source === "stats" ? "Chiffres affichés par la plateforme sur la page de la démarche" : r.calcule_le ? `Chiffres calculés par la plateforme le ${date(r.calcule_le)}` : "Date du calcul inconnue"}, lus le ${date(jourLu)}.${enCours ? " La démarche n'est pas terminée : ces chiffres sont provisoires." : ""}</p></div>
-<div><div class="eyebrow">Simulé par RegenVox avant la démarche</div>
+<p class="small">${r.source === "stats" ? "Chiffres affichés par la plateforme sur la page de la démarche" : r.calcule_le ? `Chiffres calculés par la plateforme le ${date(r.calcule_le)}` : "Date du calcul inconnue"}, lus le ${date(jourLu)}.${enCours ? " La démarche n'est pas terminée : ces chiffres sont provisoires." : ""}${(r.mesures.survey_answers ?? 0) > 0 ? " Si le questionnaire acceptait des réponses sans compte, le nombre de participants les sous-estime : Decidim compte toutes les réponses anonymes comme une seule personne." : ""}</p></div>
+<div><div class="eyebrow">${esc(titreSimule)}</div>
 ${simules ? `<div class="tbl"><table style="min-width:0"><thead><tr><th>Format</th><th>Estimation</th><th>Fourchette</th></tr></thead><tbody>${simules}</tbody></table></div>` : `<p>Pas d'estimation du nombre de participants dans cette simulation.</p>`}
-<p class="small">${avis ? "Estimation directe pour votre formulation. Le format le plus proche d'une démarche menée sur Decidim est l'avis en ligne." : "Cette simulation n'a pas estimé l'avis en ligne, le format le plus proche d'une démarche menée sur Decidim : les formats estimés sont rappelés pour mémoire."}</p></div></div>
-<p class="small"><b>Ce qui est mesuré</b> : les personnes qui ont agi sur la plateforme Decidim dans cette démarche (déposé, soutenu ou appuyé une proposition, voté au budget, répondu au questionnaire, ouvert un débat ou commenté), chacune comptée une fois, selon le calcul quotidien de Decidim. Un vote, un atelier ou un questionnaire tenus hors de la plateforme n'y figurent pas, ni les personnes venues seulement lire.</p>
-<p class="small"><b>Ce qui est simulé</b> : le nombre de participants que RegenVox attendait pour chaque format, estimé avant la démarche, avec sa fourchette (de la moitié au double). Les deux chiffres ne comptent donc pas exactement la même chose : lisez l'écart avec ces limites en tête.</p></div>`;
+<p class="small">${avis ? "Estimation directe pour votre formulation. Le format le plus proche d'une démarche menée sur Decidim est l'avis en ligne." : "Cette simulation n'a pas estimé l'avis en ligne, le format le plus proche d'une démarche menée sur Decidim : les formats estimés sont rappelés pour mémoire."}${apres ? " Cette simulation a été faite après l'ouverture de la démarche : sa description publique pouvait déjà parler de ce qui s'est passé, ce qui avantage l'estimation." : ""}</p></div></div>
+<p class="small"><b>Ce qui est mesuré</b> : les personnes qui ont agi avec leur compte sur la plateforme Decidim dans cette démarche (déposé, soutenu ou appuyé une proposition, voté au budget, répondu au questionnaire, ouvert un débat ou commenté), chacune comptée une fois, ${r.source === "stats" ? "selon les statistiques affichées par la plateforme" : "selon le calcul quotidien de Decidim"}. Un vote, un atelier ou un questionnaire tenus hors de la plateforme n'y figurent pas, ni les personnes venues seulement lire.</p>
+<p class="small"><b>Ce qui est simulé</b> : le nombre de participants que RegenVox attendait pour chaque format, ${quand}, avec sa fourchette (de la moitié au double). Les deux chiffres ne comptent donc pas exactement la même chose : lisez l'écart avec ces limites en tête.</p></div>`;
 }

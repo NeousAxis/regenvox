@@ -135,12 +135,17 @@ await assert.rejects(lireDemarche("https://exemple.ch/processes/x", "fr", injoig
 await assert.rejects(lireDemarche("https://exemple.ch/processes/x", "fr", async () => new Response("trop", { status: 429 })), (e: unknown) => e instanceof ErreurDecidim && e.code === "limite");
 
 // Section du rapport : mesuré et simulé côte à côte, sans verdict.
-const html = sectionDecidim(lien, { formats: [{ format: "avis_en_ligne", participants: 300, bas: 150, haut: 600 }, { format: "atelier_presentiel", participants: 40, bas: 20, haut: 80 }] }, new Date("2026-12-01"));
-for (const attendu of ["Mesuré par Decidim", "Simulé par RegenVox", "273", "300", "150 à 600", "22.03.2023", "close le 31.03.2023", "Ce qui est mesuré", "Ce qui est simulé"]) assert.ok(html.includes(attendu), attendu);
+const html = sectionDecidim(lien, { formats: [{ format: "avis_en_ligne", participants: 300, bas: 150, haut: 600 }, { format: "atelier_presentiel", participants: 40, bas: 20, haut: 80 }] }, "2022-01-10T09:00:00.000Z", new Date("2026-12-01"));
+for (const attendu of ["Mesuré par Decidim", "Simulé par RegenVox avant la démarche", "estimé avant la démarche", "calcul quotidien", "273", "300", "150 à 600", "22.03.2023", "close le 31.03.2023", "Ce qui est mesuré", "Ce qui est simulé"]) assert.ok(html.includes(attendu), attendu);
 assert.ok(!/sondage|\stest\s| [–—-] /i.test(html.replace(/<[^>]+>/g, " ")), "vocabulaire et tirets");
 assert.ok(!html.includes("provisoires"), "démarche terminée");
-const sansAvis = sectionDecidim({ ...lien, releve: { ...lien.releve!, fin: "2027-01-01" } }, { formats: [{ format: "atelier_presentiel", participants: 40, bas: 20, haut: 80 }] }, new Date("2026-12-01"));
+assert.ok(!html.includes("réponses anonymes"), "pas de questionnaire dans ce relevé");
+assert.ok(sectionDecidim({ ...lien, releve: { ...lien.releve!, mesures: { participants: 1, survey_answers: 570 } } }, null).includes("réponses anonymes comme une seule personne"));
+const sansAvis = sectionDecidim({ ...lien, releve: { ...lien.releve!, fin: "2027-01-01", source: "stats" } }, { formats: [{ format: "atelier_presentiel", participants: 40, bas: 20, haut: 80 }] }, "2026-12-01T12:00:00.000Z", new Date("2026-12-01"));
 assert.ok(sansAvis.includes("n'a pas estimé l'avis en ligne") && sansAvis.includes("provisoires"));
+// Simulation faite après l'ouverture de la démarche : jamais « avant la démarche ».
+assert.ok(!sansAvis.includes("avant la démarche") && sansAvis.includes("Simulé par RegenVox le 01.12.2026") && sansAvis.includes("après l'ouverture de la démarche"));
+assert.ok(sansAvis.includes("statistiques affichées par la plateforme") && !sansAvis.includes("calcul quotidien"));
 assert.equal(sectionDecidim({ ...lien, releve: undefined }, null), "");
 assert.ok(sectionDecidim({ ...lien, espace: { ...lien.espace, titre: '<img src=x onerror="alert(1)">' } }, null).includes("&lt;img"), "titre échappé");
 

@@ -23,7 +23,7 @@ export default function PanneauDecidim({ projet, enregistrer }: { projet: Projet
   const langues = useMemo(() => {
     const l = [...(lien?.langues ?? []), projet.parametres.langue, 'fr', 'de', 'it', 'en'].filter(langueValide)
     return [...new Set(l)]
-  }, [lien, projet.parametres.langue])
+  }, [lien?.langues, projet.parametres.langue]) // eslint-disable-line react-hooks/exhaustive-deps
   const [langue, setLangue] = useState(langues[0] ?? 'fr')
   useEffect(() => setLangue(langues[0] ?? 'fr'), [langues])
   const dejaLu = useRef(false)
@@ -93,7 +93,7 @@ export default function PanneauDecidim({ projet, enregistrer }: { projet: Projet
             <span className="text-dark-light">({new URL(lien.instance).hostname})</span>
           </p>
           <p role="status" className="text-dark-light">
-            {encours ? t('decidim.rapport.encours') : lu ? t('decidim.rapport.lu', { date: lu }) : ''}
+            {encours ? t('decidim.rapport.encours') : lu ? `${t('decidim.rapport.lu', { date: lu })}${moteur.rendreRapport ? ` ${t('decidim.rapport.section')}` : ''}` : ''}
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <button type="button" className="btn btn-secondaire" onClick={() => void relire()} disabled={encours} aria-busy={encours}>

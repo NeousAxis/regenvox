@@ -168,7 +168,7 @@ export const moteurNavigateur: Moteur = {
           maj({ etapes: pr.etapes.map((e) => (e.cle === k ? { ...e, etat: e2 } : e)), fichiers: instantane(), usage: { ...usage } });
         },
       });
-      const html = renderRapportPlateforme(runId, { organisation: pr.parametres.organisation.nom, date: new Date().toLocaleDateString("fr-CH"), decidim: pr.decidim });
+      const html = renderRapportPlateforme(runId, { organisation: pr.parametres.organisation.nom, date: new Date().toLocaleDateString("fr-CH"), decidim: pr.decidim, simule_le: pr.cree_le });
       maj({ etat: "termine", rapport_html: html, fichiers: instantane(), usage: { ...usage } });
     } catch (e: any) {
       const interrompu = signal?.aborted;
@@ -191,7 +191,7 @@ export const moteurNavigateur: Moteur = {
       memoire.vider();
       memoire.importer(RACINE, projet.fichiers);
       const date = projet.rapport_html.match(/(?:test|simulation) de démarche du ([0-9.]+)/)?.[1] ?? new Date(projet.cree_le).toLocaleDateString("fr-CH");
-      return renderRapportPlateforme(projet.id, { organisation: projet.parametres.organisation.nom, date, decidim: projet.decidim });
+      return renderRapportPlateforme(projet.id, { organisation: projet.parametres.organisation.nom, date, decidim: projet.decidim, simule_le: projet.cree_le });
     } catch {
       return null;
     } finally {

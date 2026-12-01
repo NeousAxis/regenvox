@@ -36,7 +36,7 @@ try {
   const demarche = await lireDemarche(adresse, "fr");
   const releve = await lireParticipation(demarche.lien);
   const lien = { ...demarche.lien, releve };
-  const html = renderRapportPlateforme(ID, { organisation: "Ville de Lausanne (essai)", date: "01.12.2026", decidim: lien });
+  const html = renderRapportPlateforme(ID, { organisation: "Ville de Lausanne (essai)", date: "01.12.2026", decidim: lien, simule_le: "2026-12-01T12:00:00.000Z" });
   const donnees = donneesSimulation(ID);
   const csv = fichierPropositions(donnees.formulations, "fr", "csv");
 
