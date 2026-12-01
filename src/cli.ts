@@ -189,8 +189,9 @@ export function cmdPrepare(runId: string, step: StepName) {
     const rp = reqPath(runId, step, item);
     const sp = respPath(runId, step, item);
     if (exists(sp)) fs.rmSync(sp);
-    // Test approfondi : les analyses lisent deux fois plus d'habitants et plus de formulations, leur réflexion déborde 16000 jetons.
-    const max = c.angles_voulus && MODEL[step] !== "haiku" ? { max_tokens: MAX_TOKENS_APPROFONDI } : {};
+    // Test approfondi : les analyses lisent deux fois plus d'habitants et plus de formulations, et raisonnent un cran plus
+    // loin (EFFORT_APPROFONDI dans appels.ts) ; leur réflexion déborde 16000 jetons.
+    const max = c.angles_voulus && MODEL[step] !== "haiku" ? { max_tokens: MAX_TOKENS_APPROFONDI, approfondi: true } : {};
     writeJson(rp, { step, item, model: MODEL[step], attempt, system: adapter(SYSTEM_OF[step], c), user, response_path: sp, ...max });
     out.push({ item, request: rp, response: sp, model: MODEL[step], attempt });
   }

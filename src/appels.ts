@@ -7,8 +7,9 @@ import { ROOT, readJson } from "./store.js";
 
 export type Tier = "opus" | "sonnet" | "haiku";
 export type Fournisseur = "anthropic" | "mistral" | "openai" | "autre" | "regenvox" | "gratuit";
-// max_tokens : seulement pour les analyses d'un test approfondi (plus d'habitants et de formulations à lire) ; sinon 16000.
-export interface Requete { step: string; item: string; model: Tier; attempt: number; system: string; user: string; response_path: string; max_tokens?: number }
+// max_tokens et approfondi : seulement pour les analyses d'un test approfondi (plus d'habitants et de formulations à lire,
+// raisonnement plus poussé) ; sinon 16000 jetons et la réflexion ordinaire.
+export interface Requete { step: string; item: string; model: Tier; attempt: number; system: string; user: string; response_path: string; max_tokens?: number; approfondi?: boolean }
 export interface Resultat { texte: string; tokens_entree: number; tokens_sortie: number; modele: string; repli?: string }
 
 // Lu au premier appel : dans le navigateur, le fichier n'existe qu'une fois le système de fichiers en mémoire rempli.
@@ -18,6 +19,10 @@ let config: Config | undefined;
 const CONFIG_DE = () => (config ??= readJson<Config>(path.join(ROOT, "fournisseurs.json")));
 // Profondeur de réflexion par niveau d'agent : les personas répondent vite, les analystes réfléchissent.
 const EFFORT: Record<Tier, "low" | "medium" | "high"> = { haiku: "low", sonnet: "medium", opus: "high" };
+// Test approfondi (abonnement) : les analystes raisonnent un cran plus loin. Les habitants simulés (haiku) gardent leur
+// réglage, pour que les mesures de fiabilité décrivent toujours le même panel.
+const EFFORT_APPROFONDI: Record<Tier, "low" | "high" | "xhigh"> = { haiku: "low", sonnet: "high", opus: "xhigh" };
+const effortDe = (tier: Tier, r: Requete) => (r.approfondi ? EFFORT_APPROFONDI : EFFORT)[tier];
 
 export async function appelAnthropic(client: Anthropic, tier: Tier, r: Requete): Promise<Resultat> {
   const model = CONFIG_DE().anthropic[tier];
@@ -26,7 +31,7 @@ export async function appelAnthropic(client: Anthropic, tier: Tier, r: Requete):
   const res = await client.beta.messages.create({
     model,
     max_tokens: r.max_tokens ?? 16000,
-    output_config: { effort: EFFORT[tier] },
+    output_config: { effort: effortDe(tier, r) },
     system: r.system,
     messages: [{ role: "user", content: r.user }],
     ...repli,
@@ -200,7 +205,7 @@ export async function ticketGratuit(url: string, projet: string): Promise<string
 }
 
 export async function appelRelais(url: string, acces: AccesRelais, r: Requete): Promise<Resultat> {
-  const res = await relais(url, "appel", { ...acces, niveau: r.model, system: r.system, user: r.user, ...(r.max_tokens ? { max_tokens: r.max_tokens } : {}) });
+  const res = await relais(url, "appel", { ...acces, niveau: r.model, system: r.system, user: r.user, ...(r.max_tokens ? { max_tokens: r.max_tokens } : {}), ...(r.approfondi ? { approfondi: true } : {}) });
   if (!res.ok) {
     if (res.erreur === "refus") throw new Error(`refus du modèle (${res.detail || "sans catégorie"})`);
     if (res.erreur === "tronque") throw new Error("réponse tronquée (max_tokens atteint)");

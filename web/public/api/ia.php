@@ -61,6 +61,8 @@ const MAX_TOKENS = 16000;
 const MAX_TOKENS_APPROFONDI = 48000;
 // Profondeur de réflexion par niveau d'agent, comme src/appels.ts.
 const EFFORT = ['haiku' => 'low', 'sonnet' => 'medium', 'opus' => 'high'];
+// Test approfondi (abonnement) : les analystes raisonnent un cran plus loin, comme EFFORT_APPROFONDI dans src/appels.ts.
+const EFFORT_APPROFONDI = ['haiku' => 'low', 'sonnet' => 'high', 'opus' => 'xhigh'];
 // Une réservation oubliée (processus interrompu) est libérée après ce délai, plus long que l'appel le plus long
 // (1500 s pour une analyse approfondie).
 const RESERVATION_MAX_S = 1600;
@@ -340,7 +342,12 @@ if (!is_string($system) || !is_string($user) || $user === '') erreur(400, 'forma
 $modele = (string)$config['modeles'][$niveau];
 $max_tokens = (int)($c['max_tokens'] ?? MAX_TOKENS);
 // La limite approfondie n'est permise qu'à un abonnement approfondi, jamais à un test gratuit.
-if ($max_tokens !== MAX_TOKENS && !($max_tokens === MAX_TOKENS_APPROFONDI && $niveau !== 'haiku' && $abo !== null && (bool)($abo['approfondi'] ?? false))) erreur(400, 'max_tokens');
+$approfondi_permis = $niveau !== 'haiku' && $abo !== null && (bool)($abo['approfondi'] ?? false);
+if ($max_tokens !== MAX_TOKENS && !($max_tokens === MAX_TOKENS_APPROFONDI && $approfondi_permis)) erreur(400, 'max_tokens');
+// Raisonnement approfondi : même règle (abonnement approfondi, analystes seulement). Absent : réflexion ordinaire.
+$approfondi = ($c['approfondi'] ?? false) === true;
+if ($approfondi && !$approfondi_permis) erreur(400, 'approfondi');
+$effort = ($approfondi ? EFFORT_APPROFONDI : EFFORT)[$niveau];
 
 // Réservation avant l'appel, sur chaque compte concerné : le pire coût possible (entrée estimée large, sortie au
 // maximum permis). Les appels simultanés ne peuvent donc pas dépasser ensemble un plafond.
@@ -369,7 +376,7 @@ foreach ($comptes as $compte) {
 $requete = [
     'model' => $modele,
     'max_tokens' => $max_tokens,
-    'output_config' => ['effort' => EFFORT[$niveau]],
+    'output_config' => ['effort' => $effort],
     'system' => $system,
     'messages' => [['role' => 'user', 'content' => $user]],
 ];

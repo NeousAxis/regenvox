@@ -111,6 +111,14 @@ try {
   assert.equal((await echoue(appelRelais(RELAIS, { code: CODE }, { ...req("opus", "Autre limite."), max_tokens: 99999 }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { code: PETIT }, { ...req("opus", "Sans approfondi."), max_tokens: 48000 }))).status, 400);
 
+  // 4 ter. Raisonnement approfondi : un cran plus loin pour les analystes d'un abonnement approfondi, sinon refusé.
+  await appelRelais(RELAIS, { code: CODE }, { ...req("opus", "Analyse poussée."), max_tokens: 48000, approfondi: true });
+  assert.deepEqual([recues.at(-1)!.corps.max_tokens, recues.at(-1)!.corps.output_config], [48000, { effort: "xhigh" }]);
+  await appelRelais(RELAIS, { code: CODE }, { ...req("sonnet", "Synthèse poussée."), max_tokens: 48000, approfondi: true });
+  assert.deepEqual(recues.at(-1)!.corps.output_config, { effort: "high" });
+  assert.equal((await echoue(appelRelais(RELAIS, { code: CODE }, { ...req("haiku", "Habitant poussé."), approfondi: true }))).status, 400);
+  assert.equal((await echoue(appelRelais(RELAIS, { code: PETIT }, { ...req("opus", "Sans approfondi, poussé."), approfondi: true }))).status, 400);
+
   // 5. Surcharge passagère du fournisseur : le client réessaie et aboutit.
   const avant429 = recues.length;
   const r429 = await appelRelais(RELAIS, { code: CODE }, req("sonnet", "Avec [429] une fois."));
@@ -182,6 +190,7 @@ try {
   assert.equal(rg.modele, "claude-sonnet-5-5");
   assert.deepEqual(recues.at(-1)!.corps, { model: "claude-sonnet-5-5", max_tokens: 16000, output_config: { effort: "medium" }, system: "Consigne système d'essai.", messages: [{ role: "user", content: "Test gratuit." }], fallbacks: "default" });
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Approfondi."), max_tokens: 48000 }))).status, 400);
+  assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Raisonnement approfondi."), approfondi: true }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: "0".repeat(32) }, req("haiku", "Forgé.")))).relais, "ticket");
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: "../abonnements/x" }, req("haiku", "Forgé.")))).relais, "ticket");
 
