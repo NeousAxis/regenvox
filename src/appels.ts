@@ -82,13 +82,16 @@ async function openai(cle: string, chemin: string, corps?: unknown): Promise<any
 }
 
 // Modèles retenus pour cette clé, un par niveau d'agent, parmi ceux que la clé donne le droit d'utiliser.
+// Les listes de fournisseurs.json s'arrêtent au minimum de qualité (GPT-5.4, GPT-5.4 mini pour les habitants simulés) :
+// une clé limitée à des modèles plus anciens est refusée.
+const MINIMUM_OPENAI: Record<Tier, string> = { opus: "GPT-5.4", sonnet: "GPT-5.4", haiku: "GPT-5.4 mini" };
 export async function modelesOpenAI(cle: string): Promise<Record<Tier, string>> {
   const liste = await openai(cle, "/models");
   const dispo = new Set<string>((liste.data ?? []).map((m: any) => m.id));
   const choix = {} as Record<Tier, string>;
   for (const tier of ["opus", "sonnet", "haiku"] as Tier[]) {
     const m = CONFIG_DE().openai[tier].find((x) => dispo.has(x));
-    if (!m) throw new Error(`Aucun modèle OpenAI adapté n'est accessible avec cette clé (niveau ${tier}).`);
+    if (!m) throw new Error(`Cette clé OpenAI n'a accès à aucun modèle assez récent : RegenVox demande au minimum ${MINIMUM_OPENAI[tier]}.`);
     choix[tier] = m;
   }
   return choix;
