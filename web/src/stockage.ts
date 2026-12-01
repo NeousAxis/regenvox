@@ -3,6 +3,7 @@
 // localStorage pour la clé API (seulement si l'utilisateur le demande),
 // sessionStorage pour le brouillon du formulaire.
 import type { Ciblage, CleApi, EtatEtape, Fournisseur, Groupe, ParametresTest, Projet, Territoire, TypeOrganisation } from './moteur'
+import { validerLienDecidim } from '../../src/decidim'
 
 const NOM_BASE = 'regenvox'
 const VERSION_BASE = 2
@@ -277,6 +278,8 @@ export function validerProjet(v: unknown): Projet {
   }
   if (v.erreur !== undefined) projet.erreur = texte(v.erreur)
   if (v.rapport_html !== undefined) projet.rapport_html = texte(v.rapport_html, TAILLE_MAX_FICHIER)
+  const decidim = validerLienDecidim(v.decidim)
+  if (decidim) projet.decidim = decidim
   if (estObjet(v.usage)) {
     projet.usage = { tokens_entree: nombre(v.usage.tokens_entree), tokens_sortie: nombre(v.usage.tokens_sortie) }
   }
