@@ -55,6 +55,7 @@ function decrirePopulation(p: ParametresTest): string {
     const cible = c ? (fr ? ". Panel ciblé : " : ". Targeted panel: ") + JSON.stringify(c) : "";
     if (t.niveau === "suisse") return (fr ? "Suisse entière" : "Switzerland as a whole") + cible;
     if (t.niveau === "canton") return (fr ? "Canton : " : "Canton: ") + (t.canton ?? "") + cible;
+    if (t.niveau === "quartier") return (fr ? `Quartier ${t.quartier ?? ""}, commune n° OFS ` : `Neighbourhood ${t.quartier ?? ""}, municipality FSO no. `) + String(t.commune_num ?? "");
     return (fr ? "Commune n° OFS " : "Municipality, FSO no. ") + String(t.commune_num ?? "") + cible;
   }
   return (p.groupes ?? [])

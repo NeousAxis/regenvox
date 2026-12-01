@@ -7,7 +7,7 @@ export interface CaseFile {
   // plateforme et organisation : cas créés depuis la plateforme web (textes adaptés par src/vocabulaire.ts).
   plateforme?: boolean;
   organisation?: { type: "commune" | "administration" | "ecole" | "entreprise" | "ong"; nom: string };
-  // ville, ville_id et nationalites : seulement pour les quartiers d'une ville étrangère (étape quartiers).
+  // ville_id et nationalites : seulement pour les quartiers d'une ville étrangère (étape quartiers) ; ville : aussi pour un quartier suisse lancé depuis la plateforme.
   cible: { type: string; nom: string; canton: string; pays: string; description: string; ville?: string; ville_id?: string; nationalites?: { nationale: string; etrangere: string } };
   decideur: string;
   enjeu: string;

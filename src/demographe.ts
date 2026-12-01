@@ -8,6 +8,7 @@ export interface GroupeSpec { nom: string; effectif: number; age_min: number; ag
 export interface PanelSpec {
   groupes?: GroupeSpec[]; // panel d'une organisation (école, entreprise, ONG) : composition donnée par l'utilisateur
   pays?: string; // absent = Suisse ; sinon, les hypothèses du rapport ne parlent ni d'agriculteurs ni du Conseil national
+  quartier?: boolean; // panel d'un quartier (data/quartiers_ch.json) : aucun agriculteur, hypothèses formulées pour le quartier
   univers: string;
   population_16_plus: { valeur: number; source: string };
   // part_femmes par tranche : panel ciblé seulement (src/ciblage.ts) ; sinon, part_femmes globale.
@@ -168,6 +169,13 @@ export function generatePanel(spec: PanelSpec, N: number, seed: number) {
     `Sensibilité politique répartie par quotas entre les électeurs (citoyens de 18 ans et plus) selon ${spec.source_partis} : approximation, car ces parts décrivent les votants, pas l'ensemble du corps électoral.`,
     "Nationalité, sexe et activité répartis par quotas pour respecter les proportions malgré la petite taille du panel.",
     "Composition des ménages : hypothèse générique, non sourcée.",
+    ...spec.hypotheses,
+  ] : spec.quartier ? [
+    `Univers du panel : ${spec.univers}. Population de référence ${spec.population_16_plus.valeur} (${spec.population_16_plus.source}).`,
+    "Aucun agriculteur dans le panel : aucun chiffre agricole n'est publié par quartier.",
+    `Sensibilité politique répartie par quotas entre les électeurs selon les résultats du Conseil national 2023 dans la ville (${spec.source_partis}) : approximation, car ces parts décrivent les votants de toute la ville, pas le corps électoral du quartier.`,
+    "Nationalité, sexe et activité professionnelle répartis par quotas pour respecter les proportions malgré la petite taille du panel.",
+    "Composition des ménages et lieux de vie dans le quartier : hypothèses génériques, non sourcées.",
     ...spec.hypotheses,
   ] : [
     `Univers du panel : ${spec.univers}. Population de référence ${spec.population_16_plus.valeur} (${spec.population_16_plus.source}).`,

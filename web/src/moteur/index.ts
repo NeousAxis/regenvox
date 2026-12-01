@@ -9,7 +9,7 @@ export type Fournisseur = "anthropic" | "mistral" | "openai" | "autre" | "regenv
 export interface CleApi { fournisseur: Fournisseur; cle: string; adresse?: string; modeles?: { rapide: string; analyse: string } }
 export interface Groupe { nom: string; effectif: number; age_min: number; age_max: number }
 export type TypeOrganisation = "commune" | "administration" | "ecole" | "entreprise" | "ong";
-export interface Territoire { niveau: "commune" | "canton" | "suisse"; commune_num?: number; canton?: string } // canton = sigle, ex. "VD"
+export interface Territoire { niveau: "commune" | "canton" | "suisse" | "quartier"; commune_num?: number; canton?: string; quartier?: string } // canton = sigle, ex. "VD" ; quartier : identifiant dans data/quartiers_ch.json, avec commune_num de sa ville
 // Panel ciblé (territoire seulement, voir src/ciblage.ts) : tranche d'âge (mineurs dès 12 ans), nationalité, sexe,
 // communauté sans chiffre public dont l'organisation déclare la taille. Absent : 16 ans et plus, sans filtre.
 export interface Ciblage { age_min?: number; age_max?: number; nationalite?: "suisses" | "etrangers"; sexe?: "femmes" | "hommes"; communaute?: { nom: string; taille: number } }

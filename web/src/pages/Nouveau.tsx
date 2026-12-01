@@ -12,15 +12,18 @@ import { useTitre } from '../titre'
 import { Aide, MessageErreur, decritPar } from '../components/Champ'
 import RechercheCommune from '../components/RechercheCommune'
 import type { Commune } from '../components/RechercheCommune'
+import ChoixQuartier from '../components/ChoixQuartier'
+import type { QuartierChoisi } from '../components/ChoixQuartier'
 import LienAbonnement from '../components/LienAbonnement'
 import AbonnementSurPlace from '../components/AbonnementSurPlace'
-import SaisieCle, { BlocRassurance, useSaisieCle, validerCle } from '../components/SaisieCle'
+import SaisieCle, { BlocRassurance, clePerso, useSaisieCle, validerCle } from '../components/SaisieCle'
 import CiblagePopulation, { CIBLAGE_VIDE, decrireCiblage, lireCiblage, validerCiblage, versCiblage, type CiblageSaisi } from '../components/CiblagePopulation'
 
 // Formulaire guidé en quatre étapes. Rien ne quitte le navigateur, sauf la clé
 // envoyée au fournisseur choisi au moment de la vérifier et de lancer le test.
 
-type Niveau = Territoire['niveau']
+// Le quartier n'est pas un niveau à choisir : il se choisit après la commune (ChoixQuartier).
+type Niveau = Exclude<Territoire['niveau'], 'quartier'>
 type PublicOng = '' | 'territoire' | 'membres'
 
 interface GroupeSaisi {
@@ -38,6 +41,7 @@ interface Brouillon {
   publicOng: PublicOng
   niveau: Niveau | ''
   commune: Commune | null
+  quartier: QuartierChoisi | null // facultatif : un quartier de la commune, si sa ville publie des chiffres par quartier
   canton: string
   groupes: GroupeSaisi[]
   ciblage: CiblageSaisi
@@ -62,6 +66,7 @@ const BROUILLON_VIDE: Brouillon = {
   publicOng: '',
   niveau: '',
   commune: null,
+  quartier: null,
   canton: '',
   groupes: [],
   ciblage: CIBLAGE_VIDE,
@@ -83,6 +88,8 @@ function brouillonInitial(): Brouillon {
   if (!Array.isArray(fusion.groupes)) fusion.groupes = []
   if (!Array.isArray(fusion.formats)) fusion.formats = []
   fusion.ciblage = lireCiblage(fusion.ciblage)
+  const q = fusion.quartier as unknown
+  if (!(typeof q === 'object' && q !== null && typeof (q as QuartierChoisi).id === 'string' && typeof (q as QuartierChoisi).nom === 'string')) fusion.quartier = null
   if (typeof fusion.etape !== 'number' || fusion.etape < 1 || fusion.etape > TOTAL_ETAPES) fusion.etape = 1
   return fusion
 }
@@ -118,9 +125,12 @@ function niveauEffectif(b: Brouillon): Niveau | '' {
 
 const entier = (s: string): number | null => (/^\d+$/.test(s.trim()) ? Number(s.trim()) : null)
 
-// Territoire saisi, s'il est complet (sert aussi au comptage OFS du panel ciblé).
+// Panel ciblé : commune, canton ou Suisse ; pas un quartier (aucun effectif OFS par âge, nationalité et sexe).
+const ciblagePossible = (b: Brouillon) => modePopulation(b) === 'territoire' && !b.quartier
+
+// Territoire saisi, s'il est complet (sert au comptage OFS du panel ciblé).
 function territoireSaisi(b: Brouillon): Territoire | undefined {
-  if (modePopulation(b) !== 'territoire') return undefined
+  if (!ciblagePossible(b)) return undefined
   const niveau = niveauEffectif(b)
   if (niveau === 'commune') return b.commune ? { niveau, commune_num: b.commune.num } : undefined
   if (niveau === 'canton') return CANTONS.some((c) => c.sigle === b.canton) ? { niveau, canton: b.canton } : undefined
@@ -141,7 +151,7 @@ function validerEtape(etape: number, b: Brouillon): Erreurs {
       if (!niveau) e['pop-niveau'] = 'erreur.niveau'
       if (niveau === 'commune' && !b.commune) e['commune'] = 'erreur.commune'
       if (niveau === 'canton' && !CANTONS.some((c) => c.sigle === b.canton)) e['pop-canton'] = 'erreur.canton'
-      Object.assign(e, validerCiblage(b.ciblage, territoireSaisi(b)))
+      if (ciblagePossible(b)) Object.assign(e, validerCiblage(b.ciblage, territoireSaisi(b)))
     }
     if (mode === 'groupes') {
       if (b.groupes.length === 0) e['groupe-ajouter'] = 'erreur.groupes'
@@ -182,10 +192,11 @@ function construireParametres(b: Brouillon, langue: 'fr' | 'en'): ParametresTest
   }
   if (modePopulation(b) === 'territoire') {
     const niveau = niveauEffectif(b) as Niveau
-    if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
+    if (niveau === 'commune' && b.quartier) p.territoire = { niveau: 'quartier', commune_num: b.commune?.num, quartier: b.quartier.id }
+    else if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
     else if (niveau === 'canton') p.territoire = { niveau, canton: b.canton }
     else p.territoire = { niveau: 'suisse' }
-    const ciblage = versCiblage(b.ciblage)
+    const ciblage = ciblagePossible(b) ? versCiblage(b.ciblage) : undefined
     if (ciblage) p.ciblage = ciblage
   } else {
     p.groupes = b.groupes.map((g) => ({
@@ -350,12 +361,18 @@ export default function Nouveau() {
   const [erreurLancement, setErreurLancement] = useState<string | null>(null)
   const [montrerErreursCle, setMontrerErreursCle] = useState(false)
   const saisieCle = useSaisieCle()
-  // Test approfondi : seulement avec un abonnement vérifié qui le permet.
+  // Simulation approfondie : avec un abonnement vérifié qui la permet, ou avec sa propre clé API.
   const location = useLocation()
   // Au retour du paiement (page Merci), la simulation demande le test approfondi : on le remet dès que le code passe.
   const retourApprofondi = useRef((location.state as { profondeur?: string } | null)?.profondeur === 'approfondi')
   const [profondeur, setProfondeur] = useState<'standard' | 'approfondi'>(retourApprofondi.current ? 'approfondi' : 'standard')
-  const approfondiPermis = saisieCle.etat.fournisseur === 'regenvox' && !!saisieCle.abonnement?.approfondi
+  const approfondiPermis = (saisieCle.etat.fournisseur === 'regenvox' && !!saisieCle.abonnement?.approfondi) || clePerso(saisieCle.etat.fournisseur)
+  // Arrivée depuis la formule « votre clé API » de la page Abonnement : la clé personnelle est choisie d'office
+  // (Anthropic, recommandé), sauf si une clé personnelle est déjà mémorisée.
+  useEffect(() => {
+    if ((location.state as { formule?: string } | null)?.formule === 'cle' && !clePerso(saisieCle.etat.fournisseur)) saisieCle.modifier({ fournisseur: 'anthropic' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Code d'abonnement déjà présent (mémorisé, ou rempli au retour du paiement) : il est vérifié tout seul.
   useEffect(() => {
     if (saisieCle.etat.fournisseur === 'regenvox' && saisieCle.etat.cle && saisieCle.verification.statut === 'aucune') void saisieCle.verifier()
@@ -524,8 +541,9 @@ export default function Nouveau() {
 
   const descriptionPopulation = (): string => {
     if (mode === 'territoire') {
-      const detail = decrireCiblage(b.ciblage, t)
+      const detail = b.quartier ? '' : decrireCiblage(b.ciblage, t)
       const cible = detail ? `. ${t('recap.ciblage', { detail })}` : ''
+      if (niveau === 'commune' && b.commune && b.quartier) return t('recap.quartier', { quartier: b.quartier.nom, ville: b.commune.nom, canton: b.commune.canton })
       if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})${cible}` : ''
       if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` }) + cible
       if (niveau === 'suisse') return t('recap.suisse') + cible
@@ -691,12 +709,16 @@ export default function Nouveau() {
                         <RechercheCommune
                           id="commune"
                           valeur={b.commune}
-                          onChange={(c) => maj({ commune: c })}
+                          onChange={(c) => maj({ commune: c, quartier: null })}
                           erreur={err('commune')}
                           idErreur="commune-erreur"
                         />
                         <MessageErreur id="commune-erreur">{err('commune')}</MessageErreur>
                       </div>
+                    )}
+
+                    {niveau === 'commune' && b.commune && (
+                      <ChoixQuartier communeNum={b.commune.num} valeur={b.quartier} onChange={(q) => maj({ quartier: q })} />
                     )}
 
                     {niveau === 'canton' && (
@@ -723,7 +745,7 @@ export default function Nouveau() {
                       </div>
                     )}
 
-                    <CiblagePopulation valeur={b.ciblage} onChange={(m) => setB((x) => ({ ...x, ciblage: { ...x.ciblage, ...m } }))} territoire={territoireSaisi(b)} erreur={err} />
+                    {ciblagePossible(b) && <CiblagePopulation valeur={b.ciblage} onChange={(m) => setB((x) => ({ ...x, ciblage: { ...x.ciblage, ...m } }))} territoire={territoireSaisi(b)} erreur={err} />}
                   </>
                 )}
 
