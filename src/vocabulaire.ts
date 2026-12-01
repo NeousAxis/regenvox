@@ -50,6 +50,20 @@ export function mots(c: CaseFile): Mots {
     };
   }
   const t = c.cible.type;
+  if (t === "quartier") {
+    // Quartier d'une ville : la commune lance la démarche, la population concernée est celle du quartier.
+    const ou = `le quartier ${c.cible.nom}, à ${c.cible.ville ?? ""} (${c.cible.canton})`;
+    return {
+      emetteur, aEmetteur, deEmetteur,
+      laCible: "le quartier", surCible: "sur le quartier", taCible: "de ton quartier",
+      tuVis: `Tu vis dans ${ou}. ${c.cible.description}`,
+      personne: "habitant", personnes: "habitants", dePersonnes: "d'habitants",
+      lieuDeVie: "lieu de vie dans le quartier",
+      invitation: `${maj(emetteur)} envoie une invitation par courrier à tous les ménages du quartier et la relaie sur son site et ses réseaux.`,
+      salle: "dans une salle du quartier",
+      population: `habitants du quartier ${c.cible.nom}, à ${c.cible.ville ?? ""} (${c.cible.canton}, Suisse). ${c.cible.description}`,
+    };
+  }
   const laCible = t === "canton" ? "le canton" : t === "suisse" ? "la Suisse" : "la commune";
   return {
     emetteur, aEmetteur, deEmetteur,

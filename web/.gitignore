@@ -3,6 +3,7 @@ dist/
 .env.local
 public/donnees/
 public/communes_index.json
+public/quartiers_index.json
 public/api/config.php
 public/api/donnees/
 !.env.production

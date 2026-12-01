@@ -12,6 +12,8 @@ import { useTitre } from '../titre'
 import { Aide, MessageErreur, decritPar } from '../components/Champ'
 import RechercheCommune from '../components/RechercheCommune'
 import type { Commune } from '../components/RechercheCommune'
+import ChoixQuartier from '../components/ChoixQuartier'
+import type { QuartierChoisi } from '../components/ChoixQuartier'
 import LienAbonnement from '../components/LienAbonnement'
 import AbonnementSurPlace from '../components/AbonnementSurPlace'
 import SaisieCle, { BlocRassurance, clePerso, useSaisieCle, validerCle } from '../components/SaisieCle'
@@ -19,7 +21,8 @@ import SaisieCle, { BlocRassurance, clePerso, useSaisieCle, validerCle } from '.
 // Formulaire guidé en quatre étapes. Rien ne quitte le navigateur, sauf la clé
 // envoyée au fournisseur choisi au moment de la vérifier et de lancer le test.
 
-type Niveau = Territoire['niveau']
+// Le quartier n'est pas un niveau à choisir : il se choisit après la commune (ChoixQuartier).
+type Niveau = Exclude<Territoire['niveau'], 'quartier'>
 type PublicOng = '' | 'territoire' | 'membres'
 
 interface GroupeSaisi {
@@ -37,6 +40,7 @@ interface Brouillon {
   publicOng: PublicOng
   niveau: Niveau | ''
   commune: Commune | null
+  quartier: QuartierChoisi | null // facultatif : un quartier de la commune, si sa ville publie des chiffres par quartier
   canton: string
   groupes: GroupeSaisi[]
   enjeu: string
@@ -60,6 +64,7 @@ const BROUILLON_VIDE: Brouillon = {
   publicOng: '',
   niveau: '',
   commune: null,
+  quartier: null,
   canton: '',
   groupes: [],
   enjeu: '',
@@ -79,6 +84,8 @@ function brouillonInitial(): Brouillon {
   const fusion = { ...BROUILLON_VIDE, ...b }
   if (!Array.isArray(fusion.groupes)) fusion.groupes = []
   if (!Array.isArray(fusion.formats)) fusion.formats = []
+  const q = fusion.quartier as unknown
+  if (!(typeof q === 'object' && q !== null && typeof (q as QuartierChoisi).id === 'string' && typeof (q as QuartierChoisi).nom === 'string')) fusion.quartier = null
   if (typeof fusion.etape !== 'number' || fusion.etape < 1 || fusion.etape > TOTAL_ETAPES) fusion.etape = 1
   return fusion
 }
@@ -168,7 +175,8 @@ function construireParametres(b: Brouillon, langue: 'fr' | 'en'): ParametresTest
   }
   if (modePopulation(b) === 'territoire') {
     const niveau = niveauEffectif(b) as Niveau
-    if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
+    if (niveau === 'commune' && b.quartier) p.territoire = { niveau: 'quartier', commune_num: b.commune?.num, quartier: b.quartier.id }
+    else if (niveau === 'commune') p.territoire = { niveau, commune_num: b.commune?.num }
     else if (niveau === 'canton') p.territoire = { niveau, canton: b.canton }
     else p.territoire = { niveau: 'suisse' }
   } else {
@@ -514,6 +522,7 @@ export default function Nouveau() {
 
   const descriptionPopulation = (): string => {
     if (mode === 'territoire') {
+      if (niveau === 'commune' && b.commune && b.quartier) return t('recap.quartier', { quartier: b.quartier.nom, ville: b.commune.nom, canton: b.commune.canton })
       if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})` : ''
       if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` })
       if (niveau === 'suisse') return t('recap.suisse')
@@ -679,12 +688,16 @@ export default function Nouveau() {
                         <RechercheCommune
                           id="commune"
                           valeur={b.commune}
-                          onChange={(c) => maj({ commune: c })}
+                          onChange={(c) => maj({ commune: c, quartier: null })}
                           erreur={err('commune')}
                           idErreur="commune-erreur"
                         />
                         <MessageErreur id="commune-erreur">{err('commune')}</MessageErreur>
                       </div>
+                    )}
+
+                    {niveau === 'commune' && b.commune && (
+                      <ChoixQuartier communeNum={b.commune.num} valeur={b.quartier} onChange={(q) => maj({ quartier: q })} />
                     )}
 
                     {niveau === 'canton' && (

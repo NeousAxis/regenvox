@@ -117,8 +117,13 @@ async function territoire(p: ParametresTest): Promise<SourceTerritoire | null> {
   const t = p.territoire;
   if (t.niveau === "suisse") return lire("donnees/suisse.json.gz");
   const sigle = t.niveau === "canton" ? t.canton! : t.canton ?? (await cantonDe(t.commune_num!));
-  const fichier = await lire<{ canton: SourceTerritoire; communes: Record<string, SourceTerritoire> }>(`donnees/${sigle}.json.gz`);
+  const fichier = await lire<{ canton: SourceTerritoire; communes: Record<string, SourceTerritoire>; quartiers?: Record<string, Record<string, SourceTerritoire>> }>(`donnees/${sigle}.json.gz`);
   if (t.niveau === "canton") return fichier.canton;
+  if (t.niveau === "quartier") {
+    const q = fichier.quartiers?.[String(t.commune_num)]?.[t.quartier ?? ""];
+    if (!q) throw new Error(`Quartier ${t.quartier} de la commune ${t.commune_num} absent des données du canton ${sigle}.`);
+    return q;
+  }
   const c = fichier.communes[String(t.commune_num)];
   if (!c) throw new Error(`Commune ${t.commune_num} absente des données du canton ${sigle}.`);
   return c;

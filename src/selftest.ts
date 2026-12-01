@@ -182,4 +182,34 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.ok(sdk && php.includes(`'anthropic-version: ${sdk[1]}'`), "version d'API du relais différente du SDK");
 }
 
+// Quartiers (data/quartiers_ch.json) : panels cohérents, sans agriculteur, et tournures du quartier dans les messages.
+{
+  const villes = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "quartiers_ch.json"), "utf8")).villes;
+  assert.ok(villes["5586"] && Object.keys(villes["5586"].quartiers).length === 18, "quartiers de Lausanne manquants");
+  for (const v of Object.values<any>(villes))
+    for (const q of Object.values<any>(v.quartiers)) {
+      const somme = q.panel.tranches_age.reduce((s: number, t: any) => s + t.part, 0);
+      assert.ok(Math.abs(somme - 1) < 0.002, `${q.nom} : tranches d'âge qui ne somment pas à 1 (${somme})`);
+      assert.ok(q.panel.tranches_age.every((t: any) => t.part_etrangers >= 0 && t.part_etrangers <= 1), `${q.nom} : part d'étrangers hors bornes`);
+      assert.equal(q.panel.agriculteurs.part_16_plus, 0, `${q.nom} : agriculteurs sans chiffre par quartier`);
+      assert.ok(q.sources.length > 0 && q.sources.every((s: any) => /^https:\/\//.test(s.url)), `${q.nom} : sources manquantes`);
+      assert.ok(q.panel.hypotheses.some((h: string) => h.startsWith("Sensibilité politique")), `${q.nom} : vote de la ville non déclaré`);
+    }
+  const q = villes["5586"].quartiers["11"];
+  const src: SourceTerritoire = { panel: q.panel, cible: { nom: q.nom, canton: q.canton, pays: "CH", description: q.description, ville: q.ville }, contexte_factuel: q.contexte_factuel, sources: q.sources };
+  const demarcheBio = { enjeu: "Développer l'agriculture bio et les vergers du quartier.", objectif: "Plus de vergers bio.", formulation: "Comment cultiver ensemble des vergers bio dans le quartier ?", formats: ["avis_en_ligne"], horizon_mois: 12 };
+  const { cas, panel } = construireCas("t-qrt", { organisation: { type: "commune", nom: "Ville de Lausanne" }, territoire: { niveau: "quartier", commune_num: 5586, quartier: "11" }, demarche: demarcheBio }, src, src, 7);
+  assert.equal(cas.cible.type, "quartier");
+  assert.equal(cas.cible.ville, "Lausanne");
+  assert.equal(panel.agriculteurs.surechantillon, 0, "agriculteurs ajoutés à un quartier");
+  const skq = generatePanel(panel, cas.panel.N, 7).skeletons;
+  assert.equal(skq.length, 48);
+  assert.ok(!skq.some((s) => s.tranche_age === "agri"), "agriculteur dans un panel de quartier");
+  const hypq = generatePanel(panel, cas.panel.N, 7).hypotheses;
+  assert.ok(hypq.includes("Aucun agriculteur dans le panel : aucun chiffre agricole n'est publié par quartier.") && !hypq.some((h) => h.includes("part réelle")), "hypothèses agricoles du quartier");
+  assert.ok(generatePanel(spec, 48, 7).hypotheses[1].startsWith("Agriculteurs"), "hypothèses des communes modifiées");
+  const vit = adapter(`Tu vis à ${cas.cible.nom} (${cas.cible.canton}). ${cas.cible.description}`, cas);
+  assert.ok(vit.startsWith("Tu vis dans le quartier Chailly / Rovéréaz, à Lausanne (VD)."), "tournure du quartier absente : " + vit.slice(0, 80));
+}
+
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });
