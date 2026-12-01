@@ -19,9 +19,10 @@ let config: Config | undefined;
 const CONFIG_DE = () => (config ??= readJson<Config>(path.join(ROOT, "fournisseurs.json")));
 // Profondeur de réflexion par niveau d'agent : les personas répondent vite, les analystes réfléchissent.
 const EFFORT: Record<Tier, "low" | "medium" | "high"> = { haiku: "low", sonnet: "medium", opus: "high" };
-// Test approfondi (abonnement) : les analystes raisonnent un cran plus loin. Les habitants simulés (haiku) gardent leur
-// réglage, pour que les mesures de fiabilité décrivent toujours le même panel.
-const EFFORT_APPROFONDI: Record<Tier, "low" | "high" | "xhigh"> = { haiku: "low", sonnet: "high", opus: "xhigh" };
+// Test approfondi (abonnement) : Sonnet (relectures, synthèses) raisonne un cran plus loin. Opus reste à « high » :
+// en « xhigh », le Sociologue dépassait 48000 jetons (mesuré le 01.12.2026, 200000 jetons lus) et le coût doublait.
+// Les habitants simulés (haiku) gardent leur réglage, pour que les mesures de fiabilité décrivent toujours le même panel.
+const EFFORT_APPROFONDI: Record<Tier, "low" | "high"> = { haiku: "low", sonnet: "high", opus: "high" };
 const effortDe = (tier: Tier, r: Requete) => (r.approfondi ? EFFORT_APPROFONDI : EFFORT)[tier];
 
 export async function appelAnthropic(client: Anthropic, tier: Tier, r: Requete): Promise<Resultat> {

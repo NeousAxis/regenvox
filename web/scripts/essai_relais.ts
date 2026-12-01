@@ -111,9 +111,9 @@ try {
   assert.equal((await echoue(appelRelais(RELAIS, { code: CODE }, { ...req("opus", "Autre limite."), max_tokens: 99999 }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { code: PETIT }, { ...req("opus", "Sans approfondi."), max_tokens: 48000 }))).status, 400);
 
-  // 4 ter. Raisonnement approfondi : un cran plus loin pour les analystes d'un abonnement approfondi, sinon refusé.
+  // 4 ter. Raisonnement approfondi : Sonnet un cran plus loin pour un abonnement approfondi, Opus inchangé, sinon refusé.
   await appelRelais(RELAIS, { code: CODE }, { ...req("opus", "Analyse poussée."), max_tokens: 48000, approfondi: true });
-  assert.deepEqual([recues.at(-1)!.corps.max_tokens, recues.at(-1)!.corps.output_config], [48000, { effort: "xhigh" }]);
+  assert.deepEqual([recues.at(-1)!.corps.max_tokens, recues.at(-1)!.corps.output_config], [48000, { effort: "high" }]);
   await appelRelais(RELAIS, { code: CODE }, { ...req("sonnet", "Synthèse poussée."), max_tokens: 48000, approfondi: true });
   assert.deepEqual(recues.at(-1)!.corps.output_config, { effort: "high" });
   assert.equal((await echoue(appelRelais(RELAIS, { code: CODE }, { ...req("haiku", "Habitant poussé."), approfondi: true }))).status, 400);

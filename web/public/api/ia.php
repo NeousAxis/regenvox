@@ -61,8 +61,8 @@ const MAX_TOKENS = 16000;
 const MAX_TOKENS_APPROFONDI = 48000;
 // Profondeur de réflexion par niveau d'agent, comme src/appels.ts.
 const EFFORT = ['haiku' => 'low', 'sonnet' => 'medium', 'opus' => 'high'];
-// Test approfondi (abonnement) : les analystes raisonnent un cran plus loin, comme EFFORT_APPROFONDI dans src/appels.ts.
-const EFFORT_APPROFONDI = ['haiku' => 'low', 'sonnet' => 'high', 'opus' => 'xhigh'];
+// Test approfondi (abonnement) : Sonnet raisonne un cran plus loin, comme EFFORT_APPROFONDI dans src/appels.ts.
+const EFFORT_APPROFONDI = ['haiku' => 'low', 'sonnet' => 'high', 'opus' => 'high'];
 // Une réservation oubliée (processus interrompu) est libérée après ce délai, plus long que l'appel le plus long
 // (1500 s pour une analyse approfondie).
 const RESERVATION_MAX_S = 1600;
