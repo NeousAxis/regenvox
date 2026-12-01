@@ -34,7 +34,7 @@ export const MODEL: Record<StepName, string> = {
   quartiers: "haiku",
   niveau: "sonnet",
 };
-export const MAX_TOKENS_APPROFONDI = 48000;
+export const MAX_TOKENS_APPROFONDI = 96000;
 export const SYSTEM_OF: Record<StepName, string> = {
   formulateur: SYSTEM.formulateur,
   "gardien-angles": SYSTEM.gardien,

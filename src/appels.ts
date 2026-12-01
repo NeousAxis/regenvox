@@ -36,7 +36,9 @@ export async function appelAnthropic(client: Anthropic, tier: Tier, r: Requete):
     system: r.system,
     messages: [{ role: "user", content: r.user }],
     ...repli,
-  });
+    // Analyse approfondie (jusqu'à 96000 jetons) : le SDK refuse sans délai explicite une demande non diffusée de plus de
+    // 10 minutes ; on lui donne le même délai que le relais.
+  }, r.max_tokens && r.max_tokens > 16000 ? { timeout: 2400 * 1000 } : undefined);
   if (res.stop_reason === "refusal") throw new Error(`refus du modèle (${res.stop_details?.category ?? "sans catégorie"})`);
   if (res.stop_reason === "max_tokens") throw new Error("réponse tronquée (max_tokens atteint)");
   const texte = res.content.map((b) => (b.type === "text" ? b.text : "")).join("");
