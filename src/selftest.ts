@@ -9,7 +9,8 @@ import { POSITIONS, type PersonaOut } from "./schemas.js";
 import fs from "node:fs";
 import path from "node:path";
 import { construireCas, type SourceTerritoire } from "./plateforme.js";
-import { userFormulateur } from "./requests.js";
+import { userFormulateur, userPersona, userNiveau } from "./requests.js";
+import { AVERTISSEMENT_FIABILITE } from "./ciblage.js";
 import { SYSTEM_OF, MAX_TOKENS_APPROFONDI } from "./cli.js";
 import { adapter } from "./vocabulaire.js";
 import { ROOT } from "./store.js";
@@ -180,6 +181,53 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.ok(php.includes(`const MAX_TOKENS_APPROFONDI = ${MAX_TOKENS_APPROFONDI};`), "limite approfondie du relais différente du moteur");
   const sdk = fs.readFileSync(path.join(ROOT, "node_modules", "@anthropic-ai", "sdk", "client.js"), "utf8").match(/'anthropic-version': '([0-9-]+)'/);
   assert.ok(sdk && php.includes(`'anthropic-version: ${sdk[1]}'`), "version d'API du relais différente du SDK");
+}
+
+// Panel ciblé : critères respectés, effectifs OFS, taille de communauté déclarée, mineurs sans vote ni vie d'adulte,
+// provenance et limite de fiabilité dites. Sans ciblage (ou avec les valeurs par défaut), le cas reste identique.
+{
+  const tr = (tranche: string, min: number, max: number, s: [number, number], e: [number, number]) => ({ tranche, min, max, suisses: s, etrangers: e });
+  const structure = { source: "test", tranches: [tr("12-15", 12, 15, [40, 40], [10, 10]), tr("16-17", 16, 17, [20, 20], [5, 5]), tr("18-24", 18, 24, [60, 60], [20, 20]), tr("25-34", 25, 34, [100, 100], [60, 60]), tr("35-44", 35, 44, [100, 100], [50, 50]), tr("45-54", 45, 54, [100, 100], [40, 40]), tr("55-64", 55, 64, [90, 90], [20, 20]), tr("65-74", 65, 74, [70, 80], [10, 10]), tr("75+", 75, 92, [50, 70], [5, 5])] };
+  const p16 = structure.tranches.filter((t) => t.min >= 16).reduce((a, t) => a + t.suisses[0] + t.suisses[1] + t.etrangers[0] + t.etrangers[1], 0);
+  const terr: SourceTerritoire = { panel: { ...spec, univers: "résidents de Testville âgés de 16 ans et plus (31.12.2025)", population_16_plus: { valeur: p16, source: "test" }, structure_ages: structure }, cible: { nom: "Testville", canton: "FR", pays: "CH", description: "Commune de test." }, contexte_factuel: ["Fait public de test."], sources: [] };
+  const demarche = { enjeu: "Une alimentation plus locale à la cantine.", objectif: "Des repas plus locaux.", formulation: "Comment rendre les repas de la cantine plus locaux ensemble ?", formats: ["avis_en_ligne"], horizon_mois: 12 };
+  const base = { organisation: { type: "commune" as const, nom: "Commune de Testville" }, territoire: { niveau: "commune" as const, commune_num: 1 }, demarche };
+  const sans = construireCas("t", base, terr, terr, 7);
+  assert.deepEqual(construireCas("t", { ...base, ciblage: { age_min: 16 } }, terr, terr, 7), sans, "un ciblage aux valeurs par défaut change le cas");
+  assert.equal((sans.panel as any).structure_ages, undefined, "structure_ages copiée dans le panel par défaut");
+  assert.equal(sans.cas.panel_cible, undefined);
+
+  const jeunes = construireCas("t", { ...base, ciblage: { age_min: 12, age_max: 17 } }, terr, terr, 7);
+  assert.equal(jeunes.panel.population_16_plus.valeur, 150, "effectif OFS des 12 à 17 ans");
+  assert.equal(jeunes.cas.panel_cible?.libelle, "personnes de 12 à 17 ans");
+  const skJ = generatePanel(jeunes.panel, 48, 7).skeletons;
+  assert.ok(skJ.every((x) => x.age >= 12 && x.age <= 17 && x.mineur && !x.electeur && !x.parti_proche), "mineur hors tranche, électeur ou avec un parti");
+  assert.ok(skJ.every((x) => x.menage === "vit chez ses parents ou l'un d'eux" && !/agricult|employé|cadre|retrait/.test(x.activite)), "mineur avec une vie d'adulte");
+  assert.ok(skJ.filter((x) => x.age < 16).every((x) => x.activite === "élève de l'école obligatoire"));
+  const profilJ = userPersona(jeunes.cas, skJ[0], { angles: [{ id: 1, formulation: "Comment ?" }] } as any);
+  assert.ok(profilJ.includes("- moins de 18 ans :") && profilJ.includes("personnes de 12 à 17 ans"), "profil d'un mineur sans sa situation ni la population visée");
+  assert.ok(userNiveau(jeunes.cas, { angles: [{ id: 1, origine: "decideur", formulation: "Comment ?" }] } as any, 150).includes("150 personnes (population ciblée : personnes de 12 à 17 ans)"));
+  assert.ok(jeunes.cas.panel_cible?.avertissement === AVERTISSEMENT_FIABILITE && jeunes.panel.hypotheses.includes(AVERTISSEMENT_FIABILITE), "limite de fiabilité absente");
+  assert.ok(!userPersona(sans.cas, generatePanel(sans.panel, 48, 7).skeletons[0], { angles: [] } as any).includes("moins de 18 ans :"), "profil par défaut modifié");
+
+  const femmesEtr = construireCas("t", { ...base, ciblage: { sexe: "femmes", nationalite: "etrangers", age_min: 65 } }, terr, terr, 7);
+  assert.equal(femmesEtr.panel.population_16_plus.valeur, 15);
+  const skF = generatePanel(femmesEtr.panel, 48, 7).skeletons;
+  assert.ok(skF.every((x) => x.sexe === "femme" && x.nationalite === "etrangere" && x.age >= 65), "critères de sexe, nationalité ou âge non respectés");
+  assert.ok(femmesEtr.panel.hypotheses.some((h) => h.includes("15 personnes, moins que les 48")), "petite population non signalée");
+
+  const com = construireCas("t", { ...base, ciblage: { communaute: { nom: "  Communauté   test ", taille: 120 } } }, terr, terr, 7);
+  assert.equal(com.panel.population_16_plus.valeur, 120, "la taille déclarée doit être la population représentée");
+  assert.ok(com.cas.panel_cible?.provenance[0].includes("estimation déclarée par Commune de Testville"), "provenance de la taille");
+  assert.ok(com.cas.panel_cible?.provenance[1].includes("OFS, STATPOP 2025"), "provenance de la structure");
+  assert.ok(Math.abs(generatePanel(com.panel, 48, 7).skeletons.reduce((a, x) => a + x.poids, 0) - 120) < 2, "poids d'une communauté");
+  assert.ok(userPersona(com.cas, generatePanel(com.panel, 48, 7).skeletons[0], { angles: [] } as any).includes("communauté « Communauté test ». C'est une part de qui tu es, pas tout"), "appartenance absente ou réductrice");
+  assert.throws(() => construireCas("t", { ...base, ciblage: { communaute: { nom: "x", taille: p16 + 1 } } }, terr, terr, 7), /dépasse/);
+  assert.throws(() => construireCas("t", { ...base, ciblage: { age_min: 13 } } as any, terr, terr, 7), /non proposé/);
+  assert.throws(() => construireCas("t", { ...base, ciblage: { age_min: 12 } } as any, { ...terr, panel: spec }, terr, 7), /pas disponible/);
+  // Groupes déclarés : le ciblage ne s'applique pas.
+  const grp = construireCas("g", { organisation: { type: "ecole", nom: "École" }, groupes: [{ nom: "Élèves", effectif: 30, age_min: 12, age_max: 15 }], demarche, ciblage: { sexe: "femmes" } }, null, terr, 7);
+  assert.equal(grp.cas.panel_cible, undefined);
 }
 
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });

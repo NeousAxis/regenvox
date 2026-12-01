@@ -20,6 +20,7 @@ export const PersonaSkeleton = z.object({
   parti_proche: z.string().nullable(),
   electeur: z.boolean(),
   poids: z.number().positive(),
+  mineur: z.boolean().optional(), // panel ciblé seulement (src/ciblage.ts) : moins de 18 ans
 });
 export type PersonaSkeleton = z.infer<typeof PersonaSkeleton>;
 

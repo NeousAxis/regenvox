@@ -49,5 +49,9 @@ export function estimationParticipants(runId: string): EstimationParticipants | 
       return [f.format, p0 > 0 && p != null ? Math.round((f.participants * p) / p0) : null];
     })),
   }));
-  return { formats, par_formulation, fiabilite: CALIBRATION.demarches, fiabilite_petitions: CALIBRATION.petitions, fiabilite_en_clair: fiabiliteEnClair() };
+  // Panel ciblé : les tests à l'aveugle ne le couvrent pas, la phrase de fiabilité le dit (le Traducteur la recopie telle quelle).
+  const manifest = readJson<{ caseId: string }>(path.join(runDir(runId), "manifest.json"));
+  const cas = path.join(runDir(runId), "..", "..", "cases", manifest.caseId, "case.json");
+  const cible = exists(cas) ? readJson<{ panel_cible?: { avertissement: string } }>(cas).panel_cible : undefined;
+  return { formats, par_formulation, fiabilite: CALIBRATION.demarches, fiabilite_petitions: CALIBRATION.petitions, fiabilite_en_clair: fiabiliteEnClair() + (cible ? ` ${cible.avertissement}` : "") };
 }

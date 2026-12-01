@@ -29,6 +29,14 @@ export function renderRapportPlateforme(runId: string, meta: { organisation: str
   const reco = soc.angle_recommande.angle_id;
   const sources: { label: string; url: string }[] = c.sources ?? [];
   const membres = c.cible.type === "organisation" ? "membres" : "habitants";
+  // Panel ciblé : population visée, provenance de chaque chiffre et limite de fiabilité, en tête du rapport.
+  const cible: { libelle: string; provenance: string[]; avertissement: string } | undefined = c.panel_cible;
+  const sectionCible = cible
+    ? `<section class="panel" style="border-left:4px solid var(--coral)"><h2 style="margin-top:0">Panel ciblé</h2>
+<p><b>Population simulée</b> : ${esc(cible.libelle)}.</p>
+<ul>${cible.provenance.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+<p class="verdict">${esc(cible.avertissement)}</p></section>`
+    : "";
 
   const cartes = m.angles
     .map((a: any, i: number) => {
@@ -125,8 +133,9 @@ ${STYLE}
   <h1>${esc(meta.organisation)}</h1>
   <p class="small">${esc(c.cible.description)}</p>
   <p class="lede"><b>Enjeu</b> : ${esc(c.enjeu)}<br><b>Objectif</b> : ${esc(c.objectif)}</p>
-  <div class="badges"><span class="badge">Panel de ${skels.length} ${membres} simulés</span><span class="badge">${m.angles.length} formulations comparées</span><span class="badge">Résultats conservés chez vous, jamais chez Régénère Plus</span></div>
+  <div class="badges"><span class="badge">Panel ${cible ? "ciblé " : ""}de ${skels.length} ${membres} simulés</span><span class="badge">${m.angles.length} formulations comparées</span><span class="badge">Résultats conservés chez vous, jamais chez Régénère Plus</span></div>
 </header>
+${sectionCible}
 ${tra ? `<section><h2>En bref</h2><p class="lede" style="color:var(--ink)">${esc(tra.synthese)}</p></section>` : ""}
 <section><h2>Les formulations testées</h2><p class="small">Une bonne formulation nomme l'enjeu et l'objectif, sans imposer les chemins : ceux-ci restent ouverts aux ${membres}.</p><div class="grid2">${cartes}</div>${temoins ? `<div class="grid2" style="margin-top:16px">${temoins}</div>` : ""}</section>
 <section class="panel chart"><h2>Propagation simulée sur ${c.horizon_mois} mois</h2>${chart(m.angles, c.horizon_mois)}<p class="legend">Trait plein : part de soutien. Pointillé : opposition active. Moyenne de nombreuses simulations sur un réseau de relations entre ${membres}.</p><ul>${lectures}</ul></section>

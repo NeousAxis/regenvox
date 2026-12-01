@@ -480,6 +480,8 @@ function computeMobilisation(runId: string, skels: PersonaSkeleton[], f: Formula
   const m = loadManifest(runId);
   const spec0 = readJson<{ population_16_plus: number | { valeur: number } }>(path.join(caseDir(m.caseId), "panel.json"));
   const spec = { population_16_plus: typeof spec0.population_16_plus === "number" ? spec0.population_16_plus : spec0.population_16_plus.valeur };
+  const cible = loadCase(m).panel_cible;
+  const qui = cible ? `personnes de la population ciblée (${cible.libelle})` : "résidents de 16 ans et plus";
   const mobs = skels.map((s) => validated<MobilisationOut>(runId, "mobilisation", s.id));
   const test = bt.votes.filter((v: any) => v.role === "test" && v.reel_participation != null);
   const ratio = (vs: any[]) => {
@@ -501,8 +503,8 @@ function computeMobilisation(runId: string, skels: PersonaSkeleton[], f: Formula
     formats_preferes: formatsPreferes(mobs, skels),
     angles: f.angles.map((a) => mobilisationMetrics(a.id, mobs, skels, spec.population_16_plus, facteur, seed + 500 + a.id, acteurs)),
     note: !test.length
-      ? `Mobilisation : probabilités déclarées par chaque persona, pondérées, converties en habitants sur ${spec.population_16_plus} résidents de 16 ans et plus. Aucune votation passée n'a servi à les corriger : ces effectifs sont des plafonds.`
-      : `Mobilisation : probabilités déclarées par chaque persona, pondérées, converties en habitants sur ${spec.population_16_plus} résidents de 16 ans et plus. Version corrigée : multipliée par ${facteur}, rapport entre la participation réelle et la participation annoncée par le panel sur les ${peuSuivis.length} votations les moins suivies (sur l'ensemble des ${test.length} votations, le rapport est de ${facteurGlobal}, mais des erreurs de sens contraire s'y compensent). Les effectifs bruts sont des plafonds.`,
+      ? `Mobilisation : probabilités déclarées par chaque persona, pondérées, converties en habitants sur ${spec.population_16_plus} ${qui}. Aucune votation passée n'a servi à les corriger : ces effectifs sont des plafonds.`
+      : `Mobilisation : probabilités déclarées par chaque persona, pondérées, converties en habitants sur ${spec.population_16_plus} ${qui}. Version corrigée : multipliée par ${facteur}, rapport entre la participation réelle et la participation annoncée par le panel sur les ${peuSuivis.length} votations les moins suivies (sur l'ensemble des ${test.length} votations, le rapport est de ${facteurGlobal}, mais des erreurs de sens contraire s'y compensent). Les effectifs bruts sont des plafonds.`,
   };
 }
 
@@ -517,6 +519,8 @@ export function buildDossier(runId: string) {
     enjeu: c.enjeu,
     objectif: c.objectif,
     contexte_factuel: c.contexte_factuel,
+    // Panel ciblé : population visée, provenance de chaque chiffre et avertissement de fiabilité, à restituer tels quels.
+    ...(c.panel_cible ? { panel_cible: c.panel_cible } : {}),
     angles: metrics.angles.map((a: any) => ({
       id: a.angle_id,
       formulation: a.formulation,

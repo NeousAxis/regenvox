@@ -10,7 +10,8 @@ export interface PanelSpec {
   pays?: string; // absent = Suisse ; sinon, les hypothèses du rapport ne parlent ni d'agriculteurs ni du Conseil national
   univers: string;
   population_16_plus: { valeur: number; source: string };
-  tranches_age: { tranche: string; min: number; max: number; part: number; part_etrangers?: number }[];
+  // part_femmes par tranche : panel ciblé seulement (src/ciblage.ts) ; sinon, part_femmes globale.
+  tranches_age: { tranche: string; min: number; max: number; part: number; part_etrangers?: number; part_femmes?: number }[];
   source_age: string;
   part_etrangers: { valeur: number; source: string };
   part_femmes: { valeur: number; source: string };
@@ -31,6 +32,8 @@ export interface PanelSpec {
   source_partis: string;
   lieux_de_vie: { lieu: string; part: number }[];
   hypotheses: string[];
+  // Panel ciblé (src/ciblage.ts) : population_16_plus est alors la population ciblée, et les moins de 18 ans sont des élèves.
+  ciblage?: { libelle: string; population_territoire_16_plus: number; mineurs: boolean };
 }
 
 function quotas(parts: number[], n: number): number[] {
@@ -115,7 +118,7 @@ export function generatePanel(spec: PanelSpec, N: number, seed: number) {
   // Avec un petit panel, un tirage au hasard déforme trop la composition (constaté sur le run-001).
   const q = quotas(spec.tranches_age.map((t) => t.part), nOther);
   const nForeign = distribute(spec.tranches_age.map((t, ti) => (t.part_etrangers ?? spec.part_etrangers.valeur) * q[ti]));
-  const nWomen = distribute(spec.tranches_age.map((_, ti) => spec.part_femmes.valeur * q[ti]));
+  const nWomen = distribute(spec.tranches_age.map((t, ti) => (t.part_femmes ?? spec.part_femmes.valeur) * q[ti]));
   const nActive = spec.tranches_age.reduce((s, t, ti) => s + (t.min >= 20 && t.max <= 64 ? q[ti] : 0), 0);
   const activities = rng.shuffle(
     quotas(spec.activites_actifs.map((a) => a.part), nActive).flatMap((n, i) => Array(n).fill(spec.activites_actifs[i].activite) as string[]),
@@ -128,8 +131,11 @@ export function generatePanel(spec: PanelSpec, N: number, seed: number) {
       const age = rng.int(t.min, t.max);
       const suisse = !foreignFlags[k];
       const electeur = suisse && age >= 18;
+      // Panel ciblé : un mineur est élève ou en formation et vit chez ses parents (jamais seul ni en couple).
+      const mineur = !!spec.ciblage && age < 18;
       let activite: string;
-      if (t.max <= 24 && age < 20) activite = "en formation (apprentissage ou études)";
+      if (mineur && age < 16) activite = "élève de l'école obligatoire";
+      else if (t.max <= 24 && age < 20) activite = "en formation (apprentissage ou études)";
       else if (t.min >= 65) activite = "retraité·e";
       else if (t.min >= 20 && t.max <= 64) activite = activities.pop()!;
       else activite = rng.next() < 0.6 ? "en formation (apprentissage ou études)" : "jeune employé·e ou apprenti·e en fin de formation";
@@ -140,11 +146,12 @@ export function generatePanel(spec: PanelSpec, N: number, seed: number) {
         sexe: womanFlags[k] ? "femme" : "homme",
         nationalite: suisse ? "suisse" : "etrangere",
         activite,
-        menage: menageFor(age, rng.next),
+        menage: mineur ? "vit chez ses parents ou l'un d'eux" : menageFor(age, rng.next),
         lieu_de_vie: pickW(spec.lieux_de_vie.map((l) => ({ v: l.lieu, w: l.part }))),
         parti_proche: null,
         electeur,
         poids: (pOther * t.part) / Math.max(1, q[ti]),
+        ...(mineur ? { mineur: true } : {}),
       });
     }
   });
@@ -165,8 +172,8 @@ export function generatePanel(spec: PanelSpec, N: number, seed: number) {
   ] : [
     `Univers du panel : ${spec.univers}. Population de référence ${spec.population_16_plus.valeur} (${spec.population_16_plus.source}).`,
     nAgri > Math.round(ag.part_16_plus * N)
-      ? `Agriculteurs suréchantillonnés (${nAgri} personas) puis repondérés à leur part réelle (${(ag.part_16_plus * 100).toFixed(1).replace(".", ",")} % des 16 ans et plus, ${ag.source}).`
-      : `Agriculteurs : ${nAgri} persona${nAgri > 1 ? "s" : ""} sur ${N}, selon leur part réelle (${(ag.part_16_plus * 100).toFixed(1).replace(".", ",")} % des 16 ans et plus, ${ag.source}).`,
+      ? `Agriculteurs suréchantillonnés (${nAgri} personas) puis repondérés à leur part réelle (${(ag.part_16_plus * 100).toFixed(1).replace(".", ",")} % ${spec.ciblage ? "de la population ciblée" : "des 16 ans et plus"}, ${ag.source}).`
+      : `Agriculteurs : ${nAgri} persona${nAgri > 1 ? "s" : ""} sur ${N}, selon leur part réelle (${(ag.part_16_plus * 100).toFixed(1).replace(".", ",")} % ${spec.ciblage ? "de la population ciblée" : "des 16 ans et plus"}, ${ag.source}).`,
     `Sensibilité politique répartie par quotas selon les résultats du Conseil national 2023 dans la commune (${spec.source_partis}), appliquée à tous les électeurs non agriculteurs : approximation, car ces parts décrivent les votants, pas l'ensemble du corps électoral. Pour les agriculteurs, sensibilité politique non renseignée, faute de donnée locale : le persona l'infère de son profil.`,
     "Nationalité, sexe et activité professionnelle répartis par quotas pour respecter les proportions malgré la petite taille du panel.",
     "Composition des ménages et lieux de vie dans la commune : hypothèses génériques, non sourcées.",
