@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { nomFichierPdf, telechargerProjet } from '../stockage'
+import { enregistrerProjet, nomFichierPdf, telechargerProjet } from '../stockage'
 import { declencherTelechargement, fabriquerPdf } from '../pdf'
 import { useTitre } from '../titre'
 import { useProjet } from '../useProjet'
 import { moteur } from '../moteur'
 import { prospectiveExploitable } from '../consultation/simulation'
+import PanneauDecidim from '../components/PanneauDecidim'
+import type { Projet } from '../moteur'
 
 // Le rapport est affiché dans un cadre isolé : aucun script du rapport ne s'exécute
 // (pas de allow-scripts). allow-same-origin permet seulement à la page de mesurer
@@ -16,7 +18,12 @@ const SANDBOX = 'allow-same-origin allow-modals allow-popups allow-popups-to-esc
 export default function Rapport() {
   const { id = '' } = useParams()
   const { t } = useLanguage()
-  const { projet, stockageEchec } = useProjet(id)
+  const { projet, setProjet, stockageEchec } = useProjet(id)
+  // Lien avec Decidim modifié depuis la page : le rapport se remet en page, la simulation est enregistrée.
+  const enregistrer = useCallback((p: Projet) => {
+    setProjet(p)
+    enregistrerProjet(p).catch(() => undefined)
+  }, [setProjet])
   const cadre = useRef<HTMLIFrameElement>(null)
   const [hauteur, setHauteur] = useState<number | null>(null)
   // Rapport remis en page avec la version actuelle du moteur ; à défaut, celui enregistré à la fin du test.
@@ -205,6 +212,7 @@ export default function Rapport() {
             {t('rapport.sauvegarde.lien')}
           </button>
         </p>
+        <PanneauDecidim projet={projet} enregistrer={enregistrer} />
         {prospectiveExploitable(projet) && (
           <section aria-labelledby="passer" className="mt-6 rounded-2xl border border-ocean/40 bg-white p-5 max-w-3xl">
             <h2 id="passer" className="font-serif text-xl font-bold text-dark">{t('cons.passer.titre')}</h2>

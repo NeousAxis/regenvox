@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { TranslationKey } from '../i18n/translations'
 import { moteur } from '../moteur'
@@ -17,6 +17,10 @@ import type { QuartierChoisi } from '../components/ChoixQuartier'
 import LienAbonnement from '../components/LienAbonnement'
 import AbonnementSurPlace from '../components/AbonnementSurPlace'
 import SaisieCle, { BlocRassurance, clePerso, useSaisieCle, validerCle } from '../components/SaisieCle'
+import ImportDecidim from '../components/ImportDecidim'
+import type { OrigineCommune } from '../components/ImportDecidim'
+import { validerLienDecidim } from '../../../src/decidim'
+import type { DemarcheDecidim, LienDecidim } from '../../../src/decidim'
 
 // Formulaire guidé en quatre étapes. Rien ne quitte le navigateur, sauf la clé
 // envoyée au fournisseur choisi au moment de la vérifier et de lancer le test.
@@ -48,6 +52,7 @@ interface Brouillon {
   formulation: string
   formats: string[]
   horizon: string
+  decidim: LienDecidim | null // démarche importée depuis Decidim, gardée avec la simulation
 }
 
 type Erreurs = Record<string, TranslationKey>
@@ -72,6 +77,7 @@ const BROUILLON_VIDE: Brouillon = {
   formulation: '',
   formats: [],
   horizon: '12',
+  decidim: null,
 }
 
 let compteurUid = 0
@@ -84,6 +90,7 @@ function brouillonInitial(): Brouillon {
   const fusion = { ...BROUILLON_VIDE, ...b }
   if (!Array.isArray(fusion.groupes)) fusion.groupes = []
   if (!Array.isArray(fusion.formats)) fusion.formats = []
+  fusion.decidim = validerLienDecidim(fusion.decidim) ?? null
   const q = fusion.quartier as unknown
   if (!(typeof q === 'object' && q !== null && typeof (q as QuartierChoisi).id === 'string' && typeof (q as QuartierChoisi).nom === 'string')) fusion.quartier = null
   if (typeof fusion.etape !== 'number' || fusion.etape < 1 || fusion.etape > TOTAL_ETAPES) fusion.etape = 1
@@ -344,6 +351,16 @@ export default function Nouveau() {
   const saisieCle = useSaisieCle()
   // Simulation approfondie : avec un abonnement vérifié qui la permet, ou avec sa propre clé API.
   const location = useLocation()
+  // Lien profond /nouveau?decidim=<adresse encodée> (module decidim-regenvox) : l'adresse est lue une fois, puis retirée de la barre.
+  const [parametresUrl, setParametresUrl] = useSearchParams()
+  const adresseDecidim = useRef(parametresUrl.get('decidim'))
+  useEffect(() => {
+    if (!parametresUrl.has('decidim')) return
+    const p = new URLSearchParams(parametresUrl)
+    p.delete('decidim')
+    setParametresUrl(p, { replace: true, state: location.state })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Au retour du paiement (page Merci), la simulation demande le test approfondi : on le remet dès que le code passe.
   const retourApprofondi = useRef((location.state as { profondeur?: string } | null)?.profondeur === 'approfondi')
   const [profondeur, setProfondeur] = useState<'standard' | 'approfondi'>(retourApprofondi.current ? 'approfondi' : 'standard')
@@ -395,6 +412,29 @@ export default function Nouveau() {
   const err = (cle: string) => (visibles[cle] ? t(visibles[cle]) : undefined)
   const erreursCle = validerCle(saisieCle.etat)
   const erreursCleVisibles = montrerErreursCle ? erreursCle : {}
+
+  // Démarche lue sur Decidim : enjeu, objectif et formulation repris de la page publique ; commune de la plateforme.
+  function importerDecidim(r: DemarcheDecidim, commune: Commune | null, _origine: OrigineCommune, quartier: QuartierChoisi | null) {
+    setB((x) => {
+      const s: Brouillon = {
+        ...x,
+        decidim: r.lien,
+        enjeu: r.champs.enjeu || x.enjeu,
+        objectif: r.champs.objectif || x.objectif,
+        formulation: r.champs.formulation || x.formulation,
+      }
+      if (!x.nom.trim() && r.organisation) s.nom = r.organisation.slice(0, 200)
+      if (commune) {
+        if (!x.type) s.type = 'commune'
+        if (s.type === 'commune' || (s.type === 'ong' && x.publicOng === 'territoire')) {
+          if (s.type === 'ong') s.niveau = 'commune'
+          s.commune = commune
+          s.quartier = quartier
+        }
+      }
+      return s
+    })
+  }
 
   function choisirType(type: TypeOrganisation) {
     setB((x) => {
@@ -491,6 +531,7 @@ export default function Nouveau() {
     let projet: Projet
     try {
       projet = moteur.creer({ ...construireParametres(b, lang), ...(profondeur === 'approfondi' ? { profondeur } : {}) })
+      if (b.decidim) projet.decidim = b.decidim
     } catch (e) {
       setErreurLancement(t('nouveau.erreurLancement', { message: e instanceof Error ? e.message : String(e) }))
       setLancement(false)
@@ -537,6 +578,14 @@ export default function Nouveau() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-14">
         <h1 className="font-serif text-3xl md:text-4xl font-bold text-dark">{t('nouveau.titre')}</h1>
         <p className="mt-2 text-dark-light">{t('nouveau.intro')}</p>
+
+        <ImportDecidim
+          lien={b.decidim}
+          adresseInitiale={adresseDecidim.current}
+          visible={etape === 1}
+          onImport={importerDecidim}
+          onRetirer={() => maj({ decidim: null })}
+        />
 
         {/* Progression */}
         <div className="mt-8">
@@ -965,6 +1014,7 @@ export default function Nouveau() {
                         ['recap.formulation', b.formulation.trim(), 3],
                         ['recap.formats', FORMATS.filter((f) => b.formats.includes(f)).map((f) => t(`format.${f}`)).join(', '), 3],
                         ['recap.horizon', `${b.horizon.trim()} ${t('dem.horizon.unite')}`, 3],
+                        ...(b.decidim ? [['decidim.recap', b.decidim.proposition?.titre || b.decidim.espace.titre, 1]] : []),
                       ] as [TranslationKey, string, number][]
                     ).map(([cle, valeur, n]) => (
                       <div key={cle} className="py-3 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">

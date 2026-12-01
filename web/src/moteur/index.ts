@@ -22,6 +22,11 @@ export interface Abonnement { nom: string; approfondi: boolean; periode: "mois" 
 export interface OffreGratuite { restant_reseau: number; budget_ok: boolean }
 export type EtatEtape = "a_faire" | "en_cours" | "fait" | "erreur";
 export interface Etape { cle: string; libelle: string; etat: EtatEtape }
+export type { LienDecidim } from "../../../src/decidim";
+import type { LienDecidim, FormulationExport } from "../../../src/decidim";
+import type { EstimationParticipants } from "../../../src/niveau";
+// Ce que la page du rapport relit d'une simulation terminée, sans appel à l'IA.
+export interface DonneesSimulation { formulations: FormulationExport[]; recommandee: number | null; estimation: EstimationParticipants | null }
 export interface Projet {
   version: 1;
   id: string;
@@ -33,12 +38,14 @@ export interface Projet {
   rapport_html?: string;
   fichiers: Record<string, string>; // état interne du moteur, opaque pour l'interface, à sauvegarder tel quel
   usage?: { tokens_entree: number; tokens_sortie: number };
+  decidim?: LienDecidim; // démarche Decidim liée (importée, ou liée depuis le rapport) et dernière participation réelle lue
 }
 export interface Moteur {
   creer(p: ParametresTest): Projet; // projet initial, étapes à faire, rien n'est lancé
   executer(projet: Projet, cle: CleApi, suivi: (p: Projet) => void, signal?: AbortSignal): Promise<Projet>; // lance ou reprend ; appelle suivi à chaque changement
   verifierCle(cle: CleApi): Promise<{ ok: boolean; message?: string; modeles?: string[]; abonnement?: Abonnement; gratuit?: OffreGratuite }>; // modeles : pour « autre » ; abonnement : pour « regenvox » ; gratuit : offre ouverte et tests restants
   rendreRapport?(projet: Projet): string | null; // rapport d'un test terminé remis en page avec la version actuelle, sans appel à l'IA
+  extraire?(projet: Projet): DonneesSimulation | null; // formulations et estimation d'une simulation terminée, sans appel à l'IA
 }
 
 import { moteurMaquette } from "./maquette";
