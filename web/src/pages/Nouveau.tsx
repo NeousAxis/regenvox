@@ -14,7 +14,7 @@ import RechercheCommune from '../components/RechercheCommune'
 import type { Commune } from '../components/RechercheCommune'
 import LienAbonnement from '../components/LienAbonnement'
 import AbonnementSurPlace from '../components/AbonnementSurPlace'
-import SaisieCle, { BlocRassurance, useSaisieCle, validerCle } from '../components/SaisieCle'
+import SaisieCle, { BlocRassurance, clePerso, useSaisieCle, validerCle } from '../components/SaisieCle'
 
 // Formulaire guidé en quatre étapes. Rien ne quitte le navigateur, sauf la clé
 // envoyée au fournisseur choisi au moment de la vérifier et de lancer le test.
@@ -334,12 +334,18 @@ export default function Nouveau() {
   const [erreurLancement, setErreurLancement] = useState<string | null>(null)
   const [montrerErreursCle, setMontrerErreursCle] = useState(false)
   const saisieCle = useSaisieCle()
-  // Test approfondi : seulement avec un abonnement vérifié qui le permet.
+  // Simulation approfondie : avec un abonnement vérifié qui la permet, ou avec sa propre clé API.
   const location = useLocation()
   // Au retour du paiement (page Merci), la simulation demande le test approfondi : on le remet dès que le code passe.
   const retourApprofondi = useRef((location.state as { profondeur?: string } | null)?.profondeur === 'approfondi')
   const [profondeur, setProfondeur] = useState<'standard' | 'approfondi'>(retourApprofondi.current ? 'approfondi' : 'standard')
-  const approfondiPermis = saisieCle.etat.fournisseur === 'regenvox' && !!saisieCle.abonnement?.approfondi
+  const approfondiPermis = (saisieCle.etat.fournisseur === 'regenvox' && !!saisieCle.abonnement?.approfondi) || clePerso(saisieCle.etat.fournisseur)
+  // Arrivée depuis la formule « votre clé API » de la page Abonnement : la clé personnelle est choisie d'office
+  // (Anthropic, recommandé), sauf si une clé personnelle est déjà mémorisée.
+  useEffect(() => {
+    if ((location.state as { formule?: string } | null)?.formule === 'cle' && !clePerso(saisieCle.etat.fournisseur)) saisieCle.modifier({ fournisseur: 'anthropic' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Code d'abonnement déjà présent (mémorisé, ou rempli au retour du paiement) : il est vérifié tout seul.
   useEffect(() => {
     if (saisieCle.etat.fournisseur === 'regenvox' && saisieCle.etat.cle && saisieCle.verification.statut === 'aucune') void saisieCle.verifier()

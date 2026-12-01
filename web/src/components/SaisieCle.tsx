@@ -90,17 +90,17 @@ export function validerCle(e: EtatCle): ErreursCle {
   return erreurs
 }
 
-// Clés personnelles : plus proposées sur le site depuis le 27.11.2026 (l'abonnement les remplace) ; une clé mémorisée avant est ignorée.
-const AVANCES: Fournisseur[] = ['anthropic', 'mistral', 'openai', 'autre']
+// Formule « votre clé API » (décision de Cyril du 01.12.2026, pour les administrations et les entreprises) : simulation
+// simple et approfondie, facturées par leur fournisseur d'IA. Claude est recommandé (seuls modèles mesurés).
+export const AVANCES: Fournisseur[] = ['anthropic', 'mistral', 'openai', 'autre']
+export const clePerso = (f: Fournisseur | '') => AVANCES.includes(f as Fournisseur)
 
 // État de la saisie de la clé, partagé par le formulaire et la reprise d'un test.
 // sansGratuit : pour la synthèse d'une consultation réelle, qui n'est pas un test de démarche.
 export function useSaisieCle({ sansGratuit = false }: { sansGratuit?: boolean } = {}) {
   const [etat, setEtat] = useState<EtatCle>(() => {
     const memo = lireCleMemorisee()
-    // Depuis le 27.11.2026, le site ne propose plus de clé personnelle (l'abonnement la remplace) : une clé
-    // mémorisée avant n'est pas reprise.
-    if (!memo || AVANCES.includes(memo.fournisseur as Fournisseur)) return { fournisseur: '', cle: '', memoriser: false, ...VIDE }
+    if (!memo) return { fournisseur: '', cle: '', memoriser: false, ...VIDE }
     const service = SERVICES_AUTRES.find((s) => s.adresse === memo.adresse)?.code ?? (memo.adresse ? 'perso' : '')
     return {
       fournisseur: memo.fournisseur, cle: memo.cle, memoriser: true, ...VIDE,
@@ -207,34 +207,48 @@ export default function SaisieCle({ etat, abonnement, offre, modifier, verificat
   const verifActuelle = (verification.statut === 'ok' || verification.statut === 'ko') && verification.pour !== sig ? null : verification
 
   const abo = etat.fournisseur === 'regenvox'
-  type Choix = { code: Fournisseur; nom: TranslationKey; desc: TranslationKey }
+  const perso = clePerso(etat.fournisseur)
+  // « perso » : la formule « votre clé API », qui ouvre ensuite le choix du fournisseur (Anthropic par défaut).
+  type Choix = { code: Fournisseur | 'perso'; nom: TranslationKey; desc: TranslationKey }
   const principaux: Choix[] = [
     ...(offreOuverte ? [{ code: 'gratuit', nom: 'cle.gratuit', desc: 'cle.gratuit.desc' } as Choix] : []),
     { code: 'regenvox', nom: 'cle.regenvox', desc: 'cle.regenvox.desc' },
+    { code: 'perso', nom: 'cle.perso', desc: 'cle.perso.desc' },
   ]
-  const carte = (f: Choix, premier: boolean) => (
-    <label
-      key={f.code}
-      className={`flex items-start gap-3 rounded-xl border-2 p-4 cursor-pointer transition-colors ${
-        etat.fournisseur === f.code ? 'border-ocean-dark bg-mist/40' : 'border-mist hover:border-sky'
-      }`}
-    >
-      <input
-        id={premier ? idFournisseur : undefined}
-        type="radio"
-        name={`${base}-fournisseur`}
-        value={f.code}
-        checked={etat.fournisseur === f.code}
-        onChange={() => modifier({ fournisseur: f.code })}
-        className="mt-1 w-5 h-5 accent-ocean-dark shrink-0"
-        aria-invalid={erreurs.fournisseur ? true : undefined}
-      />
-      <span>
-        <span className="block font-semibold">{t(f.nom)}</span>
-        <span className="block text-sm text-dark-light">{t(f.desc)}</span>
-      </span>
-    </label>
-  )
+  const fournisseursPerso: Choix[] = [
+    { code: 'anthropic', nom: 'cle.anthropic', desc: 'cle.anthropic.desc' },
+    { code: 'openai', nom: 'cle.openai', desc: 'cle.openai.desc' },
+    { code: 'mistral', nom: 'cle.mistral', desc: 'cle.mistral.desc' },
+    { code: 'autre', nom: 'cle.autre', desc: 'cle.autre.desc' },
+  ]
+  const carte = (f: Choix, premier: boolean, groupe = 'fournisseur') => {
+    const coche = f.code === 'perso' ? perso : etat.fournisseur === f.code
+    return (
+      <label
+        key={f.code}
+        className={`flex items-start gap-3 rounded-xl border-2 p-4 cursor-pointer transition-colors ${
+          coche ? 'border-ocean-dark bg-mist/40' : 'border-mist hover:border-sky'
+        }`}
+      >
+        <input
+          id={premier ? idFournisseur : undefined}
+          type="radio"
+          name={`${base}-${groupe}`}
+          value={f.code}
+          checked={coche}
+          onChange={() => modifier({ fournisseur: f.code === 'perso' ? (perso ? etat.fournisseur : 'anthropic') : f.code })}
+          className="mt-1 w-5 h-5 accent-ocean-dark shrink-0"
+          aria-invalid={erreurs.fournisseur ? true : undefined}
+        />
+        <span>
+          <span className="block font-semibold">{t(f.nom)}</span>
+          <span className="block text-sm text-dark-light">{t(f.desc)}</span>
+        </span>
+      </label>
+    )
+  }
+  const recommandation: TranslationKey | null =
+    etat.fournisseur === 'anthropic' ? 'cle.reco.anthropic' : etat.fournisseur === 'openai' ? 'cle.reco.openai' : etat.fournisseur === 'mistral' ? 'cle.reco.mistral' : etat.fournisseur === 'autre' ? 'cle.reco.autre' : null
   const service = SERVICES_AUTRES.find((s) => s.code === etat.service)
 
   const aideCle: TranslationKey =
@@ -244,14 +258,29 @@ export default function SaisieCle({ etat, abonnement, offre, modifier, verificat
     <div className="space-y-6">
       <fieldset aria-describedby={decritPar(erreurs.fournisseur && `${base}-err-f`)}>
         <legend className="font-semibold text-dark mb-2">{t('cle.fournisseur.label')}</legend>
-        <div className="grid gap-3 sm:grid-cols-2">{principaux.map((f, i) => carte(f, i === 0))}</div>
-        {!abo && (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{principaux.map((f, i) => carte(f, i === 0))}</div>
+        {!abo && !perso && (
           <p className="mt-2 text-sm">
             <LienAbonnement />
           </p>
         )}
         <MessageErreur id={`${base}-err-f`}>{erreurs.fournisseur && t(erreurs.fournisseur)}</MessageErreur>
       </fieldset>
+
+      {perso && (
+        <fieldset className="space-y-3">
+          <legend className="font-semibold text-dark mb-2">{t('cle.perso.fournisseur')}</legend>
+          <p className="text-sm text-dark-light">{t('cle.avance.aide')}</p>
+          <div className="grid gap-3 sm:grid-cols-2">{fournisseursPerso.map((f) => carte(f, false, 'fournisseur-perso'))}</div>
+          {recommandation && (
+            <div role="note" className="rounded-xl border border-ocean/40 bg-white p-4 text-sm leading-relaxed">
+              <p className="font-semibold text-dark">{t('cle.reco.titre')}</p>
+              <p className="mt-1 text-dark">{t(recommandation)}</p>
+              <p className="mt-2 text-dark-light">{t('cle.reco.approfondie')}</p>
+            </div>
+          )}
+        </fieldset>
+      )}
 
       {gratuit && offreOuverte && (
         <p role="status" className={`text-sm ${offreOuverte.restant_reseau > 0 && offreOuverte.budget_ok ? 'text-dark' : 'font-medium text-alerte'}`}>

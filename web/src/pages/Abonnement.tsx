@@ -57,6 +57,25 @@ export default function Abonnement() {
 
       {choix && <Paiement formule={choix} onRetour={() => setChoix(null)} />}
 
+      {/* Seconde formule : la clé API de l'organisation (administrations, entreprises), sans abonnement. */}
+      {!choix && (
+        <section aria-labelledby="formule-cle" className="rounded-2xl border border-mist bg-white p-6 flex flex-col gap-4">
+          <div>
+            <h2 id="formule-cle" className="font-serif text-2xl font-bold text-dark">{t('abo.cle.titre')}</h2>
+            <p className="mt-1 text-xl font-semibold text-ocean-dark">{t('abo.cle.prix')}</p>
+            <p className="mt-2 text-dark leading-relaxed">{t('abo.cle.texte')}</p>
+          </div>
+          <ul className="space-y-2 text-dark leading-relaxed list-disc pl-5">
+            <li>{t('abo.approfondi.oui')}</li>
+            <li>{t('abo.cle.reco')}</li>
+            <li className="text-dark-light">{t('abo.consultation')}</li>
+          </ul>
+          <Link to="/nouveau" state={{ formule: 'cle' }} className="btn btn-secondaire self-start">
+            {t('abo.cle.lancer')}
+          </Link>
+        </section>
+      )}
+
       <div className="rounded-2xl bg-mist/40 p-6 space-y-2 text-dark-light leading-relaxed">
         <p>{t('abo.note.stripe')}</p>
         <p>{t('abo.note.code')}</p>
