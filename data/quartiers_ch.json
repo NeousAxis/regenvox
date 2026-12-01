@@ -16,6 +16,7 @@
      "canton": "VD",
      "description": "Quartier statistique Centre de la ville de Lausanne (secteurs : Rue Centrale, Chauderon, Flon, Montbenon, Gare / Petit-Chêne, Georgette, Avant-Poste, Marterey, Cité, Riponne / Tunnel). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Centre (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 11851,
@@ -178,7 +179,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,05) pour retrouver la part publiée pour le quartier (46,8 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (49,4 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -238,6 +238,7 @@
      "canton": "VD",
      "description": "Quartier statistique Maupas / Valency de la ville de Lausanne (secteurs : Maupas, Av. d'Echallens, Montétan, Chablière, Valency). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Maupas / Valency (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 12097,
@@ -400,7 +401,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,03) pour retrouver la part publiée pour le quartier (45,3 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (50,8 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -460,6 +460,7 @@
      "canton": "VD",
      "description": "Quartier statistique Sébeillon / Malley de la ville de Lausanne (secteurs : Av. de Morges, Rue de Sébeillon, Tivoli, Prélaz, Gare de Sébeillon, Av. de Provence, Malley). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Sébeillon / Malley (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 10028,
@@ -622,7 +623,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,15) pour retrouver la part publiée pour le quartier (50,9 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (49,5 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -682,6 +682,7 @@
      "canton": "VD",
      "description": "Quartier statistique Montoie / Bourdonnette de la ville de Lausanne (secteurs : Montoie, Vallée de la Jeunesse, Pyramides, Prés-de-Vidy, Bourget, Bourdonnette). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Montoie / Bourdonnette (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 6603,
@@ -844,7 +845,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,2) pour retrouver la part publiée pour le quartier (52,5 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (50,4 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -904,6 +904,7 @@
      "canton": "VD",
      "description": "Quartier statistique Montriond / Cour de la ville de Lausanne (secteurs : Marc-Dufour, Milan, Les Cèdres, Cour, Mont-d'Or, Bellerive). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Montriond / Cour (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 7417,
@@ -1066,7 +1067,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,94) pour retrouver la part publiée pour le quartier (40,3 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (51,1 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -1126,6 +1126,7 @@
      "canton": "VD",
      "description": "Quartier statistique Sous-Gare / Ouchy de la ville de Lausanne (secteurs : Grancy, Harpe, Av. d'Ouchy, Ouchy). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Sous-Gare / Ouchy (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 9524,
@@ -1288,7 +1289,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,88) pour retrouver la part publiée pour le quartier (37,2 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (51,9 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -1348,6 +1348,7 @@
      "canton": "VD",
      "description": "Quartier statistique Montchoisi de la ville de Lausanne (secteurs : Montchoisi, Elysée). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Montchoisi (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 3296,
@@ -1510,7 +1511,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,87) pour retrouver la part publiée pour le quartier (37,2 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (53,7 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -1570,6 +1570,7 @@
      "canton": "VD",
      "description": "Quartier statistique Florimont / Chissiez de la ville de Lausanne (secteurs : Florimont, Av. Rambert, Chissiez). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Florimont / Chissiez (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5010,
@@ -1732,7 +1733,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,94) pour retrouver la part publiée pour le quartier (40,1 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (52,5 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -1792,6 +1792,7 @@
      "canton": "VD",
      "description": "Quartier statistique Mousquines / Bellevue de la ville de Lausanne (secteurs : Mon-Repos, Av. Secrétan, Ch. de la Vuachère). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Mousquines / Bellevue (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 2288,
@@ -1954,7 +1955,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,83) pour retrouver la part publiée pour le quartier (35,0 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (52,5 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -2014,6 +2014,7 @@
      "canton": "VD",
      "description": "Quartier statistique Vallon / Béthusy de la ville de Lausanne (secteurs : Le Vallon, Hôpitaux, Victor-Ruffy, Béthusy). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Vallon / Béthusy (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5742,
@@ -2176,7 +2177,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,98) pour retrouver la part publiée pour le quartier (42,9 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (53,1 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -2236,6 +2236,7 @@
      "canton": "VD",
      "description": "Quartier statistique Chailly / Rovéréaz de la ville de Lausanne (secteurs : Chailly, Plaisante, Bois de Rovéréaz, Craivavers, Devin). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Chailly / Rovéréaz (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 8187,
@@ -2398,7 +2399,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,85) pour retrouver la part publiée pour le quartier (34,9 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (52,5 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -2458,6 +2458,7 @@
      "canton": "VD",
      "description": "Quartier statistique Sallaz / Vennes / Séchaud de la ville de Lausanne (secteurs : La Sallaz, Vennes, Rte de Berne, Valmont, Grangette, Praz-Séchaud, Ch. des Roches, Grand-Vennes). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Sallaz / Vennes / Séchaud (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 13260,
@@ -2620,7 +2621,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,05) pour retrouver la part publiée pour le quartier (45,1 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (51,2 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -2680,6 +2680,7 @@
      "canton": "VD",
      "description": "Quartier statistique Sauvabelin de la ville de Lausanne (secteurs : Sauvabelin, Pré-Fleuri). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Sauvabelin (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 785,
@@ -2842,7 +2843,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,12) pour retrouver la part publiée pour le quartier (48,8 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (51,2 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -2902,6 +2902,7 @@
      "canton": "VD",
      "description": "Quartier statistique Borde / Bellevaux de la ville de Lausanne (secteurs : Borde, Rouvraie, Bellevaux, Rte du Signal). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Borde / Bellevaux (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 8362,
@@ -3064,7 +3065,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,14) pour retrouver la part publiée pour le quartier (48,1 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (50,9 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -3124,6 +3124,7 @@
      "canton": "VD",
      "description": "Quartier statistique Vinet / Pontaise de la ville de Lausanne (secteurs : Pré-du-Marché, Valentin, Pontaise). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Vinet / Pontaise (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 6539,
@@ -3286,7 +3287,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,0) pour retrouver la part publiée pour le quartier (43,9 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (51,3 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -3346,6 +3346,7 @@
      "canton": "VD",
      "description": "Quartier statistique Bossons / Blécherette de la ville de Lausanne (secteurs : Stade, Ancien-Stand, Bois-Mermet, Bois-Gentil, Bossons, Blécherette). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Bossons / Blécherette (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 8289,
@@ -3508,7 +3509,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,02) pour retrouver la part publiée pour le quartier (43,6 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (52,4 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -3568,6 +3568,7 @@
      "canton": "VD",
      "description": "Quartier statistique Beaulieu / Grey / Boisy de la ville de Lausanne (secteurs : Beaulieu, Bergières, Pierrefleur). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Beaulieu / Grey / Boisy (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5390,
@@ -3730,7 +3731,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,68) pour retrouver la part publiée pour le quartier (27,3 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (54,1 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -3790,6 +3790,7 @@
      "canton": "VD",
      "description": "Quartier statistique Zones foraines de la ville de Lausanne (secteurs : Les Râpes, Montheron, Vernand). Commune du canton de Vaud (District de Lausanne), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Zones foraines (Lausanne) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 3937,
@@ -3952,7 +3953,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,81) pour retrouver la part publiée pour le quartier (35,1 %, tous âges).",
        "Part de femmes : part publiée pour le quartier, tous âges confondus (51,7 %), la Ville ne la publiant pas pour les adultes seuls.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Lausanne entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Lausanne, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -4021,6 +4021,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Rathaus de la ville de Zürich (Kreis 1). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Rathaus (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 3058,
@@ -4188,7 +4189,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -4243,6 +4243,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Hochschulen de la ville de Zürich (Kreis 1). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Hochschulen (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 650,
@@ -4410,7 +4411,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -4465,6 +4465,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Lindenhof de la ville de Zürich (Kreis 1). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Lindenhof (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 965,
@@ -4632,7 +4633,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -4687,6 +4687,7 @@
      "canton": "ZH",
      "description": "Quartier statistique City de la ville de Zürich (Kreis 1). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier City (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 690,
@@ -4854,7 +4855,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -4909,6 +4909,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Wollishofen de la ville de Zürich (Kreis 2). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Wollishofen (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 18138,
@@ -5076,7 +5077,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -5131,6 +5131,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Leimbach de la ville de Zürich (Kreis 2). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Leimbach (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5073,
@@ -5298,7 +5299,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -5353,6 +5353,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Enge de la ville de Zürich (Kreis 2). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Enge (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 8556,
@@ -5520,7 +5521,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -5575,6 +5575,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Alt-Wiedikon de la ville de Zürich (Kreis 3). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Alt-Wiedikon (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 16488,
@@ -5742,7 +5743,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -5797,6 +5797,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Friesenberg de la ville de Zürich (Kreis 3). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Friesenberg (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 9062,
@@ -5964,7 +5965,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -6019,6 +6019,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Sihlfeld de la ville de Zürich (Kreis 3). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Sihlfeld (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 18869,
@@ -6186,7 +6187,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -6241,6 +6241,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Werd de la ville de Zürich (Kreis 4). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Werd (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 4040,
@@ -6408,7 +6409,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -6463,6 +6463,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Langstrasse de la ville de Zürich (Kreis 4). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Langstrasse (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 11341,
@@ -6630,7 +6631,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -6685,6 +6685,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Hard de la ville de Zürich (Kreis 4). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Hard (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 11438,
@@ -6852,7 +6853,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -6907,6 +6907,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Gewerbeschule de la ville de Zürich (Kreis 5). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Gewerbeschule (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 8629,
@@ -7074,7 +7075,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -7129,6 +7129,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Escher Wyss de la ville de Zürich (Kreis 5). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Escher Wyss (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5595,
@@ -7296,7 +7297,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -7351,6 +7351,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Unterstrass de la ville de Zürich (Kreis 6). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Unterstrass (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 21813,
@@ -7518,7 +7519,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -7573,6 +7573,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Oberstrass de la ville de Zürich (Kreis 6). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Oberstrass (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 9637,
@@ -7740,7 +7741,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -7795,6 +7795,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Fluntern de la ville de Zürich (Kreis 7). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Fluntern (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 7534,
@@ -7962,7 +7963,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -8017,6 +8017,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Hottingen de la ville de Zürich (Kreis 7). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Hottingen (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 10092,
@@ -8184,7 +8185,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -8239,6 +8239,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Hirslanden de la ville de Zürich (Kreis 7). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Hirslanden (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 6734,
@@ -8406,7 +8407,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -8461,6 +8461,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Witikon de la ville de Zürich (Kreis 7). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Witikon (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 10180,
@@ -8628,7 +8629,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -8683,6 +8683,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Seefeld de la ville de Zürich (Kreis 8). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Seefeld (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5077,
@@ -8850,7 +8851,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -8905,6 +8905,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Mühlebach de la ville de Zürich (Kreis 8). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Mühlebach (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5703,
@@ -9072,7 +9073,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -9127,6 +9127,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Weinegg de la ville de Zürich (Kreis 8). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Weinegg (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 4963,
@@ -9294,7 +9295,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -9349,6 +9349,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Albisrieden de la ville de Zürich (Kreis 9). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Albisrieden (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 20266,
@@ -9516,7 +9517,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -9571,6 +9571,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Altstetten de la ville de Zürich (Kreis 9). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Altstetten (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 32033,
@@ -9738,7 +9739,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -9793,6 +9793,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Höngg de la ville de Zürich (Kreis 10). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Höngg (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 21279,
@@ -9960,7 +9961,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -10015,6 +10015,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Wipkingen de la ville de Zürich (Kreis 10). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Wipkingen (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 14687,
@@ -10182,7 +10183,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -10237,6 +10237,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Affoltern de la ville de Zürich (Kreis 11). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Affoltern (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 22797,
@@ -10404,7 +10405,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -10459,6 +10459,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Oerlikon de la ville de Zürich (Kreis 11). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Oerlikon (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 21481,
@@ -10626,7 +10627,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -10681,6 +10681,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Seebach de la ville de Zürich (Kreis 11). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Seebach (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 24761,
@@ -10848,7 +10849,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -10903,6 +10903,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Saatlen de la ville de Zürich (Kreis 12). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Saatlen (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 7154,
@@ -11070,7 +11071,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -11125,6 +11125,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Schwamendingen-Mitte de la ville de Zürich (Kreis 12). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Schwamendingen-Mitte (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 9987,
@@ -11292,7 +11293,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -11347,6 +11347,7 @@
      "canton": "ZH",
      "description": "Quartier statistique Hirzenbach de la ville de Zürich (Kreis 12). Commune du canton de Zurich (Bezirk Zürich), commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : allemand.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du quartier Hirzenbach (Zürich) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 10598,
@@ -11514,7 +11515,6 @@
       "hypotheses": [
        "Population du quartier : population résidante économique de la Ville de Zurich (452 421 habitants en 2025), qui n'est pas exactement la population résidante permanente de l'OFS.",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Zürich entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Zürich, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -11578,6 +11578,7 @@
      "canton": "GE",
      "description": "Secteur statistique Cité-Centre de la ville de Genève (sous-secteurs : Hollande, Rues-Basses-Fusterie, Rues-Basses-Longemalle, Rond-Point-de-Rive, Glacis-de-Rive, Les Tranchées, Saint-Léger, Conseil-Général, Les Bastions, Cité, Bourg-de-Four). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Cité-Centre (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5855,
@@ -11743,7 +11744,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,05) pour retrouver la part publiée pour le secteur (52,8 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (51,3 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -11802,6 +11802,7 @@
      "canton": "GE",
      "description": "Secteur statistique Saint-Gervais / Chantepoulet de la ville de Genève (sous-secteurs : Seujet, James-FAZY, Cornavin, Dorcière, Saint-Gervais-Les Bergues, Saint-Gervais-Temple). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Saint-Gervais / Chantepoulet (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 4085,
@@ -11967,7 +11968,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,1) pour retrouver la part publiée pour le secteur (56,0 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (49,4 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -12026,6 +12026,7 @@
      "canton": "GE",
      "description": "Secteur statistique Délices / Grottes de la ville de Genève (sous-secteurs : Les Délices, DASSIER, Prairie, Les Grottes, Les Cropettes, Montbrillant). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Délices / Grottes (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 11604,
@@ -12191,7 +12192,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,99) pour retrouver la part publiée pour le secteur (50,3 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (51,3 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -12250,6 +12250,7 @@
      "canton": "GE",
      "description": "Secteur statistique Pâquis / Navigation de la ville de Genève (sous-secteurs : Pâquis-temple, Pâquis-Môle, Pâquis-Navigation, Pâquis-centre, Mont-Blanc, WILSON). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Pâquis / Navigation (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 9633,
@@ -12415,7 +12416,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,2) pour retrouver la part publiée pour le secteur (61,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (49,7 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -12474,6 +12474,7 @@
      "canton": "GE",
      "description": "Secteur statistique Champel / Roseraie de la ville de Genève (sous-secteurs : La Roseraie, Hôpital, Malombré, Parc BERTRAND, Plateau-de-Champel, Miremont, Les Falaises, Les Crêts-de-Champel, Le Bout-du-Monde, Beau-Séjour, Tour-de-Champel, La Colline, Champel, Crêts-de-Champel). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Champel / Roseraie (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 16007,
@@ -12639,7 +12640,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,91) pour retrouver la part publiée pour le secteur (45,0 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (54,0 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -12698,6 +12698,7 @@
      "canton": "GE",
      "description": "Secteur statistique La Cluse / Philosophes de la ville de Genève (sous-secteurs : Les Philosophes, Saint-François, Augustins, DANCET, Les Minoteries). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur La Cluse / Philosophes (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 14442,
@@ -12863,7 +12864,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,03) pour retrouver la part publiée pour le secteur (52,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (51,7 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -12922,6 +12922,7 @@
      "canton": "GE",
      "description": "Secteur statistique Jonction / Plainpalais de la ville de Genève (sous-secteurs : La Jonction, Coulouvrenière-Rois, Quai du Rhône, Les Savoises, Plaine de Plainpalais, Du-BOIS-MELLY, ANSERMET, Vélodrome, Village-Suisse, Sainte-Clotilde). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Jonction / Plainpalais (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 14262,
@@ -13087,7 +13088,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,0) pour retrouver la part publiée pour le secteur (50,9 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (51,4 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -13146,6 +13146,7 @@
      "canton": "GE",
      "description": "Secteur statistique Bâtie / Acacias de la ville de Genève (sous-secteurs : Saint-Georges-Bâtie, La Queue-d'Arve, La Gravière, Les Vernets, Parc des Acacias, BOISSONNAS, WYSS, Le-ROYER). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Bâtie / Acacias (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5675,
@@ -13311,7 +13312,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,01) pour retrouver la part publiée pour le secteur (52,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (50,4 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -13370,6 +13370,7 @@
      "canton": "GE",
      "description": "Secteur statistique Eaux-Vives / Lac de la ville de Genève (sous-secteurs : Pierres-du-Niton, Maison-Royale, La Grange, Frontenex, Les Allières, Tulipiers, Les Vollandes, Villereuse, Eaux-Vives-Jeu-de-l'Arc, Eaux-Vives-Vollandes, Montchoisy, Jargonnant). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Eaux-Vives / Lac (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 19354,
@@ -13535,7 +13536,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,96) pour retrouver la part publiée pour le secteur (48,7 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (52,1 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -13594,6 +13594,7 @@
      "canton": "GE",
      "description": "Secteur statistique Florissant / Malagnou de la ville de Genève (sous-secteurs : De-BEAUMONT, De-ROCHES, Belmont, La Grande-Boissière, La Petite-Boisière, La Florence, Eugène-PITTARD, Florissant, KRIEG, Contamines). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Florissant / Malagnou (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 13598,
@@ -13759,7 +13760,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,86) pour retrouver la part publiée pour le secteur (42,5 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (53,8 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -13818,6 +13818,7 @@
      "canton": "GE",
      "description": "Secteur statistique Sécheron / Prieuré de la ville de Genève (sous-secteurs : Sécheron, Mon-Repos, Le Prieuré, Valais). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Sécheron / Prieuré (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 5978,
@@ -13983,7 +13984,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,09) pour retrouver la part publiée pour le secteur (55,2 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (52,4 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -14042,6 +14042,7 @@
      "canton": "GE",
      "description": "Secteur statistique ONU / Rigot de la ville de Genève (sous-secteurs : APPIA, Le Grand-Morillon, Ariana, RIGOT, La Voie-Creuse). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur ONU / Rigot (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 2837,
@@ -14207,7 +14208,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (1,26) pour retrouver la part publiée pour le secteur (64,4 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (53,6 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -14266,6 +14266,7 @@
      "canton": "GE",
      "description": "Secteur statistique Grand-Pré / Vermont de la ville de Genève (sous-secteurs : Le Grand-Pré, CHANDIEU, Varembé, Vermont, Beaulieu). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Grand-Pré / Vermont (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 9042,
@@ -14431,7 +14432,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,93) pour retrouver la part publiée pour le secteur (46,3 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (53,0 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -14490,6 +14490,7 @@
      "canton": "GE",
      "description": "Secteur statistique Bouchet / Moillebeau de la ville de Genève (sous-secteurs : Le Mervelet, Colladon, La Tourelle, De-BUDE, Les Genêts, Moillebeau, La Forêt, Le Bouchet, Les Crêts). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Bouchet / Moillebeau (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 14710,
@@ -14655,7 +14656,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,86) pour retrouver la part publiée pour le secteur (42,3 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (53,0 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -14714,6 +14714,7 @@
      "canton": "GE",
      "description": "Secteur statistique Charmilles / Châtelaine de la ville de Genève (sous-secteurs : Parc-des-Sports, Les Franchises, Cité-Vieusseux, LIOTARD, Servette-Poterie, Servette-Surinam, GEISENDORF, La Dôle, Les Charmilles, La Bourgogne, SOUBEYRAN). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Charmilles / Châtelaine (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 20628,
@@ -14879,7 +14880,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,95) pour retrouver la part publiée pour le secteur (47,5 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (52,2 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."
@@ -14938,6 +14938,7 @@
      "canton": "GE",
      "description": "Secteur statistique Saint-Jean / Aire de la ville de Genève (sous-secteurs : Camille-MARTIN, Concorde, Saint-Jean-Falaises, Saint-Jean-De-GALLATIN, Campagne-MASSET, Nant-Cayla). Commune du canton de Genève, commune urbaine d'une grande agglomération selon la typologie des communes de l'OFS (2020), région linguistique : français.",
      "panel": {
+      "quartier": true,
       "univers": "résidents du secteur Saint-Jean / Aire (Genève) âgés de 16 ans et plus",
       "population_16_plus": {
        "valeur": 8549,
@@ -15103,7 +15104,6 @@
        "Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur (0,84) pour retrouver la part publiée pour le secteur (42,0 %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
        "Part de femmes : part publiée pour le secteur, tous âges confondus (53,1 %).",
        "Sensibilité politique : résultats du Conseil national 2023 de la ville de Genève entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-       "Agriculteurs : aucun chiffre agricole n'est publié par quartier ; leur part est fixée à zéro dans le panel du quartier.",
        "Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de Genève, aucune donnée n'étant publiée par quartier.",
        "La répartition des activités professionnelles des résidents non agricoles est une hypothèse (donnée non publiée à l'échelle communale), identique pour toutes les communes.",
        "Lieux de vie dans la commune : hypothèse générique pour une commune de type « Urbain » (OFS, typologie urbain-rural 2020) ; libellés et parts non sourcés."

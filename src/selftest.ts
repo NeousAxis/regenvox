@@ -205,6 +205,9 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   const skq = generatePanel(panel, cas.panel.N, 7).skeletons;
   assert.equal(skq.length, 48);
   assert.ok(!skq.some((s) => s.tranche_age === "agri"), "agriculteur dans un panel de quartier");
+  const hypq = generatePanel(panel, cas.panel.N, 7).hypotheses;
+  assert.ok(hypq.includes("Aucun agriculteur dans le panel : aucun chiffre agricole n'est publié par quartier.") && !hypq.some((h) => h.includes("part réelle")), "hypothèses agricoles du quartier");
+  assert.ok(generatePanel(spec, 48, 7).hypotheses[1].startsWith("Agriculteurs"), "hypothèses des communes modifiées");
   const vit = adapter(`Tu vis à ${cas.cible.nom} (${cas.cible.canton}). ${cas.cible.description}`, cas);
   assert.ok(vit.startsWith("Tu vis dans le quartier Chailly / Rovéréaz, à Lausanne (VD)."), "tournure du quartier absente : " + vit.slice(0, 80));
 }
