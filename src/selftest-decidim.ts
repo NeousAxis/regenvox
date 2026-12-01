@@ -35,6 +35,15 @@ for (const mauvaise of ["http://participer.lausanne.ch/processes/climat", "https
 // Contrat du lien profond utilisé par le module decidim-regenvox : ?decidim=<adresse encodée comme encodeURIComponent>.
 const profond = new URL(`https://regenvox.xyz/nouveau?decidim=${encodeURIComponent("https://participer.lausanne.ch/processes/contre-le-racisme")}`);
 assert.equal(analyserAdresse(profond.searchParams.get("decidim")!).slug, "contre-le-racisme");
+// Liens exacts produits par le module decidim-regenvox (spec/lib/decidim/regenvox/deep_link_spec.rb), processus et proposition.
+for (const [lienModule, attendu] of [
+  ["https://regenvox.xyz/nouveau?decidim=https%3A%2F%2Fparticiper.lausanne.ch%2Fprocesses%2Fbudget-participatif-2026", "https://participer.lausanne.ch/processes/budget-participatif-2026"],
+  ["https://regenvox.xyz/nouveau?decidim=https%3A%2F%2Fparticiper.lausanne.ch%2Fprocesses%2Fbudget-participatif-2026%2Ff%2F12%2Fproposals%2F345", "https://participer.lausanne.ch/processes/budget-participatif-2026/f/12/proposals/345"],
+]) {
+  const recu = new URL(lienModule).searchParams.get("decidim")!;
+  assert.equal(recu, attendu);
+  assert.equal(analyserAdresse(recu).adresse, attendu);
+}
 // Même adresse encodée par Ruby (ERB::Util.url_encode) : identique à encodeURIComponent pour une adresse.
 assert.equal(new URL("https://regenvox.xyz/nouveau?decidim=https%3A%2F%2Fparticiper.lausanne.ch%2Fprocesses%2Fcontre-le-racisme").searchParams.get("decidim"), "https://participer.lausanne.ch/processes/contre-le-racisme");
 
