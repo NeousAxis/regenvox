@@ -53,6 +53,10 @@ SOURCES = [
 # Mêmes libellés que le script v2 ; les partis absents de ses communes romandes prennent le nom français publié par l'OFS.
 PARTIS = {1: "PLR", 3: "PS", 4: "UDC", 7: "PEV", 8: "PCS", 9: "POP ou solidaritéS", 13: "Les Vert-e-s", 16: "UDF", 31: "Vert'libéraux", 33: "MCG", 34: "Le Centre", 35: "un petit parti local"}
 TRANCHES = [("16-24", 16, 24), ("25-34", 25, 34), ("35-44", 35, 44), ("45-54", 45, 54), ("55-64", 55, 64), ("65-74", 65, 74), ("75+", 75, 92)]
+# Structure fine, mineurs compris, pour cibler une partie de la population (src/plateforme.ts) : effectifs exacts par tranche,
+# nationalité et sexe. Le panel par défaut (16 ans et plus, TRANCHES) n'en dépend pas. Pas de tranche sous 12 ans :
+# un enfant plus jeune ne répond pas lui-même à une démarche participative.
+STRUCTURE = [("12-15", 12, 15), ("16-17", 16, 17), ("18-24", 18, 24), ("25-34", 25, 34), ("35-44", 35, 44), ("45-54", 45, 54), ("55-64", 55, 64), ("65-74", 65, 74), ("75+", 75, 92)]
 ACTIVITES = [
     ("ouvrier·ère ou technicien·ne dans l'industrie", 0.18), ("artisan·e ou indépendant·e du bâtiment", 0.10),
     ("employé·e de commerce, de bureau ou d'administration", 0.24), ("professionnel·le de la santé, du social ou de l'éducation", 0.18),
@@ -338,7 +342,13 @@ def demography(rows):
         if n:  # tranche vide (très petite commune) : pas de part d'étrangers à publier
             tr["part_etrangers"] = round(ne / n, 3)
         tranches.append(tr)
-    return dict(tot=tot, p16=p16, etr=etr, f18=f18, a18=a18, tranches=tranches)
+    structure = []
+    for t, lo, hi in STRUCTURE:
+        dans = lambda k: lo <= age_of(k[5]) <= (200 if t == "75+" else hi)
+        structure.append({"tranche": t, "min": lo, "max": hi,
+                          "suisses": [count(lambda k: dans(k) and k[3] != "Étranger" and k[4] != "Femme"), count(lambda k: dans(k) and k[3] != "Étranger" and k[4] == "Femme")],
+                          "etrangers": [count(lambda k: dans(k) and k[3] == "Étranger" and k[4] != "Femme"), count(lambda k: dans(k) and k[3] == "Étranger" and k[4] == "Femme")]})
+    return dict(tot=tot, p16=p16, etr=etr, f18=f18, a18=a18, tranches=tranches, structure=structure)
 
 
 def build_panel(*, univers, d, pop_source, a, bio_emplois, territoire, agr_fallback, raw_partis, source_partis, canton, langue, lieux, lieux_hyp, activites_hyp, hypotheses):
@@ -382,6 +392,8 @@ def build_panel(*, univers, d, pop_source, a, bio_emplois, territoire, agr_fallb
         "source_partis": source_partis,
         "lieux_de_vie": [{"lieu": l, "part": p} for l, p in lieux],
         "hypotheses": hyps + hypotheses,
+        # Effectifs [hommes, femmes] par tranche : seulement pour un panel ciblé (âge, nationalité, sexe, communauté).
+        "structure_ages": {"source": "OFS STATPOP 2025, population résidante permanente par âge, nationalité et sexe (px-x-0102010000_101)", "tranches": d["structure"]},
     }
     return panel, partis[0]
 
