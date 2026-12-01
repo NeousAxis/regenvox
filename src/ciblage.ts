@@ -136,6 +136,13 @@ export function panelCible(base: PanelSpec & { structure_ages?: StructureAges },
     : { ...ag, part_16_plus: 0, surechantillon: 0 };
 
   const sansCom = libelleStructure(c);
+  // Ce qui vient de tout le territoire : le vote (électeurs suisses de 18 ans et plus), les activités des 20 à 64 ans, les lieux de vie.
+  const repris = [
+    ...(amax >= 18 && c.nationalite !== "etrangers" ? ["sensibilité politique"] : []),
+    ...(amax >= 25 && amin <= 64 ? ["activités professionnelles"] : []),
+    "lieux de vie",
+  ];
+  const appliques = repris.length === 1 ? repris[0] : `${repris.slice(0, -1).join(", ")} et ${repris[repris.length - 1]}`;
   const provenance = [
     com
       ? `Taille de la population représentée : ${nf(P)} personnes, estimation déclarée par ${ctx.organisation} (aucune statistique publique sur cette communauté).`
@@ -143,7 +150,7 @@ export function panelCible(base: PanelSpec & { structure_ages?: StructureAges },
     com
       ? `Répartition par âge, nationalité et sexe : celle des ${sansCom} parmi les ${ou} (OFS, STATPOP 2025), faute de donnée propre à la communauté.`
       : "Répartition par âge, nationalité et sexe : OFS, STATPOP 2025.",
-    "Sensibilité politique, activités professionnelles et lieux de vie : ceux de l'ensemble du territoire, appliqués à cette population faute de donnée propre (hypothèse).",
+    `${appliques.charAt(0).toUpperCase()}${appliques.slice(1)} : ceux de l'ensemble du territoire, appliqués à cette population faute de donnée propre (hypothèse).`,
   ];
   const hypotheses = [
     `Panel ciblé : ${libelle}.`,
