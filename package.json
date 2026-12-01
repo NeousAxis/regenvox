@@ -7,7 +7,7 @@
   "scripts": {
     "cli": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "selftest": "tsx src/selftest.ts && tsx src/selftest-runner.ts",
+    "selftest": "tsx src/selftest.ts && tsx src/selftest-runner.ts && tsx src/selftest-decidim.ts",
     "registre": "tsx src/registre.ts"
   },
   "dependencies": {

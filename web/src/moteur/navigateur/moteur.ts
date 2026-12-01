@@ -7,7 +7,7 @@ import * as memoire from "./fs";
 import fournisseurs from "../../../../fournisseurs.json";
 import { ETAPES, executerTest, type Appel } from "../../../../src/pipeline";
 import { construireCas, type SourceTerritoire } from "../../../../src/plateforme";
-import { renderRapportPlateforme } from "../../../../src/rapport";
+import { renderRapportPlateforme, donneesSimulation } from "../../../../src/rapport";
 import { appelAnthropic, appelMistral, appelOpenAI, modelesOpenAI, appelCompatible, listerModelesCompatibles, appelRelais, etatAbonnement, etatGratuit, ticketGratuit, type Requete, type ClientMistral } from "../../../../src/appels";
 import type { Moteur, Projet, ParametresTest, CleApi, Etape } from "../index";
 
@@ -168,7 +168,7 @@ export const moteurNavigateur: Moteur = {
           maj({ etapes: pr.etapes.map((e) => (e.cle === k ? { ...e, etat: e2 } : e)), fichiers: instantane(), usage: { ...usage } });
         },
       });
-      const html = renderRapportPlateforme(runId, { organisation: pr.parametres.organisation.nom, date: new Date().toLocaleDateString("fr-CH") });
+      const html = renderRapportPlateforme(runId, { organisation: pr.parametres.organisation.nom, date: new Date().toLocaleDateString("fr-CH"), decidim: pr.decidim });
       maj({ etat: "termine", rapport_html: html, fichiers: instantane(), usage: { ...usage } });
     } catch (e: any) {
       const interrompu = signal?.aborted;
@@ -191,7 +191,21 @@ export const moteurNavigateur: Moteur = {
       memoire.vider();
       memoire.importer(RACINE, projet.fichiers);
       const date = projet.rapport_html.match(/(?:test|simulation) de démarche du ([0-9.]+)/)?.[1] ?? new Date(projet.cree_le).toLocaleDateString("fr-CH");
-      return renderRapportPlateforme(projet.id, { organisation: projet.parametres.organisation.nom, date });
+      return renderRapportPlateforme(projet.id, { organisation: projet.parametres.organisation.nom, date, decidim: projet.decidim });
+    } catch {
+      return null;
+    } finally {
+      memoire.vider();
+    }
+  },
+
+  // Formulations comparées et estimation d'une simulation terminée, relues dans ses fichiers.
+  extraire(projet: Projet) {
+    if (occupe || projet.etat !== "termine") return null;
+    try {
+      memoire.vider();
+      memoire.importer(RACINE, projet.fichiers);
+      return donneesSimulation(projet.id);
     } catch {
       return null;
     } finally {

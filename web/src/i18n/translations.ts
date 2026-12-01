@@ -2,7 +2,11 @@
 // Règle d'écriture : jamais de tiret pour séparer des idées.
 // Les chiffres des preuves viennent mot pour mot du README.md du dépôt RegenVox.
 
+import { decidimEn, decidimFr } from './decidim'
+
 const fr = {
+  // Lien avec Decidim (textes dans ./decidim.ts)
+  ...decidimFr,
   // Général
   'general.evitement': "Aller au contenu",
   'general.nav': "Navigation principale",
@@ -666,6 +670,7 @@ const fr = {
 export type TranslationKey = keyof typeof fr
 
 const en: Record<TranslationKey, string> = {
+  ...decidimEn,
   'general.evitement': "Skip to content",
   'general.nav': "Main navigation",
   'general.langue': "Language",

@@ -5,12 +5,24 @@ import path from "node:path";
 import { runDir, readJson, okPath, exists } from "./store.js";
 import type { FormulateurOut, PersonaOut, PersonaSkeleton, SociologueOut, ContradicteurOut, FacilitateurOut, TraducteurOut } from "./schemas.js";
 import { STYLE, COLORS, esc, pct, chart } from "./report.js";
-import { estimationParticipants } from "./niveau.js";
+import { estimationParticipants, type EstimationParticipants } from "./niveau.js";
+import { sectionDecidim, type LienDecidim, type FormulationExport } from "./decidim.js";
 
 const POSITION: Record<string, string> = { porteur: "porteurs", interesse: "intéressés", indifferent: "indifférents", reticent: "réticents", opposant: "opposants" };
 const FMT: [string, string][] = [["avis_en_ligne", "Avis en ligne"], ["atelier_presentiel", "Atelier sur place"], ["parcours_distance", "Parcours à distance"], ["atelier_si_invite_par_un_proche", "Atelier, si invité par un proche"]];
 
-export function renderRapportPlateforme(runId: string, meta: { organisation: string; date: string }): string {
+// Ce que la page du rapport réutilise sans appel à l'IA : formulations comparées (pour l'import dans Decidim) et estimation.
+export function donneesSimulation(runId: string): { formulations: FormulationExport[]; recommandee: number | null; estimation: EstimationParticipants | null } {
+  const f = readJson<FormulateurOut>(okPath(runId, "formulateur", "main"));
+  const soc = exists(okPath(runId, "sociologue", "main")) ? readJson<SociologueOut>(okPath(runId, "sociologue", "main")) : null;
+  return {
+    formulations: f.angles.map((a) => ({ id: a.id, formulation: a.formulation })),
+    recommandee: soc?.angle_recommande.angle_id ?? null,
+    estimation: estimationParticipants(runId),
+  };
+}
+
+export function renderRapportPlateforme(runId: string, meta: { organisation: string; date: string; decidim?: LienDecidim }): string {
   const dir = runDir(runId);
   const m = readJson<any>(path.join(dir, "metrics.json"));
   const manifest = readJson<any>(path.join(dir, "manifest.json"));
@@ -131,7 +143,7 @@ ${tra ? `<section><h2>En bref</h2><p class="lede" style="color:var(--ink)">${esc
 <section><h2>Les formulations testées</h2><p class="small">Une bonne formulation nomme l'enjeu et l'objectif, sans imposer les chemins : ceux-ci restent ouverts aux ${membres}.</p><div class="grid2">${cartes}</div>${temoins ? `<div class="grid2" style="margin-top:16px">${temoins}</div>` : ""}</section>
 <section class="panel chart"><h2>Propagation simulée sur ${c.horizon_mois} mois</h2>${chart(m.angles, c.horizon_mois)}<p class="legend">Trait plein : part de soutien. Pointillé : opposition active. Moyenne de nombreuses simulations sur un réseau de relations entre ${membres}.</p><ul>${lectures}</ul></section>
 <section><h2>Groupes, objections et leviers</h2><p class="small">Chaque citation est contrôlée mot pour mot dans les réponses du panel.</p><div class="grid2">${segments}</div></section>
-<section><h2>Faire participer</h2>${sectionEstimation}${sectionMob}<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Freins et leviers de participation</h3><ul>${freins}</ul>${voix ? `<h3>Relais possibles</h3><div class="grid2">${voix}</div>` : ""}</div></section>
+<section><h2>Faire participer</h2>${sectionEstimation}${meta.decidim ? sectionDecidim(meta.decidim, est) : ""}${sectionMob}<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Freins et leviers de participation</h3><ul>${freins}</ul>${voix ? `<h3>Relais possibles</h3><div class="grid2">${voix}</div>` : ""}</div></section>
 <section><h2>Ce qu'une critique contradictoire objecte</h2><ul class="att">${attaques}</ul><h3>Réserves à garder en tête</h3><ul>${con.notes_pour_rapport.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>
 ${sectionsTra ? `<section class="panel"><h2>Rapport détaillé</h2>${sectionsTra}</section>` : ""}
 <section class="panel method"><h2>Méthode et hypothèses</h2>
