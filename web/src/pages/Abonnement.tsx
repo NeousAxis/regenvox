@@ -45,7 +45,7 @@ export default function Abonnement() {
               <ul className="space-y-2 text-dark leading-relaxed list-disc pl-5">
                 <li>{t(f.periode === 'mois' ? 'abo.credit.mois' : 'abo.credit.total', { usd: f.plafond_usd.toLocaleString(lang === 'fr' ? 'fr-CH' : 'en-GB') })}</li>
                 <li>{t(f.approfondi ? 'abo.approfondi.oui' : 'abo.approfondi.non')}</li>
-                <li>{t('abo.consultation')}</li>
+                <li className="text-dark-light">{t('abo.consultation')}</li>
               </ul>
               <button type="button" className="btn btn-primaire mt-auto self-start" onClick={() => setChoix(f)}>
                 {t('abo.choisir', { nom: f.nom })}

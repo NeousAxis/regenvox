@@ -15,6 +15,7 @@ const CONSULTATION = RELAIS.replace(/ia\.php$/, "consultation.php");
 const empreinte = (c: string) => createHash("sha256").update(c.replace(/\s+/g, "").toUpperCase()).digest("hex");
 const CODE = "ABCD EFGH JKMN PQRS";
 const PETIT = "PETI TPLA FOND 2345";
+const LARGE = "LARG EAPP ROFO ND23";
 const SIMUL = "SIMU LTAN ESXX 2345";
 const CONSULT = "CONS ULTA TION 2345";
 const ecrireConfig = (c: Record<string, unknown>) =>
@@ -73,6 +74,7 @@ try {
     codes: [empreinte(CONSULT)],
     abonnements: {
       [empreinte(CODE)]: { nom: "Commune d'essai", plafond_usd: 1, periode: "mois", approfondi: true },
+      [empreinte(LARGE)]: { nom: "Approfondi large", plafond_usd: 5, periode: "mois", approfondi: true },
       [empreinte(PETIT)]: { nom: "Essai épuisé", plafond_usd: 0.001, periode: "total" },
       [empreinte(SIMUL)]: { nom: "Appels simultanés", plafond_usd: 0.02, periode: "total" },
       [empreinte("EXPI REEX PIRE 2345")]: { nom: "Expiré", plafond_usd: 5, expire: "2020-01-01" },
@@ -104,12 +106,23 @@ try {
   assert.equal(q2.entetes["anthropic-beta"], undefined);
   assert.deepEqual(q2.corps, { model: "claude-haiku-5-5", max_tokens: 16000, output_config: { effort: "low" }, system: "Consigne système d'essai.", messages: [{ role: "user", content: "Bonjour haiku." }] });
 
-  // 4 bis. Limite de réponse : 48000 seulement pour les analyses d'un abonnement approfondi.
+  // 4 bis. Limite de réponse : 96000 (ou l'ancienne, 48000) seulement pour les analyses d'un abonnement approfondi.
+  await appelRelais(RELAIS, { code: LARGE }, { ...req("opus", "Analyse longue."), max_tokens: 96000, approfondi: true });
+  assert.equal(recues.at(-1)!.corps.max_tokens, 96000);
+  assert.equal((await echoue(appelRelais(RELAIS, { code: LARGE }, { ...req("haiku", "Habitant long."), max_tokens: 96000 }))).status, 400);
   await appelRelais(RELAIS, { code: CODE }, { ...req("opus", "Analyse approfondie."), max_tokens: 48000 });
   assert.equal(recues.at(-1)!.corps.max_tokens, 48000);
   assert.equal((await echoue(appelRelais(RELAIS, { code: CODE }, { ...req("haiku", "Habitant."), max_tokens: 48000 }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { code: CODE }, { ...req("opus", "Autre limite."), max_tokens: 99999 }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { code: PETIT }, { ...req("opus", "Sans approfondi."), max_tokens: 48000 }))).status, 400);
+
+  // 4 ter. Raisonnement approfondi : Sonnet un cran plus loin pour un abonnement approfondi, Opus inchangé, sinon refusé.
+  await appelRelais(RELAIS, { code: CODE }, { ...req("opus", "Analyse poussée."), max_tokens: 48000, approfondi: true });
+  assert.deepEqual([recues.at(-1)!.corps.max_tokens, recues.at(-1)!.corps.output_config], [48000, { effort: "high" }]);
+  await appelRelais(RELAIS, { code: CODE }, { ...req("sonnet", "Synthèse poussée."), max_tokens: 48000, approfondi: true });
+  assert.deepEqual(recues.at(-1)!.corps.output_config, { effort: "high" });
+  assert.equal((await echoue(appelRelais(RELAIS, { code: CODE }, { ...req("haiku", "Habitant poussé."), approfondi: true }))).status, 400);
+  assert.equal((await echoue(appelRelais(RELAIS, { code: PETIT }, { ...req("opus", "Sans approfondi, poussé."), approfondi: true }))).status, 400);
 
   // 5. Surcharge passagère du fournisseur : le client réessaie et aboutit.
   const avant429 = recues.length;
@@ -182,6 +195,8 @@ try {
   assert.equal(rg.modele, "claude-sonnet-5-5");
   assert.deepEqual(recues.at(-1)!.corps, { model: "claude-sonnet-5-5", max_tokens: 16000, output_config: { effort: "medium" }, system: "Consigne système d'essai.", messages: [{ role: "user", content: "Test gratuit." }], fallbacks: "default" });
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Approfondi."), max_tokens: 48000 }))).status, 400);
+  assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Approfondi large."), max_tokens: 96000 }))).status, 400);
+  assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Raisonnement approfondi."), approfondi: true }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: "0".repeat(32) }, req("haiku", "Forgé.")))).relais, "ticket");
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: "../abonnements/x" }, req("haiku", "Forgé.")))).relais, "ticket");
 

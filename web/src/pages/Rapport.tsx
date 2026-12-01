@@ -209,9 +209,10 @@ export default function Rapport() {
           <section aria-labelledby="passer" className="mt-6 rounded-2xl border border-ocean/40 bg-white p-5 max-w-3xl">
             <h2 id="passer" className="font-serif text-xl font-bold text-dark">{t('cons.passer.titre')}</h2>
             <p className="mt-2 text-dark leading-relaxed">{t('cons.passer.texte')}</p>
-            <Link to={`/consultations/nouvelle/${encodeURIComponent(projet.id)}`} className="btn btn-primaire mt-4">
+            {/* Consultation réelle : option annoncée pour plus tard, pas encore proposée aux clients. */}
+            <p className="mt-4 inline-block rounded-full border border-ocean/40 px-3 py-1 text-sm font-semibold text-ocean-dark">
               {t('cons.passer.bouton')}
-            </Link>
+            </p>
           </section>
         )}
       </div>

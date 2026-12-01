@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { MAQUETTE } from '../moteur'
+import { listerConsultations } from '../consultation/stockage'
 import LanguageToggle from './LanguageToggle'
 import Logo from './Logo'
 import { EMAIL_CONTACT, URL_GITHUB, URL_REGENERE } from '../liens'
@@ -19,6 +20,11 @@ export default function Layout() {
   const { t } = useLanguage()
   const { pathname } = useLocation()
   const surFormulaire = pathname.startsWith('/nouveau')
+  // Consultation réelle : option à venir. Le lien n'apparaît que sur un appareil qui en garde déjà une.
+  const [aDesConsultations, setADesConsultations] = useState(false)
+  useEffect(() => {
+    listerConsultations().then((l) => setADesConsultations(l.length > 0), () => setADesConsultations(false))
+  }, [pathname])
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -52,14 +58,16 @@ export default function Layout() {
               <span className="lg:hidden">{t('general.mesTests.court')}</span>
               <span className="hidden lg:inline">{t('general.mesTests')}</span>
             </NavLink>
-            <NavLink
-              to="/consultations"
-              className={({ isActive }) =>
-                `text-sm font-semibold px-1 sm:px-2 py-2 rounded-lg whitespace-nowrap ${isActive ? 'text-ocean-dark underline underline-offset-4' : 'text-dark-light hover:text-ocean-dark'}`
-              }
-            >
-              {t('general.consultations')}
-            </NavLink>
+            {aDesConsultations && (
+              <NavLink
+                to="/consultations"
+                className={({ isActive }) =>
+                  `text-sm font-semibold px-1 sm:px-2 py-2 rounded-lg whitespace-nowrap ${isActive ? 'text-ocean-dark underline underline-offset-4' : 'text-dark-light hover:text-ocean-dark'}`
+                }
+              >
+                {t('general.consultations')}
+              </NavLink>
+            )}
             <NavLink
               to="/abonnement"
               className={({ isActive }) =>

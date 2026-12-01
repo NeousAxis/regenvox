@@ -57,13 +57,18 @@ $GRATUIT = array_merge([
 
 const TAILLE_MAX_CORPS = 3000000;
 const MAX_TOKENS = 16000;
-// Limite plus haute, seulement pour les analyses d'un test approfondi (MAX_TOKENS_APPROFONDI dans src/cli.ts).
-const MAX_TOKENS_APPROFONDI = 48000;
+// Limite plus haute, seulement pour les analyses d'un test approfondi (MAX_TOKENS_APPROFONDI dans src/cli.ts) : le double
+// du plus long mesuré (48000 jetons, Sociologue en « xhigh », 01.12.2026), pour qu'une analyse payée ne soit jamais coupée.
+const MAX_TOKENS_APPROFONDI = 96000;
+// Ancienne limite, encore envoyée par un onglet ouvert avant la mise à jour du site.
+const MAX_TOKENS_APPROFONDI_ANCIEN = 48000;
 // Profondeur de réflexion par niveau d'agent, comme src/appels.ts.
 const EFFORT = ['haiku' => 'low', 'sonnet' => 'medium', 'opus' => 'high'];
+// Test approfondi (abonnement) : Sonnet raisonne un cran plus loin, comme EFFORT_APPROFONDI dans src/appels.ts.
+const EFFORT_APPROFONDI = ['haiku' => 'low', 'sonnet' => 'high', 'opus' => 'high'];
 // Une réservation oubliée (processus interrompu) est libérée après ce délai, plus long que l'appel le plus long
-// (1500 s pour une analyse approfondie).
-const RESERVATION_MAX_S = 1600;
+// (2400 s pour une analyse approfondie).
+const RESERVATION_MAX_S = 2500;
 // Un test gratuit compte parmi les tests menés en même temps tant qu'un de ses appels est en cours, ou pendant
 // ce délai après son dernier appel (le temps de passer d'une étape à la suivante).
 const ACTIF_S = 120;
@@ -340,7 +345,12 @@ if (!is_string($system) || !is_string($user) || $user === '') erreur(400, 'forma
 $modele = (string)$config['modeles'][$niveau];
 $max_tokens = (int)($c['max_tokens'] ?? MAX_TOKENS);
 // La limite approfondie n'est permise qu'à un abonnement approfondi, jamais à un test gratuit.
-if ($max_tokens !== MAX_TOKENS && !($max_tokens === MAX_TOKENS_APPROFONDI && $niveau !== 'haiku' && $abo !== null && (bool)($abo['approfondi'] ?? false))) erreur(400, 'max_tokens');
+$approfondi_permis = $niveau !== 'haiku' && $abo !== null && (bool)($abo['approfondi'] ?? false);
+if ($max_tokens !== MAX_TOKENS && !(in_array($max_tokens, [MAX_TOKENS_APPROFONDI, MAX_TOKENS_APPROFONDI_ANCIEN], true) && $approfondi_permis)) erreur(400, 'max_tokens');
+// Raisonnement approfondi : même règle (abonnement approfondi, analystes seulement). Absent : réflexion ordinaire.
+$approfondi = ($c['approfondi'] ?? false) === true;
+if ($approfondi && !$approfondi_permis) erreur(400, 'approfondi');
+$effort = ($approfondi ? EFFORT_APPROFONDI : EFFORT)[$niveau];
 
 // Réservation avant l'appel, sur chaque compte concerné : le pire coût possible (entrée estimée large, sortie au
 // maximum permis). Les appels simultanés ne peuvent donc pas dépasser ensemble un plafond.
@@ -369,7 +379,7 @@ foreach ($comptes as $compte) {
 $requete = [
     'model' => $modele,
     'max_tokens' => $max_tokens,
-    'output_config' => ['effort' => EFFORT[$niveau]],
+    'output_config' => ['effort' => $effort],
     'system' => $system,
     'messages' => [['role' => 'user', 'content' => $user]],
 ];
@@ -389,7 +399,7 @@ $contexte = stream_context_create(['http' => [
     'method' => 'POST',
     'header' => implode("\r\n", $entetes),
     'content' => json_encode($requete, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-    'timeout' => $max_tokens > MAX_TOKENS ? 1500 : 600,
+    'timeout' => $max_tokens > MAX_TOKENS ? 2400 : 600,
     'ignore_errors' => true,
 ]]);
 $reponse = @file_get_contents(rtrim((string)$config['anthropic_url'], '/') . '/v1/messages?beta=true', false, $contexte);
