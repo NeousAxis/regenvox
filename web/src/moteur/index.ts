@@ -9,7 +9,7 @@ export type Fournisseur = "anthropic" | "mistral" | "openai" | "autre" | "regenv
 export interface CleApi { fournisseur: Fournisseur; cle: string; adresse?: string; modeles?: { rapide: string; analyse: string } }
 export interface Groupe { nom: string; effectif: number; age_min: number; age_max: number }
 export type TypeOrganisation = "commune" | "administration" | "ecole" | "entreprise" | "ong";
-export interface Territoire { niveau: "commune" | "canton" | "suisse"; commune_num?: number; canton?: string } // canton = sigle, ex. "VD"
+export interface Territoire { niveau: "commune" | "canton" | "suisse" | "quartier"; commune_num?: number; canton?: string; quartier?: string } // canton = sigle, ex. "VD" ; quartier : identifiant dans data/quartiers_ch.json, avec commune_num de sa ville
 export interface ParametresTest {
   langue: "fr" | "en";
   organisation: { type: TypeOrganisation; nom: string };

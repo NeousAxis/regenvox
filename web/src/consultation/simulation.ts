@@ -55,13 +55,14 @@ function spec(p: Projet): SpecPanel | undefined {
 // Le lieu dont parle la question par défaut : le village ou la ville selon la taille de la commune
 // (une ville compte au moins 10 000 habitants, selon l'OFS, soit environ 8500 de 16 ans et plus), sinon le canton,
 // la Suisse ou l'organisation elle-même.
-export type Lieu = 'village' | 'ville' | 'canton' | 'suisse' | 'ecole' | 'entreprise' | 'organisation'
+export type Lieu = 'village' | 'ville' | 'quartier' | 'canton' | 'suisse' | 'ecole' | 'entreprise' | 'organisation'
 export function lieuDe(p: Projet): Lieu {
   const t = p.parametres.territoire
   if (t?.niveau === 'commune') {
     const adultes = lire<{ population_16_plus?: { valeur: number } }>(p, `cases/${p.id}/panel.json`)?.population_16_plus?.valeur ?? 0
     return adultes >= 8500 ? 'ville' : 'village'
   }
+  if (t?.niveau === 'quartier') return 'quartier'
   if (t?.niveau === 'canton') return 'canton'
   if (t?.niveau === 'suisse') return 'suisse'
   const type = p.parametres.organisation.type
