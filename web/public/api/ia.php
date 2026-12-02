@@ -60,8 +60,9 @@ const MAX_TOKENS = 16000;
 // Limite plus haute, seulement pour les analyses d'un test approfondi (MAX_TOKENS_APPROFONDI dans src/cli.ts) : le double
 // du plus long mesuré (48000 jetons, Sociologue en « xhigh », 01.12.2026), pour qu'une analyse payée ne soit jamais coupée.
 const MAX_TOKENS_APPROFONDI = 96000;
-// Ancienne limite, encore envoyée par un onglet ouvert avant la mise à jour du site.
-const MAX_TOKENS_APPROFONDI_ANCIEN = 48000;
+// Analyses (Opus, Sonnet) de toute simulation, gratuite comprise (MAX_TOKENS_ANALYSE dans src/cli.ts) : le 02.12.2026, une
+// analyse d'une simulation simple a été coupée à 16000 jetons. C'est aussi l'ancienne limite de l'approfondie.
+const MAX_TOKENS_ANALYSE = 48000;
 // Profondeur de réflexion par niveau d'agent, comme src/appels.ts.
 const EFFORT = ['haiku' => 'low', 'sonnet' => 'medium', 'opus' => 'high'];
 // Test approfondi (abonnement) : Sonnet raisonne un cran plus loin, comme EFFORT_APPROFONDI dans src/appels.ts.
@@ -346,7 +347,11 @@ $modele = (string)$config['modeles'][$niveau];
 $max_tokens = (int)($c['max_tokens'] ?? MAX_TOKENS);
 // La limite approfondie n'est permise qu'à un abonnement approfondi, jamais à un test gratuit.
 $approfondi_permis = $niveau !== 'haiku' && $abo !== null && (bool)($abo['approfondi'] ?? false);
-if ($max_tokens !== MAX_TOKENS && !(in_array($max_tokens, [MAX_TOKENS_APPROFONDI, MAX_TOKENS_APPROFONDI_ANCIEN], true) && $approfondi_permis)) erreur(400, 'max_tokens');
+// 16000 pour tous ; 48000 pour les analyses (jamais Haiku) ; 96000 seulement pour un abonnement approfondi.
+$limite_ok = $max_tokens === MAX_TOKENS
+    || ($max_tokens === MAX_TOKENS_ANALYSE && $niveau !== 'haiku')
+    || ($max_tokens === MAX_TOKENS_APPROFONDI && $approfondi_permis);
+if (!$limite_ok) erreur(400, 'max_tokens');
 // Raisonnement approfondi : même règle (abonnement approfondi, analystes seulement). Absent : réflexion ordinaire.
 $approfondi = ($c['approfondi'] ?? false) === true;
 if ($approfondi && !$approfondi_permis) erreur(400, 'approfondi');

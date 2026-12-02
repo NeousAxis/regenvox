@@ -11,7 +11,7 @@ import path from "node:path";
 import { construireCas, type SourceTerritoire } from "./plateforme.js";
 import { userFormulateur, userPersona, userNiveau } from "./requests.js";
 import { AVERTISSEMENT_FIABILITE } from "./ciblage.js";
-import { SYSTEM_OF, MAX_TOKENS_APPROFONDI } from "./cli.js";
+import { SYSTEM_OF, MAX_TOKENS_APPROFONDI, MAX_TOKENS_ANALYSE } from "./cli.js";
 import { adapter } from "./vocabulaire.js";
 import { vocabulaireClient } from "./rapport.js";
 import { ROOT } from "./store.js";
@@ -181,6 +181,7 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.equal(apfTs![1], effortTs![1], "les habitants simulés (haiku) doivent garder leur réglage en approfondi");
   assert.ok(appels.includes("max_tokens: r.max_tokens ?? 16000") && php.includes("const MAX_TOKENS = 16000;"), "max_tokens du relais différent");
   assert.ok(php.includes(`const MAX_TOKENS_APPROFONDI = ${MAX_TOKENS_APPROFONDI};`), "limite approfondie du relais différente du moteur");
+  assert.ok(php.includes(`const MAX_TOKENS_ANALYSE = ${MAX_TOKENS_ANALYSE};`), "limite des analyses du relais différente du moteur");
   const sdk = fs.readFileSync(path.join(ROOT, "node_modules", "@anthropic-ai", "sdk", "client.js"), "utf8").match(/'anthropic-version': '([0-9-]+)'/);
   assert.ok(sdk && php.includes(`'anthropic-version: ${sdk[1]}'`), "version d'API du relais différente du SDK");
 }
