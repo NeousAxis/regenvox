@@ -18,7 +18,8 @@ const SERVEUR_IA: string = import.meta.env.VITE_API_IA || (import.meta.env.VITE_
 const base = import.meta.env.BASE_URL ?? "/";
 // Données publiques compressées (un fichier par canton) : décompressées ici, sauf si le serveur l'a déjà fait.
 const lire = async <T>(chemin: string): Promise<T> => {
-  const r = await fetch(`${base}${chemin}`);
+  // no-cache : revérifiées auprès du serveur à chaque lecture, ces données gardent le même nom d'une publication à l'autre.
+  const r = await fetch(`${base}${chemin}`, { cache: "no-cache" });
   if (!r.ok) throw new Error(`Données publiques introuvables (${chemin}).`);
   const octets = new Uint8Array(await r.arrayBuffer());
   const gz = octets[0] === 0x1f && octets[1] === 0x8b;

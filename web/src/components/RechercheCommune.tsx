@@ -29,7 +29,7 @@ let chargement: Promise<CommuneIndexee[]> | null = null
 
 function chargerCommunes(): Promise<CommuneIndexee[]> {
   if (!chargement) {
-    chargement = fetch(`${import.meta.env.BASE_URL}communes_index.json`)
+    chargement = fetch(`${import.meta.env.BASE_URL}communes_index.json`, { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status))
         return r.json() as Promise<unknown>
