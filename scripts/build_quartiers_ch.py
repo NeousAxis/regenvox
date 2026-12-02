@@ -499,9 +499,8 @@ def geneve(numero, groupes, unite, decoupage):
         n16, tranches, structure = resume(cube)
         src = f"OCSTAT, statistique cantonale de la population par sous-secteur statistique, {GE_ETAT} (OCS_POPULATION_SSECTEUR, SITG)"
         lieu = "secteur" if unite == "secteur" else "sous-secteur"
-        le = f"Le {lieu}"
         contexte = [
-            f"{le} {nom} ({vc['nom']}) : {milliers(total)} habitants ({GE_ETAT}), dont {pct(etrangers / total)} % de nationalité étrangère et {pct(femmes / total)} % de femmes (OCSTAT).",
+            f"{lieu[0].upper() + lieu[1:]} {nom} ({vc['nom']}) : {milliers(total)} habitants ({GE_ETAT}), dont {pct(etrangers / total)} % de nationalité étrangère et {pct(femmes / total)} % de femmes (OCSTAT).",
             f"Âges dans le {lieu} : {pct(age(0, 19) / total)} % de moins de 20 ans, {pct(age(20, 39) / total)} % de 20 à 39 ans, {pct(age(40, 64) / total)} % de 40 à 64 ans, {pct(age(65, 79) / total)} % de 65 à 79 ans, {pct(age(80, 200) / total)} % de 80 ans et plus (même source).",
             f"{'Ville' if numero == GE_NUM else 'Commune'} de {vc['nom']} : {milliers(total_ville)} habitants selon la même source ; le {lieu} en compte {pct(total / total_ville)} %.",
         ]
@@ -510,7 +509,7 @@ def geneve(numero, groupes, unite, decoupage):
             {"label": "OCSTAT : méthodologie de la statistique cantonale de la population", "url": GE_METHODE},
         ]
         hyp = [
-            f"Population du {lieu} : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), {milliers(total_ville)} habitants pour la commune, qui n'est pas exactement la population résidante permanente de l'OFS ({milliers(round(sum(graine.values())))} à fin 2025).",
+            f"Population du {lieu} : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), {milliers(total_ville)} habitants pour la {'ville' if numero == GE_NUM else 'commune'}, qui n'est pas exactement la population résidante permanente de l'OFS ({milliers(round(sum(graine.values())))} à fin 2025).",
             f"Part d'étrangers par tranche d'âge et effectifs du panel ciblé : estimations. L'OCSTAT publie par sous-secteur l'âge, la nationalité et le sexe, chacun à part ; {ESTIMATION} (âges, nationalité et sexe du {lieu}). Les tranches d'âge du panel sont exactes.",
             f"Part de femmes : part publiée pour le {lieu}, tous âges confondus ({pct(femmes / total)} %).",
         ]
