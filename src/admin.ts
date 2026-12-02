@@ -10,6 +10,7 @@ export interface AdminContext {
   personas?: PersonaOut[];
   horizon?: number;
   allowedNumbers?: number[];
+  enBref?: EnBref;
 }
 
 // Frontières de mots compatibles avec les accents (\b de JavaScript ignore é, è, à...).
@@ -299,7 +300,46 @@ export function checkTraducteur(o: TraducteurOut, ctx: AdminContext): string[] {
   if (TIRET_SEPARATEUR.test(text)) e.push("Tiret utilisé comme séparateur : interdit, utiliser virgule, deux-points ou point.");
   const bad = chiffresAbsents(text, ctx.allowedNumbers ?? []);
   if (bad.length) e.push(`Chiffres absents du dossier (hallucination possible) : ${bad.slice(0, 12).join(", ")}.`);
+  if (ctx.enBref) e.push(...checkEnBref(o.synthese, ctx.enBref));
   return e;
+}
+
+// « En bref » : ce que la synthèse doit contenir au minimum, tiré du dossier (le 02.12.2026, Mistral Medium a écrit trois
+// phrases génériques). Chaque manque est renvoyé au modèle ; au dernier essai, enBrefDeSecours prend le relais.
+export interface EnBref {
+  reco: number; // angle recommandé par le Sociologue
+  formulation: string;
+  soutien: number | null; // pourcentages arrondis, tels que dans le dossier
+  opposition: number | null;
+  decideur?: { id: number; soutien: number | null; opposition: number | null };
+  frein?: { frein: string; levier: string };
+  participation?: { format: string; participants: number; bas: number; haut: number };
+  reserve?: string;
+}
+export const MESSAGE_EN_BREF = "« En bref » trop pauvre";
+
+export function checkEnBref(s: string, b: EnBref): string[] {
+  const manques: string[] = [];
+  if (s.length < 350) manques.push(`elle fait ${s.length} caractères, il en faut 450 à 900 en 4 à 6 phrases concrètes`);
+  if (!new RegExp(`(?<!\\p{L})angle\\s*(n°\\s*)?${b.reco}(?!\\d)`, "iu").test(s)) manques.push(`elle doit nommer l'angle recommandé : « angle ${b.reco} »`);
+  const nombres = extractNumbers(s);
+  const present = (x: number | null) => x == null || nombres.some((n) => Math.abs(n - x) <= 0.51);
+  // Le soutien de l'angle recommandé est exigé ; l'opposition est demandée par la consigne sans être exigée (de bonnes synthèses
+  // de Claude la remplacent par la comparaison entre angles, constaté sur 7 rapports réels du 02.12.2026).
+  if (!present(b.soutien)) manques.push(`elle doit donner le soutien simulé de l'angle ${b.reco} (${b.soutien} %), et si possible son opposition (${b.opposition} %)`);
+  if (nombres.filter((n) => !(n <= 12 && Number.isInteger(n))).length < 3) manques.push("elle doit citer au moins trois chiffres du dossier (soutien, opposition, participation ou témoins)");
+  return manques.length ? [`${MESSAGE_EN_BREF} : ${manques.join(" ; ")}.`] : [];
+}
+
+// Synthèse factuelle construite à partir du dossier, sans modèle : utilisée seulement si le modèle n'a pas su en écrire une.
+export function enBrefDeSecours(b: EnBref): string {
+  const court = b.formulation.length > 140 ? `${b.formulation.slice(0, 137).replace(/\s+\S*$/, "")}…` : b.formulation;
+  const phrases = [`L'angle ${b.reco} (« ${court} ») est recommandé : soutien simulé de ${b.soutien} %, opposition de ${b.opposition} %.`];
+  if (b.decideur && b.decideur.id !== b.reco) phrases.push(`La formulation de l'organisation (angle ${b.decideur.id}) obtient ${b.decideur.soutien} % de soutien et ${b.decideur.opposition} % d'opposition.`);
+  if (b.frein) phrases.push(`Frein principal : ${b.frein.frein.replace(/[.\s]+$/, "")} ; levier : ${b.frein.levier.replace(/[.\s]+$/, "")}.`);
+  if (b.participation) phrases.push(`Participation attendue en ${b.participation.format.replace(/_/g, " ")} : environ ${b.participation.participants} personnes (fourchette ${b.participation.bas} à ${b.participation.haut}).`);
+  if (b.reserve) phrases.push(b.reserve.replace(/\s+$/, "").replace(/([^.])$/, "$1."));
+  return phrases.join(" ").slice(0, 900);
 }
 
 // Chiffres d'un texte qui ne figurent pas parmi ceux permis (tels quels ou en pourcentage) ; les petits entiers servent aux dénombrements.

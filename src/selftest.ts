@@ -310,4 +310,20 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   for (const [etape, sys] of Object.entries(SYSTEM_OF)) assert.ok(/json/i.test(sys), `consigne sans le mot JSON : ${etape}`);
 }
 
+// « En bref » : deux synthèses réelles du 02.12.2026 servent de références. Celle de Mistral (trois phrases génériques) est
+// renvoyée au modèle ; celle de Claude (Genève, angle 3 à 87 %) passe ; la synthèse de secours passe toujours.
+{
+  const ctx = { reco: 3, formulation: "Comment pourrions-nous ensemble créer à Lausanne un lieu où chacun se sent en sécurité ?", soutien: 71, opposition: 9, decideur: { id: 1, soutien: 74, opposition: 8 }, frein: { frein: "Peur d'être exposé devant les autres.", levier: "Des formats discrets, sans prise de parole obligée." }, participation: { format: "avis en ligne", participants: 280, bas: 140, haut: 560 }, reserve: "Aucune votation passée ne sert de contrôle." };
+  const mistral = "L'angle 3 est recommandé pour son potentiel à activer les co-porteurs sans imposer de décision. Les angles témoins confirment la non-complaisance du panel. La mobilisation dépendra des relais personnels.";
+  const refus = A.checkEnBref(mistral, ctx);
+  assert.equal(refus.length, 1, "« En bref » générique accepté");
+  assert.ok(refus[0].startsWith(A.MESSAGE_EN_BREF) && refus[0].includes("71 %") && refus[0].includes("caractères"), refus[0]);
+  const claude = "Le dossier recommande l'angle 3 (où les enfants et les jeunes aimeraient jouer et rester dehors quand il fait chaud), avec réserves. Soutien simulé de 87 %, opposition de 5 %. Mais les angles 1 à 4 ne se distinguent pas sur le soutien (83 % à 89 %, intervalles qui se chevauchent). Le choix repose donc sur le public visé et l'aspiration, pas sur les scores d'activation. Participation estimée pour l'angle 3 : 281 réponses en ligne, 36 en atelier, 78 en parcours à distance.";
+  assert.deepEqual(A.checkEnBref(claude, { ...ctx, soutien: 87, opposition: 5 }), [], "bonne synthèse refusée");
+  assert.ok(A.checkEnBref(claude, { ...ctx, reco: 2, soutien: 87 }).some((e) => e.includes("angle 2")), "angle recommandé non contrôlé");
+  const secours = A.enBrefDeSecours(ctx);
+  assert.deepEqual(A.checkEnBref(secours, ctx), [], "synthèse de secours refusée : " + secours);
+  assert.ok(secours.length <= 900 && !/\s[—–]\s|\s-\s/.test(secours), "synthèse de secours trop longue ou avec tiret séparateur");
+}
+
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });
