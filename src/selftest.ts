@@ -230,34 +230,50 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.equal(grp.cas.panel_cible, undefined);
 }
 
-// Quartiers (data/quartiers_ch.json) : panels cohérents, sans agriculteur, et tournures du quartier dans les messages.
+// Quartiers (data/quartiers_ch.json) : panels cohérents, agriculteurs de la ville, ciblage possible par l'organisation,
+// et tournures du quartier dans les messages.
 {
   const villes = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "quartiers_ch.json"), "utf8")).villes;
+  const communes = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "communes_ch.json"), "utf8")).communes;
   assert.ok(villes["5586"] && Object.keys(villes["5586"].quartiers).length === 18, "quartiers de Lausanne manquants");
   for (const v of Object.values<any>(villes))
     for (const q of Object.values<any>(v.quartiers)) {
       const somme = q.panel.tranches_age.reduce((s: number, t: any) => s + t.part, 0);
       assert.ok(Math.abs(somme - 1) < 0.002, `${q.nom} : tranches d'âge qui ne somment pas à 1 (${somme})`);
       assert.ok(q.panel.tranches_age.every((t: any) => t.part_etrangers >= 0 && t.part_etrangers <= 1), `${q.nom} : part d'étrangers hors bornes`);
-      assert.equal(q.panel.agriculteurs.part_16_plus, 0, `${q.nom} : agriculteurs sans chiffre par quartier`);
+      assert.deepEqual(q.panel.agriculteurs.part_16_plus, communes[v.num].panel.agriculteurs.part_16_plus, `${q.nom} : agriculteurs autres que ceux de la ville`);
       assert.ok(q.sources.length > 0 && q.sources.every((s: any) => /^https:\/\//.test(s.url)), `${q.nom} : sources manquantes`);
       assert.ok(q.panel.hypotheses.some((h: string) => h.startsWith("Sensibilité politique")), `${q.nom} : vote de la ville non déclaré`);
+      const st = q.panel.structure_ages;
+      assert.ok(st?.citation && st.tranches.length === 9, `${q.nom} : effectifs du panel ciblé manquants`);
+      const n16 = st.tranches.filter((t: any) => t.min >= 16).reduce((s: number, t: any) => s + t.suisses[0] + t.suisses[1] + t.etrangers[0] + t.etrangers[1], 0);
+      assert.ok(Math.abs(n16 - q.panel.population_16_plus.valeur) <= 10, `${q.nom} : effectifs du ciblage (${n16}) loin de la population de 16 ans et plus (${q.panel.population_16_plus.valeur})`);
     }
   const q = villes["5586"].quartiers["11"];
   const src: SourceTerritoire = { panel: q.panel, cible: { nom: q.nom, canton: q.canton, pays: "CH", description: q.description, ville: q.ville }, contexte_factuel: q.contexte_factuel, sources: q.sources };
   const demarcheBio = { enjeu: "Développer l'agriculture bio et les vergers du quartier.", objectif: "Plus de vergers bio.", formulation: "Comment cultiver ensemble des vergers bio dans le quartier ?", formats: ["avis_en_ligne"], horizon_mois: 12 };
-  const { cas, panel } = construireCas("t-qrt", { organisation: { type: "commune", nom: "Ville de Lausanne" }, territoire: { niveau: "quartier", commune_num: 5586, quartier: "11" }, demarche: demarcheBio }, src, src, 7);
+  const territoireQ = { niveau: "quartier" as const, commune_num: 5586, quartier: "11" };
+  const { cas, panel } = construireCas("t-qrt", { organisation: { type: "commune", nom: "Ville de Lausanne" }, territoire: territoireQ, demarche: demarcheBio }, src, src, 7);
   assert.equal(cas.cible.type, "quartier");
   assert.equal(cas.cible.ville, "Lausanne");
-  assert.equal(panel.agriculteurs.surechantillon, 0, "agriculteurs ajoutés à un quartier");
-  const skq = generatePanel(panel, cas.panel.N, 7).skeletons;
-  assert.equal(skq.length, 48);
-  assert.ok(!skq.some((s) => s.tranche_age === "agri"), "agriculteur dans un panel de quartier");
-  const hypq = generatePanel(panel, cas.panel.N, 7).hypotheses;
-  assert.ok(hypq.includes("Aucun agriculteur dans le panel : aucun chiffre agricole n'est publié par quartier.") && !hypq.some((h) => h.includes("part réelle")), "hypothèses agricoles du quartier");
-  assert.ok(generatePanel(spec, 48, 7).hypotheses[1].startsWith("Agriculteurs"), "hypothèses des communes modifiées");
+  assert.equal(panel.agriculteurs.surechantillon, 8, "même règle agricole que pour la commune");
+  const skq = generatePanel(panel, cas.panel.N, 7);
+  assert.equal(skq.skeletons.length, 48);
+  assert.ok(skq.hypotheses.some((h) => h.includes("dans toute la ville")) && skq.hypotheses.some((h) => h.startsWith("Composition des ménages et lieux de vie dans le quartier")), "hypothèses du quartier");
+  assert.ok(generatePanel(spec, 48, 7).hypotheses.some((h) => h.startsWith("Composition des ménages et lieux de vie dans la commune")), "hypothèses des communes modifiées");
   const vit = adapter(`Tu vis à ${cas.cible.nom} (${cas.cible.canton}). ${cas.cible.description}`, cas);
   assert.ok(vit.startsWith("Tu vis dans le quartier Chailly / Rovéréaz, à Lausanne (VD)."), "tournure du quartier absente : " + vit.slice(0, 80));
+  // L'organisation oriente le panel du quartier : mineurs, étrangères, communauté déclarée.
+  const demarcheQ = { enjeu: "Les rues du quartier sont peu sûres pour les enfants qui vont à l'école à pied.", objectif: "Apaiser la circulation.", formulation: "Comment rendre ensemble le chemin de l'école plus sûr ?", formats: ["avis_en_ligne"], horizon_mois: 12 };
+  const cibleQ = (ciblage: any) => construireCas("t-qrt-c", { organisation: { type: "commune", nom: "Ville de Lausanne" }, territoire: territoireQ, demarche: demarcheQ, ciblage }, src, src, 7);
+  const jeunes = cibleQ({ age_min: 12, age_max: 17 });
+  const skj = generatePanel(jeunes.panel, jeunes.cas.panel.N, 7).skeletons;
+  assert.ok(skj.length === 48 && skj.every((s) => s.age >= 12 && s.age <= 17 && !s.electeur), "panel de mineurs du quartier");
+  assert.ok(jeunes.cas.panel_cible?.provenance[0].includes("(statistique de la Ville de Lausanne à fin 2025, croisements estimés, résidents du quartier Chailly / Rovéréaz (Lausanne))"), "source du ciblage du quartier : " + jeunes.cas.panel_cible?.provenance[0]);
+  const etrangeres = cibleQ({ nationalite: "etrangers", sexe: "femmes" });
+  assert.ok(generatePanel(etrangeres.panel, 48, 7).skeletons.every((s) => s.sexe === "femme" && s.nationalite === "etrangere"), "panel de femmes étrangères du quartier");
+  const lgbt = cibleQ({ communaute: { nom: "LGBT", taille: 400 } });
+  assert.equal(lgbt.panel.population_16_plus.valeur, 400);
 }
 
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });

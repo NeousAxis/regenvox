@@ -132,13 +132,14 @@ function niveauEffectif(b: Brouillon): Niveau | '' {
 
 const entier = (s: string): number | null => (/^\d+$/.test(s.trim()) ? Number(s.trim()) : null)
 
-// Panel ciblé : commune, canton ou Suisse ; pas un quartier (aucun effectif OFS par âge, nationalité et sexe).
-const ciblagePossible = (b: Brouillon) => modePopulation(b) === 'territoire' && !b.quartier
+// Panel ciblé : commune, canton, Suisse ou quartier (effectifs par âge, nationalité et sexe de la ville, voir data/quartiers_ch.json).
+const ciblagePossible = (b: Brouillon) => modePopulation(b) === 'territoire'
 
 // Territoire saisi, s'il est complet (sert au comptage OFS du panel ciblé).
 function territoireSaisi(b: Brouillon): Territoire | undefined {
   if (!ciblagePossible(b)) return undefined
   const niveau = niveauEffectif(b)
+  if (niveau === 'commune' && b.commune && b.quartier) return { niveau: 'quartier', commune_num: b.commune.num, quartier: b.quartier.id }
   if (niveau === 'commune') return b.commune ? { niveau, commune_num: b.commune.num } : undefined
   if (niveau === 'canton') return CANTONS.some((c) => c.sigle === b.canton) ? { niveau, canton: b.canton } : undefined
   return niveau === 'suisse' ? { niveau } : undefined
@@ -582,9 +583,9 @@ export default function Nouveau() {
 
   const descriptionPopulation = (): string => {
     if (mode === 'territoire') {
-      const detail = b.quartier ? '' : decrireCiblage(b.ciblage, t)
+      const detail = decrireCiblage(b.ciblage, t)
       const cible = detail ? `. ${t('recap.ciblage', { detail })}` : ''
-      if (niveau === 'commune' && b.commune && b.quartier) return t('recap.quartier', { quartier: b.quartier.nom, ville: b.commune.nom, canton: b.commune.canton })
+      if (niveau === 'commune' && b.commune && b.quartier) return t('recap.quartier', { quartier: b.quartier.nom, ville: b.commune.nom, canton: b.commune.canton }) + cible
       if (niveau === 'commune') return b.commune ? `${b.commune.nom} (${b.commune.canton})${cible}` : ''
       if (niveau === 'canton') return t('recap.canton', { nom: `${nomCanton(b.canton, lang)} (${b.canton})` }) + cible
       if (niveau === 'suisse') return t('recap.suisse') + cible

@@ -53,8 +53,9 @@ export function validerCiblage(s: CiblageSaisi, t: Territoire | undefined): Reco
   const taille = entier(s.communauteTaille)
   if (s.communaute && (taille === null || taille < 1)) e['cib-com-taille'] = 'erreur.cib.taille'
   const n = s.ofs && s.ofs.cle === cleComptage(t, s) ? s.ofs.n : null
-  if (n === 0) e['cib-effectif'] = 'erreur.cib.vide'
-  else if (s.communaute && n !== null && taille !== null && taille > n) e['cib-com-taille'] = 'erreur.cib.trop'
+  const quartier = t?.niveau === 'quartier'
+  if (n === 0) e['cib-effectif'] = quartier ? 'erreur.cib.vide.quartier' : 'erreur.cib.vide'
+  else if (s.communaute && n !== null && taille !== null && taille > n) e['cib-com-taille'] = quartier ? 'erreur.cib.trop.quartier' : 'erreur.cib.trop'
   return e
 }
 
@@ -113,7 +114,7 @@ export default function CiblagePopulation({
     : !moteur.effectifCible || comptage?.n === null
       ? t('cib.effectif.indispo')
       : comptage
-        ? t('cib.effectif', { n: nf(comptage.n!) })
+        ? t(territoire.niveau === 'quartier' ? 'cib.effectif.quartier' : 'cib.effectif', { n: nf(comptage.n!) })
         : t('cib.effectif.attente')
 
   return (
