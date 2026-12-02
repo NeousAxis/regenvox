@@ -11,6 +11,7 @@ import { effectifCible, normaliserCiblage } from "../../../../src/ciblage";
 import { renderRapportPlateforme, donneesSimulation } from "../../../../src/rapport";
 import { appelAnthropic, appelMistral, appelOpenAI, modelesOpenAI, appelCompatible, limiteurCompatible, listerModelesCompatibles, appelRelais, etatAbonnement, etatGratuit, ticketGratuit, type Requete, type ClientMistral } from "../../../../src/appels";
 import type { Moteur, Projet, ParametresTest, CleApi, Etape, Territoire, Ciblage } from "../index";
+import { NON_PROPOSES } from "../../liens";
 
 const RACINE = "/moteur";
 // Relais des abonnements : à côté du serveur de collecte, sauf adresse donnée à la construction.
@@ -265,7 +266,8 @@ export const moteurNavigateur: Moteur = {
         await client.messages.countTokens({ model: fournisseurs.anthropic.haiku, messages: [{ role: "user", content: "test" }] });
       } else if (cle.fournisseur === "autre") {
         if (!cle.adresse) return { ok: false, message: "Adresse du service manquante." };
-        const modeles = await listerModelesCompatibles(cle.adresse, cle.cle);
+        if (NON_PROPOSES.test(cle.adresse)) return { ok: false, message: "Kimi (Moonshot AI) n'est pas proposé : une simulation y dure plus d'une heure. Choisissez un autre service." };
+        const modeles = (await listerModelesCompatibles(cle.adresse, cle.cle)).filter((m) => !NON_PROPOSES.test(m));
         if (!modeles.length) return { ok: false, message: "Le service n'a renvoyé aucun modèle." };
         return { ok: true, modeles };
       } else if (cle.fournisseur === "openai") {
