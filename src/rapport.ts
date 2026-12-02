@@ -7,6 +7,8 @@ import type { FormulateurOut, PersonaOut, PersonaSkeleton, SociologueOut, Contra
 import { STYLE, COLORS, esc, pct, chart } from "./report.js";
 import { estimationParticipants, type EstimationParticipants } from "./niveau.js";
 import { sectionDecidim, type LienDecidim, type FormulationExport } from "./decidim.js";
+import { sectionComposition } from "./composition.js";
+import type { PanelSpec } from "./demographe.js";
 
 const POSITION: Record<string, string> = { porteur: "porteurs", interesse: "intéressés", indifferent: "indifférents", reticent: "réticents", opposant: "opposants" };
 const FMT: [string, string][] = [["avis_en_ligne", "Avis en ligne"], ["atelier_presentiel", "Atelier sur place"], ["parcours_distance", "Parcours à distance"], ["atelier_si_invite_par_un_proche", "Atelier, si invité par un proche"]];
@@ -70,6 +72,9 @@ export function renderRapportPlateforme(runId: string, meta: { organisation: str
   const reco = soc.angle_recommande.angle_id;
   const sources: { label: string; url: string }[] = c.sources ?? [];
   const membres = c.cible.type === "organisation" ? "membres" : "habitants";
+  // Composition du panel face aux chiffres publics dont il est tiré (pour le faire évaluer).
+  const cheminSpec = path.join(dir, "..", "..", "cases", manifest.caseId, "panel.json");
+  const sectionCompo = exists(cheminSpec) ? sectionComposition(readJson<PanelSpec>(cheminSpec), skels, new Map([...personas].map(([id, p]) => [id, p.portrait])), membres) : "";
   // Panel ciblé : population visée, provenance de chaque chiffre et limite de fiabilité, en tête du rapport.
   const cible: { libelle: string; provenance: string[]; avertissement: string } | undefined = c.panel_cible;
   const sectionCible = cible
@@ -184,6 +189,7 @@ ${tra ? `<section><h2>En bref</h2><p class="lede" style="color:var(--ink)">${esc
 <section><h2>Faire participer</h2>${sectionEstimation}${meta.decidim ? sectionDecidim(meta.decidim, est, meta.simule_le ?? null) : ""}${sectionMob}<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Freins et leviers de participation</h3><ul>${freins}</ul>${voix ? `<h3>Relais possibles</h3><div class="grid2">${voix}</div>` : ""}</div></section>
 <section><h2>Ce qu'une critique contradictoire objecte</h2><ul class="att">${attaques}</ul><h3>Réserves à garder en tête</h3><ul>${con.notes_pour_rapport.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>
 ${sectionsTra ? `<section class="panel"><h2>Rapport détaillé</h2>${sectionsTra}</section>` : ""}
+${sectionCompo}
 <section class="panel method"><h2>Méthode et hypothèses</h2>
 <p>Chaque ${membres === "habitants" ? "habitant" : "membre"} simulé est un appel isolé au modèle d'IA, avec un profil tiré des statistiques publiques. Des contrôles automatiques vérifient chaque réponse (format, citations exactes, chiffres présents dans les données) : ${rejets} réponse(s) refusée(s) puis corrigée(s), ${rejetsGardien} reprise(s) demandée(s) par le contrôle de méthode.</p>
 <p>Une simulation ne dit pas ce que pense une personne réelle : elle aide à préparer une démarche, elle ne la remplace pas.</p>
