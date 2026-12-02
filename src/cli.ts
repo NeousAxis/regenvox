@@ -35,6 +35,17 @@ export const MODEL: Record<StepName, string> = {
   niveau: "sonnet",
 };
 export const MAX_TOKENS_APPROFONDI = 96000;
+// Simulation simple lancée depuis la plateforme : les analystes (Opus « high », Sonnet) raisonnent souvent au-delà de 16000
+// jetons (Sociologue coupé le 02.12.2026 sur une simulation de Lausanne). Limite doublée, comme MAX_TOKENS_ANALYSE dans
+// web/public/api/ia.php. Les cas historiques gardent 16000 : leurs requêtes restent identiques.
+export const MAX_TOKENS_ANALYSE = 32000;
+
+// Limite de réponse d'une requête : rien pour les habitants simulés (Haiku) et les cas historiques.
+export function limiteReponse(step: StepName, c: Q.CaseFile): { max_tokens?: number; approfondi?: boolean } {
+  if (MODEL[step] === "haiku") return {};
+  if (c.angles_voulus) return { max_tokens: MAX_TOKENS_APPROFONDI, approfondi: true };
+  return c.plateforme ? { max_tokens: MAX_TOKENS_ANALYSE } : {};
+}
 export const SYSTEM_OF: Record<StepName, string> = {
   formulateur: SYSTEM.formulateur,
   "gardien-angles": SYSTEM.gardien,
@@ -191,7 +202,7 @@ export function cmdPrepare(runId: string, step: StepName) {
     if (exists(sp)) fs.rmSync(sp);
     // Test approfondi : les analyses lisent deux fois plus d'habitants et plus de formulations, et Sonnet raisonne un cran
     // plus loin (EFFORT_APPROFONDI dans appels.ts) ; leur réflexion déborde 16000 jetons.
-    const max = c.angles_voulus && MODEL[step] !== "haiku" ? { max_tokens: MAX_TOKENS_APPROFONDI, approfondi: true } : {};
+    const max = limiteReponse(step, c);
     writeJson(rp, { step, item, model: MODEL[step], attempt, system: adapter(SYSTEM_OF[step], c), user, response_path: sp, ...max });
     out.push({ item, request: rp, response: sp, model: MODEL[step], attempt });
   }

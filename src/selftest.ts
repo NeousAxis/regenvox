@@ -11,7 +11,7 @@ import path from "node:path";
 import { construireCas, type SourceTerritoire } from "./plateforme.js";
 import { userFormulateur, userPersona, userNiveau } from "./requests.js";
 import { AVERTISSEMENT_FIABILITE } from "./ciblage.js";
-import { SYSTEM_OF, MAX_TOKENS_APPROFONDI } from "./cli.js";
+import { SYSTEM_OF, MAX_TOKENS_APPROFONDI, MAX_TOKENS_ANALYSE, limiteReponse } from "./cli.js";
 import { adapter } from "./vocabulaire.js";
 import { vocabulaireClient } from "./rapport.js";
 import { ROOT } from "./store.js";
@@ -181,6 +181,14 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.equal(apfTs![1], effortTs![1], "les habitants simulés (haiku) doivent garder leur réglage en approfondi");
   assert.ok(appels.includes("max_tokens: r.max_tokens ?? 16000") && php.includes("const MAX_TOKENS = 16000;"), "max_tokens du relais différent");
   assert.ok(php.includes(`const MAX_TOKENS_APPROFONDI = ${MAX_TOKENS_APPROFONDI};`), "limite approfondie du relais différente du moteur");
+  // Simulation simple de la plateforme : analystes à MAX_TOKENS_ANALYSE (Sociologue coupé à 16000 le 02.12.2026), habitants
+  // simulés et cas historiques inchangés.
+  assert.ok(php.includes(`const MAX_TOKENS_ANALYSE = ${MAX_TOKENS_ANALYSE};`), "limite des analyses du relais différente du moteur");
+  assert.deepEqual(limiteReponse("sociologue", std), { max_tokens: MAX_TOKENS_ANALYSE });
+  assert.deepEqual(limiteReponse("traducteur", std), { max_tokens: MAX_TOKENS_ANALYSE });
+  assert.deepEqual(limiteReponse("personas", std), {});
+  assert.deepEqual(limiteReponse("sociologue", apf), { max_tokens: MAX_TOKENS_APPROFONDI, approfondi: true });
+  assert.deepEqual(limiteReponse("sociologue", { ...std, plateforme: undefined }), {}, "cas historique modifié");
   const sdk = fs.readFileSync(path.join(ROOT, "node_modules", "@anthropic-ai", "sdk", "client.js"), "utf8").match(/'anthropic-version': '([0-9-]+)'/);
   assert.ok(sdk && php.includes(`'anthropic-version: ${sdk[1]}'`), "version d'API du relais différente du SDK");
 }

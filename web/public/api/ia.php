@@ -60,6 +60,9 @@ const MAX_TOKENS = 16000;
 // Limite plus haute, seulement pour les analyses d'un test approfondi (MAX_TOKENS_APPROFONDI dans src/cli.ts) : le double
 // du plus long mesuré (48000 jetons, Sociologue en « xhigh », 01.12.2026), pour qu'une analyse payée ne soit jamais coupée.
 const MAX_TOKENS_APPROFONDI = 96000;
+// Analyses d'une simulation simple (gratuite ou abonnement), jamais les habitants simulés : MAX_TOKENS_ANALYSE dans src/cli.ts.
+// Le Sociologue en « high » dépassait 16000 jetons (simulation de Lausanne coupée le 02.12.2026).
+const MAX_TOKENS_ANALYSE = 32000;
 // Ancienne limite, encore envoyée par un onglet ouvert avant la mise à jour du site.
 const MAX_TOKENS_APPROFONDI_ANCIEN = 48000;
 // Profondeur de réflexion par niveau d'agent, comme src/appels.ts.
@@ -346,7 +349,10 @@ $modele = (string)$config['modeles'][$niveau];
 $max_tokens = (int)($c['max_tokens'] ?? MAX_TOKENS);
 // La limite approfondie n'est permise qu'à un abonnement approfondi, jamais à un test gratuit.
 $approfondi_permis = $niveau !== 'haiku' && $abo !== null && (bool)($abo['approfondi'] ?? false);
-if ($max_tokens !== MAX_TOKENS && !(in_array($max_tokens, [MAX_TOKENS_APPROFONDI, MAX_TOKENS_APPROFONDI_ANCIEN], true) && $approfondi_permis)) erreur(400, 'max_tokens');
+$limites = [MAX_TOKENS];
+if ($niveau !== 'haiku') $limites[] = MAX_TOKENS_ANALYSE;
+if ($approfondi_permis) array_push($limites, MAX_TOKENS_APPROFONDI, MAX_TOKENS_APPROFONDI_ANCIEN);
+if (!in_array($max_tokens, $limites, true)) erreur(400, 'max_tokens');
 // Raisonnement approfondi : même règle (abonnement approfondi, analystes seulement). Absent : réflexion ordinaire.
 $approfondi = ($c['approfondi'] ?? false) === true;
 if ($approfondi && !$approfondi_permis) erreur(400, 'approfondi');

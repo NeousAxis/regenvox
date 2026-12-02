@@ -274,6 +274,8 @@ function messageErreur(e: any): string {
   if (relais === "gratuit_occupe") return "Plusieurs simulations gratuites sont en cours en ce moment : réessayez dans quelques minutes, ou utilisez un code d'abonnement ou votre propre clé API.";
   if (relais === "plafond_gratuit") return "Cette simulation gratuite a atteint sa limite de coût : pour la terminer, reprenez-la avec un code d'abonnement ou votre propre clé API.";
   if (relais === "ticket") return "Cette simulation gratuite a expiré : reprenez-la pour en ouvrir une nouvelle.";
+  // Analyse plus longue que la limite de réponse : la reprise repart de cette étape, les habitants simulés sont gardés.
+  if (/réponse tronquée/.test(e?.message ?? "")) return "Une analyse a été plus longue que prévu et s'est arrêtée avant la fin. Relancez avec « Réessayer » : la simulation reprend à cette étape, sans refaire les réponses des habitants simulés.";
   const statut = e?.status ?? e?.statusCode;
   if (statut === 401 || statut === 403) return "Clé refusée par le fournisseur : vérifiez qu'elle est correcte et active.";
   if (statut === 402 || /credit|billing|balance/i.test(e?.message ?? "")) return "Crédit insuffisant chez le fournisseur : ajoutez du crédit sur votre compte puis reprenez la simulation.";

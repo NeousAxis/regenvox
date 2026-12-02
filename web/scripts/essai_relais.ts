@@ -194,6 +194,10 @@ try {
   const rg = await appelRelais(RELAIS, { ticket: t1 }, req("sonnet", "Test gratuit."));
   assert.equal(rg.modele, "claude-sonnet-5-5");
   assert.deepEqual(recues.at(-1)!.corps, { model: "claude-sonnet-5-5", max_tokens: 16000, output_config: { effort: "medium" }, system: "Consigne système d'essai.", messages: [{ role: "user", content: "Test gratuit." }], fallbacks: "default" });
+  // Analyses de la simulation simple gratuite : 32000 permis aux analystes, jamais aux habitants simulés (Haiku).
+  await appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Analyse simple longue."), max_tokens: 32000 });
+  assert.deepEqual([recues.at(-1)!.corps.max_tokens, recues.at(-1)!.corps.output_config], [32000, { effort: "high" }]);
+  assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("haiku", "Habitant long."), max_tokens: 32000 }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Approfondi."), max_tokens: 48000 }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Approfondi large."), max_tokens: 96000 }))).status, 400);
   assert.equal((await echoue(appelRelais(RELAIS, { ticket: t1 }, { ...req("opus", "Raisonnement approfondi."), approfondi: true }))).status, 400);
