@@ -289,4 +289,25 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.equal(vocabulaireClient("Un taux plausible pour un sondage communal ; Sondages et personnalité."), "Un taux plausible pour un questionnaire communal ; Questionnaires et personnalité.");
 }
 
+// OpenAI (API Responses) : avec le format JSON, le mot « json » doit figurer dans les messages d'entrée, pas seulement
+// dans les consignes (erreur 400 constatée le 02.12.2026). Chaque consigne système le contient et part en message « developer ».
+{
+  const { appelOpenAI } = await import("./appels.js");
+  const vrai = globalThis.fetch;
+  let corps: any = null;
+  globalThis.fetch = (async (_url: string, init: any) => {
+    corps = JSON.parse(init.body);
+    return new Response(JSON.stringify({ status: "completed", model: "gpt-essai", output: [{ type: "message", content: [{ type: "output_text", text: "{}" }] }], usage: { input_tokens: 1, output_tokens: 1 } }), { status: 200 });
+  }) as any;
+  try {
+    await appelOpenAI("cle-essai", { opus: "gpt-essai", sonnet: "gpt-essai", haiku: "gpt-essai" }, "haiku", { step: "personas", item: "p01", model: "haiku", attempt: 1, system: SYSTEM_OF.personas, user: "Ton profil : 40 ans.", response_path: "" });
+  } finally {
+    globalThis.fetch = vrai;
+  }
+  assert.equal(corps.text.format.type, "json_object");
+  assert.equal(corps.instructions, undefined);
+  assert.ok(Array.isArray(corps.input) && corps.input.some((m: any) => /json/i.test(m.content)), "le mot json manque dans les messages envoyés à OpenAI");
+  for (const [etape, sys] of Object.entries(SYSTEM_OF)) assert.ok(/json/i.test(sys), `consigne sans le mot JSON : ${etape}`);
+}
+
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });

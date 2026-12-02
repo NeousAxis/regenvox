@@ -70,9 +70,15 @@ async function clientAppel(cle: CleApi, projet?: string): Promise<Appel> {
   return async (r: Requete) => appelMistral(client, r.model, r);
 }
 
+// Modèles par fournisseur (fournisseurs.json), lus par le moteur dans son système de fichiers en mémoire : à y poser avant
+// toute vérification de clé, sinon une clé OpenAI est refusée dans un onglet neuf (« ENOENT … fournisseurs.json », 02.12.2026).
+function assurerFournisseurs() {
+  if (!memoire.existsSync(`${RACINE}/fournisseurs.json`)) memoire.writeFileSync(`${RACINE}/fournisseurs.json`, JSON.stringify(fournisseurs));
+}
+
 // Appel au modèle pour la synthèse d'une consultation réelle, avec la même clé et les mêmes fournisseurs que les tests.
 export async function appelPourSynthese(cle: CleApi): Promise<Appel> {
-  if (!memoire.existsSync(`${RACINE}/fournisseurs.json`)) memoire.writeFileSync(`${RACINE}/fournisseurs.json`, JSON.stringify(fournisseurs));
+  assurerFournisseurs();
   return clientAppel(cle);
 }
 
@@ -229,6 +235,7 @@ export const moteurNavigateur: Moteur = {
 
   async verifierCle(cle: CleApi) {
     try {
+      assurerFournisseurs();
       if (cle.fournisseur === "gratuit") {
         const gratuit = await etatGratuit(SERVEUR_IA);
         if (!gratuit.budget_ok) return { ok: false, message: messageErreur({ relais: "gratuit_budget" }), gratuit };
