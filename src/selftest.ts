@@ -239,6 +239,9 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   const villes = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "quartiers_ch.json"), "utf8")).villes;
   const communes = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "communes_ch.json"), "utf8")).communes;
   assert.ok(villes["5586"] && Object.keys(villes["5586"].quartiers).length === 18, "quartiers de Lausanne manquants");
+  // Villes dont la statistique publie les quartiers (02.12.2026) : Zurich, Genève et ses villes, Bâle, Berne, Saint-Gall,
+  // Winterthur, Lucerne, Bienne, Lugano.
+  for (const num of ["261", "6621", "6643", "2701", "351", "3203", "230", "1061", "371", "5192"]) assert.ok(Object.keys(villes[num]?.quartiers ?? {}).length >= 5, `quartiers manquants pour la commune ${num}`);
   for (const v of Object.values<any>(villes))
     for (const q of Object.values<any>(v.quartiers)) {
       const somme = q.panel.tranches_age.reduce((s: number, t: any) => s + t.part, 0);
