@@ -36,6 +36,8 @@ const fr = {
   'etat.ailleurs': "En cours dans un autre onglet",
   'etape.a_faire': "à faire",
   'etape.en_cours': "en cours",
+  'etape.reponses': "{faits} réponses reçues sur {total}",
+  'etape.depuis': "depuis {minutes} min",
   'etape.fait': "fait",
   'etape.erreur': "erreur",
 
@@ -423,8 +425,8 @@ const fr = {
   // Suivi
   'suivi.titre': "Votre simulation",
   'suivi.pour': "{organisation}, simulation créée le {date}",
-  'suivi.garder.titre': "Gardez cet onglet ouvert pendant la simulation (10 à 20 minutes).",
-  'suivi.garder.titre.approfondi': "Gardez cet onglet ouvert pendant la simulation approfondie (20 à 30 minutes).",
+  'suivi.garder.titre': "Gardez cet onglet ouvert pendant la simulation (10 à 20 minutes avec Claude, parfois bien plus avec un autre fournisseur).",
+  'suivi.garder.titre.approfondi': "Gardez cet onglet ouvert pendant la simulation approfondie (20 à 30 minutes avec Claude, parfois bien plus avec un autre fournisseur).",
   'suivi.garder.texte': "La simulation tourne dans votre navigateur. Vous pouvez utiliser d'autres onglets ou d'autres programmes, mais si vous fermez celui-ci, la simulation s'arrête. Vous pourrez alors la reprendre où elle en était.",
   'suivi.progression': "{fait} étape sur {total}",
   'suivi.progression.plusieurs': "{fait} étapes sur {total}",
@@ -745,6 +747,8 @@ const en: Record<TranslationKey, string> = {
   'etat.ailleurs': "Running in another tab",
   'etape.a_faire': "to do",
   'etape.en_cours': "running",
+  'etape.reponses': "{faits} of {total} answers received",
+  'etape.depuis': "for {minutes} min",
   'etape.fait': "done",
   'etape.erreur': "error",
 
@@ -1117,8 +1121,8 @@ const en: Record<TranslationKey, string> = {
 
   'suivi.titre': "Your simulation",
   'suivi.pour': "{organisation}, simulation created on {date}",
-  'suivi.garder.titre': "Keep this tab open during the simulation (10 to 20 minutes).",
-  'suivi.garder.titre.approfondi': "Keep this tab open during the in-depth simulation (20 to 30 minutes).",
+  'suivi.garder.titre': "Keep this tab open during the simulation (10 to 20 minutes with Claude, sometimes much longer with another provider).",
+  'suivi.garder.titre.approfondi': "Keep this tab open during the in-depth simulation (20 to 30 minutes with Claude, sometimes much longer with another provider).",
   'suivi.garder.texte': "The simulation runs in your browser. You can use other tabs or programs, but if you close this one, the simulation stops. You can then resume it where it left off.",
   'suivi.progression': "{fait} of {total} steps",
   'suivi.progression.plusieurs': "{fait} of {total} steps",

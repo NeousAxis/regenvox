@@ -34,6 +34,8 @@ export const ETAPES: EtapeDef[] = [
 export interface Suivi {
   etape?: (cle: string, etat: "a_faire" | "en_cours" | "fait" | "saute") => void;
   usage?: (u: ReponseModele) => void;
+  // Avancement dans une étape confiée au modèle : réponses déjà reçues sur le nombre attendu (affiché pendant la simulation).
+  progres?: (cle: string, faits: number, total: number) => void;
   signal?: AbortSignal;
   parallele?: number;
 }
@@ -73,7 +75,7 @@ async function parallele<T>(xs: T[], n: number, f: (x: T) => Promise<void>, sign
 }
 
 // Une étape confiée au modèle : préparer, appeler, faire contrôler par l'Administrateur, recommencer sur les rejets.
-async function etapeModele(runId: string, step: StepName, appel: Appel, s: Suivi) {
+async function etapeModele(runId: string, step: StepName, appel: Appel, s: Suivi, cle: string = step) {
   let relance = false;
   for (let tour = 0; tour < 5 && !valide(runId, step); tour++) {
     let lot = cmdPrepare(runId, step);
@@ -83,6 +85,9 @@ async function etapeModele(runId: string, step: StepName, appel: Appel, s: Suivi
       lot = cmdPrepare(runId, step);
     }
     if (!lot.length) break; // éléments restants au-delà du nombre d'essais permis
+    const tous = items(runId, step);
+    let faits = tous.filter((i) => exists(okPath(runId, step, i))).length;
+    s.progres?.(cle, faits, tous.length);
     await parallele(lot, s.parallele ?? 6, async (x) => {
       const r = readJson<Requete>(x.request);
       const debut = Date.now();
@@ -91,6 +96,7 @@ async function etapeModele(runId: string, step: StepName, appel: Appel, s: Suivi
       fs.writeFileSync(x.response, res.texte, "utf8");
       journal(runId, { event: "appel_api", step, item: r.item, modele: res.modele, tokens_entree: res.tokens_entree, tokens_sortie: res.tokens_sortie, duree_ms: Date.now() - debut });
       s.usage?.(res);
+      s.progres?.(cle, ++faits, tous.length);
     }, s.signal);
     // Le Gardien renvoie une étape précédente : executerTest y retourne avant de revenir à celle-ci.
     if (cmdIngest(runId, step).renvoi) return;
@@ -108,7 +114,7 @@ export async function executerTest(caseId: string, runId: string, appel: Appel, 
     s.etape?.(e.cle, "en_cours");
     if (e.cle === "panel") cmdPanel(runId);
     else if (e.cle === "simulate") cmdSimulate(runId);
-    else await etapeModele(runId, e.modele!, appel, s);
+    else await etapeModele(runId, e.modele!, appel, s, e.cle);
     if (!etapeFaite(runId, e) && ETAPES.slice(0, ETAPES.indexOf(e)).some((x) => active(runId, x) && !etapeFaite(runId, x))) {
       s.etape?.(e.cle, "a_faire");
       continue;

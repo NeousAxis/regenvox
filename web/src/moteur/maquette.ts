@@ -134,9 +134,19 @@ export const moteurMaquette: Moteur = {
     for (let i = 0; i < p.etapes.length; i++) {
       if (p.etapes[i].etat === "fait") continue;
       p = marquer(p, i, "en_cours");
+      // Comme le moteur réel : début de l'étape, puis réponses reçues sur le nombre attendu pour les étapes à 48 appels.
+      const depuis = new Date(Date.now() - 2 * 60000).toISOString();
+      const parAppels = p.etapes[i].cle === "reactions" || p.etapes[i].cle === "participation";
+      p = { ...p, etapes: p.etapes.map((e, j) => (j === i ? { ...e, depuis, ...(parAppels ? { faits: 0, total: 48 } : {}) } : e)) };
       suivi(p);
       try {
-        await attendre(DUREE_ETAPE_MS, signal);
+        for (let tour = 1; tour <= (parAppels ? 4 : 1); tour++) {
+          await attendre(parAppels ? DUREE_ETAPE_MS * 2 : DUREE_ETAPE_MS, signal);
+          if (parAppels) {
+            p = { ...p, etapes: p.etapes.map((e, j) => (j === i ? { ...e, faits: tour * 12 } : e)) };
+            suivi(p);
+          }
+        }
       } catch {
         p = { ...marquer(p, i, "a_faire"), etat: "interrompu" };
         suivi(p);

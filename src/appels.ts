@@ -179,8 +179,17 @@ export function limiteurCompatible(appel: (r: Requete) => Promise<Resultat>, att
   };
 }
 
+// Kimi K3 (kimi-k3, kimi-k3.1-pro...) réfléchit toujours avant de répondre, et au maximum (« max ») si la demande ne
+// précise rien (documentation Moonshot, « Model Parameter Reference »). Sans réglage, chaque réaction d'habitant prenait
+// près d'une minute et l'essentiel des jetons facturés était de la réflexion cachée (02.12.2026). Même logique que EFFORT :
+// réflexion courte pour les habitants simulés, poussée pour les analyses.
+export const EFFORT_KIMI: Record<Tier, "low" | "high"> = { haiku: "low", sonnet: "high", opus: "high" };
+export const reflexionKimi = (modele: string, tier: Tier): "low" | "high" | undefined => (/^kimi-k3/i.test(modele) ? EFFORT_KIMI[tier] ?? "high" : undefined);
+
 export async function appelCompatible(adresse: string, cle: string, modele: string, r: Requete): Promise<Resultat> {
   const corps: any = { model: modele, messages: [{ role: "system", content: r.system }, { role: "user", content: r.user }], response_format: { type: "json_object" } };
+  const effort = reflexionKimi(modele, r.model);
+  if (effort) corps.reasoning_effort = effort;
   let res: any;
   try {
     res = await compatible(adresse, cle, "/chat/completions", corps);
@@ -188,6 +197,7 @@ export async function appelCompatible(adresse: string, cle: string, modele: stri
     // Service ou modèle sans mode JSON : même demande sans ce réglage, la réponse est nettoyée à la lecture.
     if (e.status !== 400 && e.status !== 422) throw e;
     delete corps.response_format;
+    delete corps.reasoning_effort;
     res = await compatible(adresse, cle, "/chat/completions", corps);
   }
   const choix = res.choices?.[0];
