@@ -254,7 +254,7 @@ function adminFor(runId: string, step: StepName, item: string, value: any): stri
     case "contradicteur":
       return A.checkContradicteur(value, { allowedNumbers: A.extractNumbers(buildUser(runId, "contradicteur", "main")) });
     case "traducteur":
-      return A.checkTraducteur(value, { allowedNumbers: allowedNumbers(runId) });
+      return A.checkTraducteur(value, { allowedNumbers: allowedNumbers(runId), enBref: enBrefDe(runId) });
     case "scrutins":
       return A.checkScrutin(value, { skeleton: loadSkels(runId).find((s) => s.id === item), voteIds: loadScrutins(m).map((v) => v.vote_id) });
     case "scrutins2":
@@ -354,6 +354,19 @@ export function cmdIngest(runId: string, step: StepName) {
           }
         }
         // Au dernier essai, les critiques qui citent des chiffres absents des données sont retirées, et c'est dit.
+        // Au dernier essai, un « En bref » encore trop pauvre (seul défaut restant) est remplacé par une synthèse factuelle
+        // tirée du dossier, plutôt que d'arrêter la simulation pour un résumé.
+        if (errors.length && step === "traducteur" && dernierEssai && errors.every((x) => x.startsWith(A.MESSAGE_EN_BREF))) {
+          const b = enBrefDe(runId);
+          if (b) {
+            const v = A.sansTiretsSeparateurs({ ...(value as TraducteurOut), synthese: A.enBrefDeSecours(b) });
+            if (adminFor(runId, step, item, v).length === 0) {
+              value = v;
+              errors = [];
+              journal(runId, { event: "en_bref_de_secours", step, item });
+            }
+          }
+        }
         if (errors.length && step === "contradicteur" && dernierEssai) {
           const r = A.retirerAttaquesNonSourcees(value as ContradicteurOut, A.extractNumbers(buildUser(runId, "contradicteur", "main")));
           if (r && adminFor(runId, step, item, r.valeur).length === 0) {
@@ -582,6 +595,31 @@ export function buildDossier(runId: string) {
     sociologue: validated<SociologueOut>(runId, "sociologue"),
     contradicteur: validated<ContradicteurOut>(runId, "contradicteur"),
     gardien_final: validated<GardienOut>(runId, "gardien-final"),
+  };
+}
+
+// Ce que la synthèse « En bref » doit contenir, tiré du dossier (angle recommandé et ses chiffres, formulation de
+// l'organisation, frein principal, participation attendue, réserve de fiabilité). Absent si le Sociologue manque.
+const FORMATS_EN_CLAIR: Record<string, string> = { avis_en_ligne: "avis en ligne", atelier_presentiel: "atelier sur place", parcours_distance: "parcours à distance", atelier_proche: "atelier avec un proche" };
+function enBrefDe(runId: string): A.EnBref | undefined {
+  if (!exists(okPath(runId, "sociologue", "main"))) return undefined;
+  const d: any = buildDossier(runId);
+  const reco = d.sociologue.angle_recommande.angle_id;
+  const a = d.angles.find((x: any) => x.id === reco);
+  if (!a) return undefined;
+  const dec = d.angles.find((x: any) => x.origine === "decideur");
+  const f0 = d.estimation_participants?.formats?.[0];
+  const premiere = (t: string) => (t.match(/^[^.]*\./) ?? [t])[0].slice(0, 260);
+  const reserve = d.lecture_temoins ?? (d.contradicteur?.attaques?.[0]?.critique ? premiere(d.contradicteur.attaques[0].critique) : undefined);
+  return {
+    reco,
+    formulation: a.formulation,
+    soutien: a.soutien_pct,
+    opposition: a.opposition_pct,
+    ...(dec ? { decideur: { id: dec.id, soutien: dec.soutien_pct, opposition: dec.opposition_pct } } : {}),
+    ...(d.sociologue.freins_participation?.[0] ? { frein: { frein: d.sociologue.freins_participation[0].frein, levier: d.sociologue.freins_participation[0].levier } } : {}),
+    ...(f0 ? { participation: { format: FORMATS_EN_CLAIR[f0.format] ?? f0.format, participants: f0.participants, bas: f0.bas, haut: f0.haut } } : {}),
+    ...(reserve ? { reserve } : {}),
   };
 }
 
