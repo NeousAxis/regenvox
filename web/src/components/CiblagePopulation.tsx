@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { TranslationKey } from '../i18n/translations'
 import { moteur } from '../moteur'
@@ -94,16 +94,27 @@ export default function CiblagePopulation({
   const comptage = valeur.ofs?.cle === cle ? valeur.ofs : undefined
 
   // Comptage OFS des personnes qui correspondent aux critères (sans la communauté), dès que le territoire est connu.
+  // Un comptage manqué (null, gardé dans le brouillon) est retenté une fois à l'ouverture du formulaire : sinon un
+  // échec passager, ou un fichier de données périmé en cache, rendrait le comptage indisponible pour toujours.
+  const tente = useRef<string | null>(null)
   useEffect(() => {
-    if (!valeur.actif || !territoire || !moteur.effectifCible || comptage) return
+    if (!valeur.actif || !territoire || !moteur.effectifCible) return
+    if (comptage && (comptage.n !== null || tente.current === cle)) return
+    tente.current = cle
     let annule = false
+    let fini = false
     const c = versCiblage({ ...valeur, communaute: false }) ?? {}
     moteur
       .effectifCible(territoire, c)
       .then((n) => !annule && onChange({ ofs: { cle, n } }))
       .catch(() => !annule && onChange({ ofs: { cle, n: null } }))
+      .finally(() => {
+        fini = true
+      })
     return () => {
       annule = true
+      // Comptage interrompu avant sa réponse : il pourra être retenté.
+      if (!fini && tente.current === cle) tente.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cle, valeur.actif])
