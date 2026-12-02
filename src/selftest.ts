@@ -352,4 +352,14 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   await assert.rejects(lim2(req("x")), /401/, "une erreur autre que 429 doit remonter");
 }
 
+// Kimi K3 réfléchit au maximum par défaut : RegenVox fixe la réflexion (courte pour les habitants, poussée pour les
+// analyses), et seulement pour les modèles K3, les autres services ne connaissent pas ce réglage.
+{
+  const { reflexionKimi } = await import("./appels.js");
+  assert.equal(reflexionKimi("kimi-k3", "haiku"), "low");
+  assert.equal(reflexionKimi("kimi-k3.1-pro", "opus"), "high");
+  assert.equal(reflexionKimi("kimi-k3.1-pro-highspeed", "sonnet"), "high");
+  for (const m of ["deepseek-v4-pro", "qwen3-max", "kimi-k2.6", "glm-5"]) assert.equal(reflexionKimi(m, "haiku"), undefined, `réglage de réflexion envoyé à ${m}`);
+}
+
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });

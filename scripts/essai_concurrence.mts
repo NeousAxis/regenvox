@@ -30,11 +30,15 @@ const reponses = new Map<string, string>();
 let enCours = 0;
 let refus = 0;
 let reussis = 0;
+// Réglage de réflexion reçu par modèle (Kimi K3 : « low » pour les habitants, « high » pour les analyses).
+const efforts = new Map<string, Set<string>>();
 const serveur = http.createServer((req, res) => {
   let corps = "";
   req.on("data", (x) => (corps += x));
   req.on("end", () => {
     const c = JSON.parse(corps || "{}");
+    if (!efforts.has(c.model)) efforts.set(c.model, new Set());
+    efforts.get(c.model)!.add(String(c.reasoning_effort));
     enCours++;
     if (enCours > 1) {
       enCours--;
@@ -61,6 +65,7 @@ await new Promise<void>((ok) => serveur.listen(0, "127.0.0.1", ok));
 const adresse = `http://127.0.0.1:${(serveur.address() as AddressInfo).port}/v1`;
 
 const etapes: string[] = [];
+const progres: { cle: string; faits: number; total: number }[] = [];
 try {
   // Attentes du limiteur divisées par 1000 : le comportement est le même, l'essai dure quelques secondes.
   const appel = limiteurCompatible(async (r) => {
@@ -68,12 +73,22 @@ try {
     reponses.set(empreinte(r.system, r.user), texte);
     return appelCompatible(adresse, "cle-essai", r.model === "haiku" ? "kimi-k3" : "kimi-k3.1-pro", r);
   }, (ms) => new Promise((ok) => setTimeout(ok, ms / 1000)));
-  await executerTest(CAS, RUN, appel, { etape: (cle, etat) => etapes.push(`${cle}:${etat}`), parallele: 3 });
+  await executerTest(CAS, RUN, appel, { etape: (cle, etat) => etapes.push(`${cle}:${etat}`), progres: (cle, faits, total) => progres.push({ cle, faits, total }), parallele: 3 });
   const faites = etapes.filter((e) => e.endsWith(":fait")).length;
   // Seul le premier lot (trois appels lancés ensemble) peut être refusé : ensuite le client passe les appels un par un.
   const bilan = { etapes_faites: faites, etapes_total: ETAPES.length, appels_reussis: reussis, refus_429: refus, refus_permis_au_plus: 2 };
   console.log(JSON.stringify(bilan, null, 1));
   if (faites !== ETAPES.length || refus === 0 || refus > 2) throw new Error("essai concurrence : échec");
+  const reglages = Object.fromEntries([...efforts].map(([m, e]) => [m, [...e]]));
+  console.log("réflexion envoyée :", JSON.stringify(reglages));
+  if (JSON.stringify(reglages["kimi-k3"]) !== '["low"]' || JSON.stringify(reglages["kimi-k3.1-pro"]) !== '["high"]') throw new Error("essai concurrence : réglage de réflexion Kimi faux");
+  // Avancement : chaque étape confiée au modèle le signale, et finit avec toutes ses réponses reçues.
+  const personas = progres.filter((x) => x.cle === "personas");
+  const dernier = personas.at(-1);
+  const etapesModele = ETAPES.filter((e) => e.modele).map((e) => e.cle);
+  const sansAvancement = etapesModele.filter((c) => !progres.some((x) => x.cle === c));
+  console.log("avancement :", { signalements: progres.length, personas: personas.length, dernier, sansAvancement });
+  if (!dernier || dernier.faits !== dernier.total || dernier.total < 2 || sansAvancement.length) throw new Error("essai concurrence : avancement faux");
   console.log("essai concurrence OK");
 } finally {
   serveur.close();

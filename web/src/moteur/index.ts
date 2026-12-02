@@ -25,7 +25,8 @@ export interface ParametresTest {
 export interface Abonnement { nom: string; approfondi: boolean; periode: "mois" | "total"; plafond_usd: number; restant_usd: number; expire: string }
 export interface OffreGratuite { restant_reseau: number; budget_ok: boolean }
 export type EtatEtape = "a_faire" | "en_cours" | "fait" | "erreur";
-export interface Etape { cle: string; libelle: string; etat: EtatEtape }
+// faits, total et depuis : avancement de l'étape en cours, pendant la simulation seulement (ni gardés à l'import ni affichés ensuite).
+export interface Etape { cle: string; libelle: string; etat: EtatEtape; faits?: number; total?: number; depuis?: string }
 export type { LienDecidim } from "../../../src/decidim";
 import type { LienDecidim, FormulationExport } from "../../../src/decidim";
 import type { EstimationParticipants } from "../../../src/niveau";

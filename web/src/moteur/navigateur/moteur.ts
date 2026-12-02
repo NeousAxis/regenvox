@@ -179,7 +179,19 @@ export const moteurNavigateur: Moteur = {
         },
         etape: (k, etat) => {
           const e2: Etape["etat"] = etat === "saute" ? "fait" : etat;
-          maj({ etapes: pr.etapes.map((e) => (e.cle === k ? { ...e, etat: e2 } : e)), fichiers: instantane(), usage: { ...usage } });
+          maj({
+            etapes: pr.etapes.map((e) => {
+              if (e.cle !== k) return e;
+              const { faits: _f, total: _t, depuis: _d, ...reste } = e;
+              return e2 === "en_cours" ? { ...reste, etat: e2, depuis: new Date().toISOString() } : { ...reste, etat: e2 };
+            }),
+            fichiers: instantane(),
+            usage: { ...usage },
+          });
+        },
+        // Avancement dans l'étape : sans lui, l'écran et la consommation restaient figés pendant toute une étape.
+        progres: (k, faits, total) => {
+          maj({ etapes: pr.etapes.map((e) => (e.cle === k ? { ...e, faits, total } : e)), usage: { ...usage } });
         },
       });
       const html = renderRapportPlateforme(runId, { organisation: pr.parametres.organisation.nom, date: new Date().toLocaleDateString("fr-CH"), decidim: pr.decidim, simule_le: pr.cree_le });
@@ -189,7 +201,7 @@ export const moteurNavigateur: Moteur = {
       maj({
         etat: interrompu ? "interrompu" : "erreur",
         erreur: interrompu ? "Simulation interrompue. Vous pouvez la reprendre." : messageErreur(e),
-        etapes: pr.etapes.map((x) => (x.etat === "en_cours" ? { ...x, etat: interrompu ? "a_faire" : "erreur" } : x)),
+        etapes: pr.etapes.map(({ faits: _f, total: _t, depuis: _d, ...x }) => (x.etat === "en_cours" ? { ...x, etat: interrompu ? "a_faire" : "erreur" } : x)),
         fichiers: instantane(),
       });
     }
