@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 # Construit data/quartiers_ch.json : un panel par quartier statistique des villes dont la statistique publique donne au moins
-# la population par âge et la part d'étrangers par quartier. Même format que les panels de data/communes_ch.json.
-#   Lausanne : Statistique Lausanne (OAES), tableaux par quartier, fin décembre 2025 (source : Contrôle des habitants) :
-#     population selon le sexe et l'origine, grands groupes d'âge (Q01.01), ménages privés selon la taille (Q01.03).
-#     Les tranches du panel sont estimées : chaque grand groupe d'âge du quartier est réparti selon la structure par âge
-#     détaillée de la commune (OFS STATPOP 2025).
+# la population par âge et la part d'étrangers par quartier. Même format que les panels de data/communes_ch.json, avec
+# structure_ages (effectifs par tranche, nationalité et sexe) pour que l'organisation puisse cibler son panel (src/ciblage.ts).
+# Chaque quartier est d'abord un tableau âge × nationalité × sexe :
 #   Zurich : Ville de Zurich, Bevölkerungsamt, population par quartier, âge, sexe et origine (BEV390OD3903), année 2025 :
-#     tranches et parts calculées directement, sans estimation.
+#     tableau publié tel quel, sans estimation.
+#   Lausanne : Statistique Lausanne (OAES), tableaux par quartier, fin décembre 2025 (source : Contrôle des habitants) :
+#     cinq grands groupes d'âge et sexe × origine (Q01.01) ; ménages privés selon la taille (Q01.03) pour le contexte.
 #   Genève : OCSTAT, statistique cantonale de la population par sous-secteur statistique (couche OCS_POPULATION_SSECTEUR
-#     du SITG), regroupée par secteur statistique de la Ville de Genève : âge, sexe et origine. Tranches exactes ; part
-#     d'étrangers par tranche estimée (seul le total des étrangers est publié par sous-secteur).
+#     du SITG), regroupée par secteur statistique de la Ville de Genève : âge détaillé, nationalité et sexe, chacun à part.
+#   À Lausanne et Genève, le croisement non publié est estimé : la structure de la commune (OFS STATPOP 2025, âge ×
+#   nationalité × sexe) est ajustée (ajustement proportionnel itératif) jusqu'à redonner exactement tous les totaux publiés
+#   pour le quartier. C'est écrit dans les hypothèses du panel.
 # Ce qui n'est pas publié par quartier (vote au Conseil national 2023, activités, lieux de vie) est repris de la ville
 # (data/communes_ch.json) et déclaré dans les hypothèses du panel. Aucun chiffre n'est inventé.
 # Berne n'est pas retenue : voir NON_RETENUES plus bas.
@@ -149,44 +151,73 @@ def nom_espace(s):
     return re.sub(r"\s*/\s*", " / ", s.strip())
 
 
-# Groupes du panel (0-15 compris pour le calage de la part d'étrangers) -> tranches d'âge qui les composent.
-AGREGATS = [("0-15", [(0, 15)]), ("16-24", [(16, 19), (20, 24)]), ("25-34", [(25, 34)]), ("35-44", [(35, 39), (40, 44)]), ("45-54", [(45, 54)]),
-            ("55-64", [(55, 64)]), ("65-74", [(65, 74)]), ("75+", [(75, 79), (80, 200)])]
+# Tranches des effectifs du panel ciblé : les mêmes que celles des communes (scripts/build_communes_ch.py, STRUCTURE).
+STRUCTURE = [("12-15", 12, 15), ("16-17", 16, 17), ("18-24", 18, 24), ("25-34", 25, 34), ("35-44", 35, 44), ("45-54", 45, 54), ("55-64", 55, 64), ("65-74", 65, 74), ("75+", 75, 92)]
+AGE_MAX = 100  # dernier âge du tableau : 100 ans et plus, comme dans STATPOP
 
 
-def statpop_ages(numero):
-    """Structure par âge détaillée d'une commune (OFS STATPOP 2025, population résidante permanente), par nationalité."""
+def statpop_cube(numero):
+    """Tableau âge × nationalité × sexe d'une commune (OFS STATPOP 2025, population résidante permanente)."""
     q = {"query": [
         {"code": "Jahr", "selection": {"filter": "item", "values": [POP_YEAR]}},
         {"code": "Kanton (-) / Bezirk (>>) / Gemeinde (......)", "selection": {"filter": "item", "values": [str(numero)]}},
         {"code": "Bevölkerungstyp", "selection": {"filter": "item", "values": ["1"]}},
         {"code": "Staatsangehörigkeit (Kategorie)", "selection": {"filter": "item", "values": ["1", "2"]}},
-        {"code": "Geschlecht", "selection": {"filter": "item", "values": ["-99999"]}},
-        {"code": "Alter", "selection": {"filter": "item", "values": [str(a) for a in range(0, 101)]}},
+        {"code": "Geschlecht", "selection": {"filter": "item", "values": ["1", "2"]}},
+        {"code": "Alter", "selection": {"filter": "item", "values": [str(a) for a in range(0, AGE_MAX + 1)]}},
     ], "response": {"format": "json-stat2"}}
-    out = {}  # (âge, "Suisse" | "Étranger") -> effectif
-    for k, v in jsonstat(fetch(f"statpop_{POP_YEAR}_{numero}_ages.json", POP_URL, q)):
-        out[(int(k[5].split()[0]), k[3])] = v or 0
-    assert {n for _, n in out} == {"Suisse", "Étranger"} and len(out) == 202
-    return out
+    cube = {}  # (âge, "CH" | "ETR", "H" | "F") -> effectif
+    for k, v in jsonstat(fetch(f"statpop_{POP_YEAR}_{numero}_ages_sexe.json", POP_URL, q)):
+        cube[(int(k[5].split()[0]), {"Suisse": "CH", "Étranger": "ETR"}[k[3]], {"Homme": "H", "Femme": "F"}[k[4]])] = float(v or 0)
+    assert len(cube) == (AGE_MAX + 1) * 4
+    return cube
 
 
-def effectif(sp, a0, a1, nat=None):
-    return sum(v for (a, n), v in sp.items() if a0 <= a <= a1 and (nat is None or n == nat))
+def somme(cube, a0=0, a1=AGE_MAX, nat=None, sexe=None):
+    return sum(v for (a, n, x), v in cube.items() if a0 <= a <= min(a1, AGE_MAX) and (nat is None or n == nat) and (sexe is None or x == sexe))
 
 
-def parts_etrangers_commune(sp):
-    return {g: sum(effectif(sp, a0, a1, "Étranger") for a0, a1 in m) / sum(effectif(sp, a0, a1) for a0, a1 in m) for g, m in AGREGATS}
+def calage(graine, marges):
+    """Ajustement proportionnel itératif : la structure de la commune (graine) est corrigée, marge après marge, jusqu'à
+    redonner exactement chaque total publié pour le quartier. marges : [(cellule -> groupe, {groupe: total publié})]."""
+    x = dict(graine)
+    for _ in range(5000):
+        ecart = 0.0
+        for groupe, cibles in marges:
+            sommes = {}
+            for k, v in x.items():
+                sommes[groupe(k)] = sommes.get(groupe(k), 0.0) + v
+            assert set(sommes) == set(cibles), (sorted(sommes), sorted(cibles))
+            for g, cible in cibles.items():
+                assert cible == 0 or sommes[g] > 0, f"total publié sans équivalent dans la commune : {g}"
+                ecart = max(ecart, abs(sommes[g] - cible))
+            for k in x:
+                g = groupe(k)
+                x[k] = x[k] * cibles[g] / sommes[g] if sommes[g] > 0 else 0.0
+        if ecart < 1e-7:
+            return x
+    raise AssertionError("ajustement non convergent")
 
 
-def caler_etrangers(n_ag, f_commune, etrangers, nom):
-    """Part d'étrangers par groupe d'âge : celle de la commune, multipliée par un même facteur qui redonne le nombre publié
-    d'étrangers du quartier (tous âges)."""
-    facteur = etrangers / sum(n_ag[g] * f_commune[g] for g in n_ag)
-    f_q = {g: f_commune[g] * facteur for g in n_ag}
-    assert all(0 <= v <= 1 for v in f_q.values()), (nom, f_q)
-    assert abs(sum(n_ag[g] * f_q[g] for g in n_ag) - etrangers) < 1e-6
-    return facteur, f_q
+def resume(cube):
+    """Tranches du panel, population de 16 ans et plus et effectifs du panel ciblé, tirés du tableau âge × nationalité × sexe."""
+    n16 = somme(cube, 16)
+    tranches = []
+    for t, a0, a1 in TRANCHES:
+        b1 = AGE_MAX if t == "75+" else a1
+        n = somme(cube, a0, b1)
+        tranches.append({"tranche": t, "min": a0, "max": a1, "part": round(n / n16, 4), "part_etrangers": round(somme(cube, a0, b1, "ETR") / n, 3) if n else 0})
+    structure = []
+    for t, a0, a1 in STRUCTURE:
+        b1 = AGE_MAX if t == "75+" else a1
+        structure.append({"tranche": t, "min": a0, "max": a1,
+                          "suisses": [round(somme(cube, a0, b1, "CH", "H")), round(somme(cube, a0, b1, "CH", "F"))],
+                          "etrangers": [round(somme(cube, a0, b1, "ETR", "H")), round(somme(cube, a0, b1, "ETR", "F"))]})
+    return n16, tranches, structure
+
+
+ESTIMATION = ("le croisement de l'âge, de la nationalité et du sexe n'est pas publié par quartier : il est estimé en partant de la "
+              "structure de la commune (OFS STATPOP 2025, âge, nationalité et sexe), ajustée jusqu'à redonner exactement les totaux publiés")
 
 
 communes = json.load(open(os.path.join(ROOT, "data", "communes_ch.json"), encoding="utf-8"))
@@ -197,10 +228,9 @@ def ville(numero):
     return c, c["panel"]
 
 
-def entree(ville_c, ville_p, qid, nom, detail, tranches, n16, part_etr, src_etr, part_fem, src_fem, src_age, contexte, sources, hyp):
+def entree(ville_c, ville_p, qid, nom, detail, tranches, n16, part_etr, src_etr, part_fem, src_fem, src_age, structure, contexte, sources, hyp):
     """Panel d'un quartier au format de data/communes_ch.json ; les champs non publiés par quartier viennent de la ville."""
     vnom = ville_c["nom"]
-    hyp_ville = [h for h in ville_p["hypotheses"] if not h.startswith("Les emplois agricoles")]
     return {
         "id": qid,
         "nom": nom,
@@ -216,17 +246,18 @@ def entree(ville_c, ville_p, qid, nom, detail, tranches, n16, part_etr, src_etr,
             "source_age": src_age,
             "part_etrangers": {"valeur": r4(part_etr), "source": src_etr},
             "part_femmes": {"valeur": r4(part_fem), "source": src_fem},
-            "agriculteurs": {**ville_p["agriculteurs"], "part_16_plus": 0, "surechantillon": 0,
-                             "source": f"aucun chiffre agricole publié par quartier : part fixée à zéro (hypothèse)"},
+            # Aucun chiffre agricole par quartier : part de la ville entière, comme le reste de ce qui n'est pas publié.
+            "agriculteurs": {**ville_p["agriculteurs"], "source": ville_p["agriculteurs"]["source"] + f" ; part de la ville de {vnom} entière, aucun chiffre agricole publié par quartier"},
             "activites_actifs": ville_p["activites_actifs"],
             "source_activites": ville_p["source_activites"] + f" ; reprise de la ville de {vnom}, aucune donnée par quartier",
             "partis": ville_p["partis"],
             "source_partis": ville_p["source_partis"] + f" ; résultats de la ville entière, aucun résultat publié par quartier",
             "lieux_de_vie": ville_p["lieux_de_vie"],
+            "structure_ages": structure,
             "hypotheses": hyp + [
                 f"Sensibilité politique : résultats du Conseil national 2023 de la ville de {vnom} entière (OFS), appliqués au quartier faute de résultat publié par quartier.",
-                f"Activités professionnelles et lieux de vie : mêmes répartitions que pour la ville de {vnom}, aucune donnée n'étant publiée par quartier.",
-            ] + hyp_ville,
+                f"Agriculteurs, activités professionnelles et lieux de vie : mêmes parts que pour la ville de {vnom}, aucune donnée n'étant publiée par quartier.",
+            ] + ville_p["hypotheses"],
         },
         "contexte_factuel": contexte + [l for l in ville_c["contexte_factuel"] if l.startswith("Élections au Conseil national")],
         "sources": sources + communes["sources"],
@@ -281,19 +312,9 @@ for c, (n, _) in ls.items():
     if c >= 100:
         secteurs.setdefault(c // 100, []).append(nom_espace(n))
 
-statpop_lsne = statpop_ages(LSNE_NUM)
-STATPOP_LSNE = sum(statpop_lsne.values())
-
-
-def commune(a0, a1, nat=None):
-    return effectif(statpop_lsne, a0, a1, nat)
-
-
-# Morceaux : (min, max, grand groupe publié du quartier) ; ils couvrent tous les âges.
-MORCEAUX = [(0, 15, "0-19"), (16, 19, "0-19"), (20, 24, "20-39"), (25, 34, "20-39"), (35, 39, "20-39"), (40, 44, "40-64"),
-            (45, 54, "40-64"), (55, 64, "40-64"), (65, 74, "65-79"), (75, 79, "65-79"), (80, 200, "80+")]
-GROUPE = {g: (a0, a1) for g, a0, a1 in LSNE_GROUPES}
-f_commune = parts_etrangers_commune(statpop_lsne)
+graine_lsne = statpop_cube(LSNE_NUM)
+STATPOP_LSNE = round(sum(graine_lsne.values()))
+GROUPE_LSNE = {a: g for g, a0, a1 in LSNE_GROUPES for a in range(a0, min(a1, AGE_MAX) + 1)}
 
 qs_lsne = {}
 for c in codes_q:
@@ -304,24 +325,16 @@ for c in codes_q:
     assert nom_espace(la[c][0]) == nom == nom_espace(lm[c][0])
     total, suisses, etrangers = num(s["B"]), num(s["C"]), num(s["D"])
     hommes, femmes = num(s["E"]), num(s["H"])
-    assert suisses + etrangers == total and hommes + femmes == total and num(s["F"]) + num(s["G"]) == hommes and num(s["I"]) + num(s["J"]) == femmes
+    croise = {("CH", "H"): num(s["F"]), ("ETR", "H"): num(s["G"]), ("CH", "F"): num(s["I"]), ("ETR", "F"): num(s["J"])}
+    assert suisses + etrangers == total and hommes + femmes == total and croise[("CH", "H")] + croise[("ETR", "H")] == hommes and croise[("CH", "F")] + croise[("ETR", "F")] == femmes
     grands = dict(zip([g for g, _, _ in LSNE_GROUPES], [num(a[col]) for col in "CDEFG"]))
     assert num(a["B"]) == total and sum(grands.values()) == total, nom
-    # Chaque grand groupe publié est réparti entre ses morceaux selon la structure par âge de la commune.
-    est = {}
-    for a0, a1, g in MORCEAUX:
-        g0, g1 = GROUPE[g]
-        est[(a0, a1)] = grands[g] * commune(a0, a1) / commune(g0, min(g1, 100))
-    for g in grands:
-        assert abs(sum(v for (a0, a1), v in est.items() if GROUPE[g][0] <= a0 <= GROUPE[g][1]) - grands[g]) < 1e-6
-    n_ag = {g: sum(est[x] for x in m) for g, m in AGREGATS}
-    assert abs(sum(n_ag.values()) - total) < 1e-6
-    facteur, f_q = caler_etrangers(n_ag, f_commune, etrangers, nom)
-    n16 = total - n_ag["0-15"]
-    tranches = [{"tranche": t, "min": a0, "max": a1, "part": round(n_ag[t] / n16, 4), "part_etrangers": round(f_q[t], 3)} for t, a0, a1 in TRANCHES]
+    cube = calage(graine_lsne, [(lambda k: GROUPE_LSNE[k[0]], grands), (lambda k: (k[1], k[2]), croise)])
+    assert abs(somme(cube) - total) < 1e-4 and abs(somme(cube, nat="ETR") - etrangers) < 1e-4
+    n16, tranches, structure = resume(cube)
     nb_men, men1, taille = num(m["B"]), num(m["C"]), m["I"]
     src_q = "Ville de Lausanne, Contrôle des habitants, fin décembre 2025, publié par Statistique Lausanne"
-    src_age = f"estimation : grands groupes d'âge du quartier ({src_q}) répartis selon la structure par âge détaillée de la commune (OFS STATPOP 2025)"
+    src_age = f"estimation : grands groupes d'âge, sexe et nationalité du quartier ({src_q}), croisés avec la structure de la commune (OFS STATPOP 2025)"
     contexte = [
         f"Quartier {nom} ({lsne_c['nom']}) : {milliers(total)} habitants à fin décembre 2025, dont {pct(etrangers / total)} % de nationalité étrangère et {pct(femmes / total)} % de femmes (Ville de Lausanne, Contrôle des habitants).",
         f"Âges dans le quartier : {pct(grands['0-19'] / total)} % de moins de 20 ans, {pct(grands['20-39'] / total)} % de 20 à 39 ans, {pct(grands['40-64'] / total)} % de 40 à 64 ans, {pct(grands['65-79'] / total)} % de 65 à 79 ans, {pct(grands['80+'] / total)} % de 80 ans et plus (même source).",
@@ -334,12 +347,12 @@ for c in codes_q:
     ]
     hyp = [
         f"Population du quartier : population totale enregistrée par le Contrôle des habitants de Lausanne ({milliers(TOTAL_LSNE)} habitants pour la ville à fin décembre 2025), qui n'est pas la population résidante permanente de l'OFS ({milliers(STATPOP_LSNE)}) : les chiffres du quartier viennent de la première, la structure fine des âges de la seconde.",
-        "Tranches d'âge du panel et population de 16 ans et plus : estimations. La Ville publie cinq grands groupes d'âge par quartier (moins de 20 ans, 20 à 39, 40 à 64, 65 à 79, 80 ans et plus) ; chacun est réparti entre les tranches du panel selon la structure par âge détaillée de la commune (OFS STATPOP 2025).",
-        f"Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur ({str(round(facteur, 2)).replace('.', ',')}) pour retrouver la part publiée pour le quartier ({pct(etrangers / total)} %, tous âges).",
+        f"Tranches d'âge, part d'étrangers par tranche, population de 16 ans et plus et effectifs du panel ciblé : estimations. La Ville publie par quartier cinq grands groupes d'âge (moins de 20 ans, 20 à 39, 40 à 64, 65 à 79, 80 ans et plus) et le nombre d'hommes et de femmes suisses et étrangers ; {ESTIMATION}.",
         f"Part de femmes : part publiée pour le quartier, tous âges confondus ({pct(femmes / total)} %), la Ville ne la publiant pas pour les adultes seuls.",
     ]
     detail = f"secteurs : {', '.join(secteurs.get(c, []))}"
-    qs_lsne[str(c)] = entree(lsne_c, lsne_p, str(c), nom, detail, tranches, n16, etrangers / total, src_q + ", tous âges", femmes / total, src_q + ", tous âges", src_age, contexte, sources, hyp)
+    struct = {"source": src_age, "citation": "statistique de la Ville de Lausanne à fin 2025, croisements estimés", "tranches": structure}
+    qs_lsne[str(c)] = entree(lsne_c, lsne_p, str(c), nom, detail, tranches, n16, etrangers / total, src_q + ", tous âges", femmes / total, src_q + ", tous âges", src_age, struct, contexte, sources, hyp)
 
 villes[str(LSNE_NUM)] = {
     "num": LSNE_NUM, "nom": lsne_c["nom"], "canton": lsne_c["canton"],
@@ -369,13 +382,14 @@ for code, x in sorted(zh.items()):
     def cnt(a0, a1, sexe=None, origine=None):
         return sum(v for (a, s, o), v in n.items() if a0 <= a <= a1 and (sexe is None or s == sexe) and (origine is None or o == origine))
 
+    cube = {}
+    for (age, sx, o), v in n.items():
+        k = (min(age, AGE_MAX), "CH" if o == "1" else "ETR", "H" if sx == "1" else "F")
+        cube[k] = cube.get(k, 0) + v
     total, etrangers = cnt(0, 200), cnt(0, 200, origine="2")
-    n16 = cnt(16, 200)
     adultes, femmes18 = cnt(18, 200), cnt(18, 200, sexe="2")
-    tranches = []
-    for t, a0, a1 in TRANCHES:
-        b1 = 200 if t == "75+" else a1
-        tranches.append({"tranche": t, "min": a0, "max": a1, "part": round(cnt(a0, b1) / n16, 4), "part_etrangers": round(cnt(a0, b1, origine="2") / cnt(a0, b1), 3)})
+    n16, tranches, structure = resume(cube)
+    assert n16 == cnt(16, 200)
     nom = x["nom"]
     src = f"Ville de Zurich, Bevölkerungsamt : population résidante économique par quartier, âge, sexe et origine, année {ZH_YEAR} (BEV390OD3903)"
     contexte = [
@@ -387,7 +401,8 @@ for code, x in sorted(zh.items()):
     hyp = [
         f"Population du quartier : population résidante économique de la Ville de Zurich ({milliers(TOTAL_ZH)} habitants en {ZH_YEAR}), qui n'est pas exactement la population résidante permanente de l'OFS.",
     ]
-    qs_zh[code] = entree(zh_c, zh_p, code, nom, x["kreis"], tranches, n16, etrangers / total, src + ", tous âges", femmes18 / adultes, src + " (18 ans et plus)", src, contexte, sources, hyp)
+    struct = {"source": src, "citation": f"statistique de la Ville de Zurich, {ZH_YEAR}", "tranches": structure}
+    qs_zh[code] = entree(zh_c, zh_p, code, nom, x["kreis"], tranches, n16, etrangers / total, src + ", tous âges", femmes18 / adultes, src + " (18 ans et plus)", src, struct, contexte, sources, hyp)
 
 villes[str(ZH_NUM)] = {
     "num": ZH_NUM, "nom": zh_c["nom"], "canton": zh_c["canton"],
@@ -423,8 +438,9 @@ for x in ss:
     par_secteur.setdefault(x["SECTEUR"], []).append(x)
 assert sorted(par_secteur) == sorted(GE_SECTEURS), sorted(par_secteur)
 TOTAL_GE = sum(x["POP"] for x in ss)
-statpop_ge = statpop_ages(GE_NUM)
-f_commune_ge = parts_etrangers_commune(statpop_ge)
+graine_ge = statpop_cube(GE_NUM)
+COLONNE_GE = {a: k for k, (b0, b1) in AGES_GE.items() for a in range(b0, min(b1, AGE_MAX) + 1)}
+assert sorted(COLONNE_GE) == list(range(AGE_MAX + 1))
 qs_ge = {}
 for code, lst in sorted(par_secteur.items()):
     nom = GE_SECTEURS[code]
@@ -437,11 +453,11 @@ for code, lst in sorted(par_secteur.items()):
         assert sum(AGES_GE[k][1] - AGES_GE[k][0] + 1 for k in cols if k != "AGE_100_PLUS") == min(a1, 99) - a0 + 1 or a1 == 200
         return sum(tot(k) for k in cols)
 
-    n_ag = {g: sum(age(a0, a1) for a0, a1 in m) for g, m in AGREGATS}
-    assert sum(n_ag.values()) == total, nom
-    facteur, f_q = caler_etrangers(n_ag, f_commune_ge, etrangers, nom)
-    n16 = total - n_ag["0-15"]
-    tranches = [{"tranche": t, "min": a0, "max": a1, "part": round(n_ag[t] / n16, 4), "part_etrangers": round(f_q[t], 3)} for t, a0, a1 in TRANCHES]
+    cube = calage(graine_ge, [(lambda k: COLONNE_GE[k[0]], {col: tot(col) for col in AGES_GE}),
+                              (lambda k: k[1], {"CH": tot("POP_CH"), "ETR": etrangers}),
+                              (lambda k: k[2], {"H": tot("POP_HOMMES"), "F": femmes})])
+    assert abs(somme(cube) - total) < 1e-4
+    n16, tranches, structure = resume(cube)
     src = f"OCSTAT, statistique cantonale de la population par sous-secteur statistique, {GE_ETAT} (OCS_POPULATION_SSECTEUR, SITG)"
     contexte = [
         f"Secteur {nom} ({ge_c['nom']}) : {milliers(total)} habitants ({GE_ETAT}), dont {pct(etrangers / total)} % de nationalité étrangère et {pct(femmes / total)} % de femmes (OCSTAT).",
@@ -453,12 +469,13 @@ for code, lst in sorted(par_secteur.items()):
         {"label": "OCSTAT : méthodologie de la statistique cantonale de la population", "url": GE_METHODE},
     ]
     hyp = [
-        f"Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), {milliers(TOTAL_GE)} habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS ({milliers(sum(statpop_ge.values()))} à fin 2025).",
-        f"Part de personnes de nationalité étrangère par tranche d'âge : celle de la commune (OFS STATPOP 2025), multipliée par un même facteur ({str(round(facteur, 2)).replace('.', ',')}) pour retrouver la part publiée pour le secteur ({pct(etrangers / total)} %, tous âges) ; l'OCSTAT ne croise pas l'âge et la nationalité par sous-secteur.",
+        f"Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), {milliers(TOTAL_GE)} habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS ({milliers(round(sum(graine_ge.values())))} à fin 2025).",
+        f"Part d'étrangers par tranche d'âge et effectifs du panel ciblé : estimations. L'OCSTAT publie par sous-secteur l'âge, la nationalité et le sexe, chacun à part ; {ESTIMATION} (âges, nationalité et sexe du secteur). Les tranches d'âge du panel sont exactes.",
         f"Part de femmes : part publiée pour le secteur, tous âges confondus ({pct(femmes / total)} %).",
     ]
     detail = f"sous-secteurs : {', '.join(x['NOM_SSECTEUR'] for x in sorted(lst, key=lambda x: x['SSECTEUR_7']))}"
-    e = entree(ge_c, ge_p, code, nom, detail, tranches, n16, etrangers / total, src + ", tous âges", femmes / total, src + ", tous âges", src, contexte, sources, hyp)
+    struct = {"source": src + " ; croisements estimés avec OFS STATPOP 2025", "citation": f"statistique de l'OCSTAT, {GE_ETAT}, croisements estimés", "tranches": structure}
+    e = entree(ge_c, ge_p, code, nom, detail, tranches, n16, etrangers / total, src + ", tous âges", femmes / total, src + ", tous âges", src, struct, contexte, sources, hyp)
     e["description"] = e["description"].replace(f"Quartier statistique {nom} de la ville", f"Secteur statistique {nom} de la ville")
     e["panel"]["univers"] = f"résidents du secteur {nom} ({ge_c['nom']}) âgés de 16 ans et plus"
     qs_ge[code] = e

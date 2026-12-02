@@ -15,7 +15,9 @@ export interface Ciblage {
 
 // Effectifs [hommes, femmes] d'une tranche d'âge, par nationalité.
 export interface TrancheStructure { tranche: string; min: number; max: number; suisses: [number, number]; etrangers: [number, number] }
-export interface StructureAges { source: string; tranches: TrancheStructure[] }
+// citation : source courte à citer quand les effectifs ne viennent pas de l'OFS seul (quartier : statistique de la ville,
+// croisements parfois estimés) ; absente, les textes citent « OFS, STATPOP 2025 ».
+export interface StructureAges { source: string; citation?: string; tranches: TrancheStructure[] }
 
 // Ce que le cas garde du ciblage, pour les messages des agents et le rapport.
 export interface PanelCible {
@@ -107,11 +109,12 @@ export function panelCible(base: PanelSpec & { structure_ages?: StructureAges },
   const total = lignes.reduce((a, x) => a + x.n, 0);
   const ou = residents(base);
   const libelle = libelleCiblage(c);
-  if (total === 0) throw new Error(`Selon l'OFS, aucune personne ne correspond à ce ciblage (${libelleStructure(c)}) parmi les ${ou} : élargissez les critères.`);
+  const cite = s.citation ?? "OFS, STATPOP 2025";
+  if (total === 0) throw new Error(`${s.citation ? "D'après la statistique du quartier" : "Selon l'OFS"}, aucune personne ne correspond à ce ciblage (${libelleStructure(c)}) parmi les ${ou} : élargissez les critères.`);
   const com = c.communaute;
   if (com && !(Number.isInteger(com.taille) && com.taille >= 1)) throw new Error("La taille de la communauté doit être un nombre entier d'au moins 1 personne.");
   if (com && com.taille > total)
-    throw new Error(`La taille déclarée de la communauté (${nf(com.taille)} personnes) dépasse le nombre de ${libelleStructure(c)} parmi les ${ou} selon l'OFS (${nf(total)}).`);
+    throw new Error(`La taille déclarée de la communauté (${nf(com.taille)} personnes) dépasse le nombre de ${libelleStructure(c)} parmi les ${ou} ${s.citation ? "d'après la statistique du quartier" : "selon l'OFS"} (${nf(total)}).`);
   const P = com ? com.taille : total;
   const amin = Math.min(...lignes.map((x) => x.t.min));
   const amax = Math.max(...lignes.map((x) => x.t.max));
@@ -146,10 +149,10 @@ export function panelCible(base: PanelSpec & { structure_ages?: StructureAges },
   const provenance = [
     com
       ? `Taille de la population représentée : ${nf(P)} personnes, estimation déclarée par ${ctx.organisation} (aucune statistique publique sur cette communauté).`
-      : `Effectif de la population ciblée : ${nf(total)} personnes (OFS, STATPOP 2025, ${ou}).`,
+      : `Effectif de la population ciblée : ${nf(total)} personnes (${cite}, ${ou}).`,
     com
-      ? `Répartition par âge, nationalité et sexe : celle des ${sansCom} parmi les ${ou} (OFS, STATPOP 2025), faute de donnée propre à la communauté.`
-      : "Répartition par âge, nationalité et sexe : OFS, STATPOP 2025.",
+      ? `Répartition par âge, nationalité et sexe : celle des ${sansCom} parmi les ${ou} (${cite}), faute de donnée propre à la communauté.`
+      : `Répartition par âge, nationalité et sexe : ${cite}.`,
     `${appliques.charAt(0).toUpperCase()}${appliques.slice(1)} : ceux de l'ensemble du territoire, appliqués à cette population faute de donnée propre (hypothèse).`,
   ];
   const hypotheses = [
@@ -169,14 +172,14 @@ export function panelCible(base: PanelSpec & { structure_ages?: StructureAges },
     population_16_plus: { valeur: P, source: com ? `estimation déclarée par ${ctx.organisation}` : `${s.source}, population ciblée` },
     tranches_age: lignes.map(({ t, n, et, femmes }) => ({ tranche: t.tranche, min: t.min, max: t.max, part: n / total, part_etrangers: n ? et / n : 0, part_femmes: n ? femmes / n : 0 })),
     source_age: s.source,
-    part_etrangers: { valeur: lignes.reduce((a, x) => a + x.et, 0) / total, source: "OFS STATPOP 2025, population ciblée" },
-    part_femmes: { valeur: lignes.reduce((a, x) => a + x.femmes, 0) / total, source: "OFS STATPOP 2025, population ciblée" },
+    part_etrangers: { valeur: lignes.reduce((a, x) => a + x.et, 0) / total, source: `${s.citation ?? "OFS STATPOP 2025"}, population ciblée` },
+    part_femmes: { valeur: lignes.reduce((a, x) => a + x.femmes, 0) / total, source: `${s.citation ?? "OFS STATPOP 2025"}, population ciblée` },
     agriculteurs,
     hypotheses: [...base.hypotheses, ...hypotheses],
     ciblage: { libelle, population_territoire_16_plus: base.population_16_plus.valeur, mineurs },
   };
   const contexte = com
     ? `Population visée par la démarche parmi les ${ou} : ${libelle}, environ ${nf(P)} personnes selon l'estimation de ${ctx.organisation} (aucun chiffre public).`
-    : `Population visée par la démarche parmi les ${ou} : ${libelle}, soit ${nf(total)} personnes (OFS, STATPOP 2025).`;
+    : `Population visée par la démarche parmi les ${ou} : ${libelle}, soit ${nf(total)} personnes (${cite}).`;
   return { panel, info: { libelle, effectif: P, effectif_ofs: total, mineurs, ...(com ? { communaute: com } : {}), provenance, avertissement: AVERTISSEMENT_FIABILITE }, contexte };
 }
