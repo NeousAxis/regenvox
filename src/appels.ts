@@ -99,7 +99,9 @@ export async function modelesOpenAI(cle: string): Promise<Record<Tier, string>> 
 
 export async function appelOpenAI(cle: string, modeles: Record<Tier, string>, tier: Tier, r: Requete): Promise<Resultat> {
   const model = modeles[tier];
-  const corps: any = { model, instructions: r.system, input: r.user, text: { format: { type: "json_object" } }, reasoning: { effort: EFFORT[tier] }, max_output_tokens: r.max_tokens ?? 16000 };
+  // Le format JSON exige le mot « json » dans les messages d'entrée, pas seulement dans `instructions` (erreur 400 d'OpenAI
+  // du 02.12.2026) : la consigne système, qui le contient toujours, part comme message « developer ».
+  const corps: any = { model, input: [{ role: "developer", content: r.system }, { role: "user", content: r.user }], text: { format: { type: "json_object" } }, reasoning: { effort: EFFORT[tier] }, max_output_tokens: r.max_tokens ?? 16000 };
   let res: any;
   try {
     res = await openai(cle, "/responses", corps);
