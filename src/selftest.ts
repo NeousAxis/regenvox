@@ -157,6 +157,7 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   const sk = generatePanel(ecole.panel, ecole.cas.panel.N, 7).skeletons;
   assert.equal(sk.length, 96);
   assert.equal(new Set(sk.map((s) => s.id)).size, 96, "identifiants de membres en double");
+  assert.ok(sk.filter((s) => s.age < 18).every((s) => s.menage === "vit chez ses parents ou l'un d'eux"), "élève mineur seul ou en couple");
   assert.ok(sysApf.includes("pour un total de 5 ou 6 angles.") && !sysApf.includes("3 ou 4"), "consigne système approfondie");
   const angle = (id: number) => ({ id, formulation: "Comment pourrions-nous ensemble rendre nos repas plus proches de nos fermes ?", origine: id === 1 ? "decideur" : "formulateur", acteurs_actives: [{ acteur: "parents", levier: "santé" }], chemins_ouverts: ["a", "b", "c"], risque_de_verrouillage: "Faible : la question reste ouverte." });
   const six = { enjeu: demarche.enjeu, objectif: demarche.objectif, angles: [1, 2, 3, 4, 5, 6].map(angle) } as any;

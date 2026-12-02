@@ -70,12 +70,20 @@ function distribute(raw: number[]): number[] {
   return base;
 }
 
+// Un mineur vit chez ses parents ou l'un d'eux, jamais seul ni en couple (correction du 02.12.2026, accord de Cyril).
+export const MENAGE_MINEUR = "vit chez ses parents ou l'un d'eux";
+
 function menageFor(age: number, r: () => number): string {
   const pick = (opts: [string, number][]) => {
     let x = r() * opts.reduce((s, o) => s + o[1], 0);
     for (const [v, w] of opts) if ((x -= w) <= 0) return v;
     return opts[opts.length - 1][0];
   };
+  // Le tirage est consommé comme avant : le reste du panel (lieux de vie, partis, ordre) ne change pas.
+  if (age < 18) {
+    r();
+    return MENAGE_MINEUR;
+  }
   if (age < 25) return pick([["vit chez ses parents", 0.7], ["seul·e", 0.15], ["en couple sans enfant", 0.15]]);
   if (age < 45) return pick([["en couple avec enfants", 0.5], ["en couple sans enfant", 0.22], ["seul·e", 0.2], ["parent seul avec enfants", 0.08]]);
   if (age < 65) return pick([["en couple avec enfants", 0.38], ["en couple, enfants partis", 0.32], ["seul·e", 0.22], ["parent seul avec enfants", 0.08]]);
@@ -147,7 +155,7 @@ export function generatePanel(spec: PanelSpec, N: number, seed: number) {
         sexe: womanFlags[k] ? "femme" : "homme",
         nationalite: suisse ? "suisse" : "etrangere",
         activite,
-        menage: mineur ? "vit chez ses parents ou l'un d'eux" : menageFor(age, rng.next),
+        menage: mineur ? MENAGE_MINEUR : menageFor(age, rng.next),
         lieu_de_vie: pickW(spec.lieux_de_vie.map((l) => ({ v: l.lieu, w: l.part }))),
         parti_proche: null,
         electeur,

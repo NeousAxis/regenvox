@@ -82,6 +82,7 @@ function check(label: string, get: () => TerritoryCase) {
     if (skeletons.some((s) => !Number.isFinite(s.poids) || s.poids < 0)) anomalies.push(`${label} : poids négatif ou non fini`);
     if (skeletons.some((s) => !s.activite || !s.lieu_de_vie || !s.menage)) anomalies.push(`${label} : persona incomplet`);
     if (skeletons.some((s) => s.electeur && s.tranche_age !== "agri" && !s.parti_proche)) anomalies.push(`${label} : électeur sans parti`);
+    if (skeletons.some((s) => s.age < 18 && /couple|seul/.test(s.menage))) anomalies.push(`${label} : mineur seul ou en couple`);
     if (hypotheses.length === 0 || c.contexte_factuel.length === 0 || !c.cible.description) anomalies.push(`${label} : hypothèses, contexte ou description manquants`);
     checkCibles(label, c);
   } catch (e) {
