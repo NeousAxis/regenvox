@@ -32,7 +32,7 @@ try {
   const sortie = path.join(process.argv[2] ?? path.join(ROOT, "runs"), "rapport_essai.html");
   fs.writeFileSync(sortie, html, "utf8");
   const estimation = html.includes("Combien de participants attendre") && html.includes("Ce chiffre est-il fiable ?");
-  console.log(JSON.stringify({ appels, section_estimation: estimation, etapes_faites: etapes.filter((e) => e.endsWith(":fait")).length, etapes_total: ETAPES.length, rapport: sortie, taille_rapport: html.length }, null, 1));
+  console.log(JSON.stringify({ appels, section_estimation: estimation, section_composition: html.includes("<h2>Composition du panel</h2>"), etapes_faites: etapes.filter((e) => e.endsWith(":fait")).length, etapes_total: ETAPES.length, rapport: sortie, taille_rapport: html.length }, null, 1));
 } finally {
   fs.rmSync(runDir(RUN), { recursive: true, force: true });
   fs.rmSync(dossierCas, { recursive: true, force: true });
