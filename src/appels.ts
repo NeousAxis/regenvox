@@ -124,7 +124,8 @@ async function compatible(adresse: string, cle: string, chemin: string, corps?: 
   for (let essai = 0; ; essai++) {
     const r = await fetch(`${base}${chemin}`, { method: corps ? "POST" : "GET", headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" }, body: corps ? JSON.stringify(corps) : undefined });
     if (r.ok) return r.json();
-    if ((r.status === 429 || r.status >= 500) && essai < 4) {
+    // Un 429 sur un appel au modèle remonte tout de suite à limiteurCompatible, qui passe alors les appels un par un.
+    if ((r.status >= 500 || (r.status === 429 && !corps)) && essai < 4) {
       await new Promise((ok) => setTimeout(ok, 2000 * 2 ** essai));
       continue;
     }
@@ -139,6 +140,43 @@ export async function listerModelesCompatibles(adresse: string, cle: string): Pr
   const liste = await compatible(adresse, cle, "/models");
   // Ordre du service conservé (souvent du plus récent au plus ancien) : il guide les choix par défaut.
   return [...new Set<string>((liste.data ?? liste.models ?? []).map((m: any) => m.id ?? m.name).filter(Boolean))];
+}
+
+// Un compte d'un service compatible peut n'accepter qu'un appel à la fois (Moonshot pour Kimi : 429 « Concurrency rate limit,
+// limit: 1 », compte de Cyril le 02.12.2026). Au premier refus 429, les appels passent un par un pour le reste de la
+// simulation, et un appel refusé est retenté patiemment (environ 4 min 30 au total) au lieu d'arrêter la simulation.
+export const ATTENTES_429 = [5000, 10000, 20000, 30000, 30000, 30000, 30000, 30000, 30000, 30000];
+export function limiteurCompatible(appel: (r: Requete) => Promise<Resultat>, attendre: (ms: number) => Promise<void> = (ms) => new Promise((ok) => setTimeout(ok, ms))) {
+  let max = Infinity;
+  let actifs = 0;
+  const file: (() => void)[] = [];
+  const prendre = () => new Promise<void>((ok) => {
+    if (actifs < max) {
+      actifs++;
+      ok();
+    } else file.push(() => {
+      actifs++;
+      ok();
+    });
+  });
+  const rendre = () => {
+    actifs--;
+    while (actifs < max && file.length) file.shift()!();
+  };
+  return async (r: Requete): Promise<Resultat> => {
+    for (let essai = 0; ; essai++) {
+      await prendre();
+      try {
+        return await appel(r);
+      } catch (e: any) {
+        if (e?.status !== 429 || essai >= ATTENTES_429.length) throw e;
+        max = 1;
+      } finally {
+        rendre();
+      }
+      await attendre(ATTENTES_429[essai]);
+    }
+  };
 }
 
 export async function appelCompatible(adresse: string, cle: string, modele: string, r: Requete): Promise<Resultat> {

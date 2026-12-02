@@ -9,7 +9,7 @@ import { ETAPES, executerTest, type Appel } from "../../../../src/pipeline";
 import { construireCas, type SourceTerritoire } from "../../../../src/plateforme";
 import { effectifCible, normaliserCiblage } from "../../../../src/ciblage";
 import { renderRapportPlateforme, donneesSimulation } from "../../../../src/rapport";
-import { appelAnthropic, appelMistral, appelOpenAI, modelesOpenAI, appelCompatible, listerModelesCompatibles, appelRelais, etatAbonnement, etatGratuit, ticketGratuit, type Requete, type ClientMistral } from "../../../../src/appels";
+import { appelAnthropic, appelMistral, appelOpenAI, modelesOpenAI, appelCompatible, limiteurCompatible, listerModelesCompatibles, appelRelais, etatAbonnement, etatGratuit, ticketGratuit, type Requete, type ClientMistral } from "../../../../src/appels";
 import type { Moteur, Projet, ParametresTest, CleApi, Etape, Territoire, Ciblage } from "../index";
 
 const RACINE = "/moteur";
@@ -55,8 +55,9 @@ async function clientAppel(cle: CleApi, projet?: string): Promise<Appel> {
   if (cle.fournisseur === "autre") {
     if (!cle.adresse || !cle.modeles) throw new Error("Service ou modèles non choisis.");
     const { adresse, modeles } = cle;
-    // Les habitants simulés (nombreux appels courts) prennent le modèle rapide, les analyses le plus capable.
-    return async (r: Requete) => appelCompatible(adresse, cle.cle, r.model === "haiku" ? modeles.rapide : modeles.analyse, r);
+    // Les habitants simulés (nombreux appels courts) prennent le modèle rapide, les analyses le plus capable. Au premier
+    // refus 429 (compte limité à un appel à la fois, comme Kimi), les appels passent un par un (limiteurCompatible).
+    return limiteurCompatible((r: Requete) => appelCompatible(adresse, cle.cle, r.model === "haiku" ? modeles.rapide : modeles.analyse, r));
   }
   if (cle.fournisseur === "openai") {
     const modeles = await modelesOpenAI(cle.cle);
