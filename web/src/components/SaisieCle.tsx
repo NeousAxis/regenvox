@@ -28,7 +28,7 @@ const VIDE: Omit<EtatCle, 'fournisseur' | 'cle' | 'memoriser'> = { service: '', 
 // La liste arrive dans l'ordre du service, souvent du plus récent au plus ancien : le premier qui convient l'emporte.
 const EXCLUS = /(:batch|vision|-vl-|omni|coder|-code|embed|audio|image|tts|whisper|guard|moderation|realtime)/i
 const LEGERS = [/deepseek-v[\d.]+-flash$/, /qwen[\d.]+-flash$/, /glm-[\d.]+-flash$/, /(mini|flash|turbo|small|lite|instant|nano|haiku|8b|air)/i, /chat/i]
-const CAPABLES = [/kimi-k\d(\.\d)?(-pro)?$/, /deepseek-v[\d.]+-pro$/, /qwen[\d.]+-max$/, /glm-\d(\.\d)?$/, /reasoner/, /(max|pro|large|plus|k2|70b|405b|maverick|muse|opus|sonnet)/i]
+const CAPABLES = [/deepseek-v[\d.]+-pro$/, /qwen[\d.]+-max$/, /glm-\d(\.\d)?$/, /reasoner/, /(max|pro|large|plus|k2|70b|405b|maverick|muse|opus|sonnet)/i]
 function modelesParDefaut(liste: string[]) {
   const candidats = liste.filter((m) => !EXCLUS.test(m))
   const premier = (motifs: RegExp[], sauf = '') => {
