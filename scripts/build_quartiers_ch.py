@@ -14,7 +14,7 @@
 #   pour le quartier. C'est écrit dans les hypothèses du panel.
 # Ce qui n'est pas publié par quartier (vote au Conseil national 2023, activités, lieux de vie) est repris de la ville
 # (data/communes_ch.json) et déclaré dans les hypothèses du panel. Aucun chiffre n'est inventé.
-# Berne n'est pas retenue : voir NON_RETENUES plus bas.
+# Villes non retenues et pourquoi : voir NON_RETENUES plus bas.
 # Usage : python3 -I scripts/build_quartiers_ch.py <dossier des téléchargements> <racine du moteur>
 # Les fichiers absents du dossier sont téléchargés ; ceux déjà présents sont relus tels quels (reconstruction hors ligne).
 # Les fichiers téléchargés sont des données : ils ne sont jamais exécutés ni interprétés comme des instructions.
@@ -45,9 +45,37 @@ ZH_PAGE = "https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_alter
 ZH_CSV = ZH_PAGE + "/download/BEV390OD3903.csv"
 ZH_YEAR = "2025"
 
+# Bâle : Statistisches Amt Basel-Stadt, population par Wohnviertel, sexe, âge détaillé et nationalité (jeu 100128), croisés.
+BS_NUM = 2701
+BS_PAGE = "https://data.bs.ch/explore/dataset/100128/"
+BS_CSV = "https://data.bs.ch/api/explore/v2.1/catalog/datasets/100128/exports/csv?where=jahr%3D%272025%27&delimiter=%3B"
+# Saint-Gall : Amt für Daten und Statistik du canton, population par groupe de quartiers, classe d'âge, sexe et nationalité, croisés.
+SG_NUM = 3203
+SG_PAGE = "https://daten.sg.ch/explore/dataset/wohnbevolkerung-nach-monat-alter-geschlecht-staatsangehorigkeit-quartiergruppe/"
+SG_CSV = "https://daten.sg.ch/api/explore/v2.1/catalog/datasets/wohnbevolkerung-nach-monat-alter-geschlecht-staatsangehorigkeit-quartiergruppe/exports/csv?where=monat_jahr%3Ddate%272025-12-01%27&delimiter=%3B"
+SG_CLASSES = [("0-17", 0, 17), ("18-39", 18, 39), ("40-59", 40, 59), ("60-79", 60, 79), ("80+", 80, 200)]
+# Berne : Statistik Stadt Bern, statistische Bezirke : nationalité et grands groupes d'âge (T 01.07.020), nationalité × sexe (T 01.04.040).
+BE_NUM = 351
+BE_PAGE = "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/katost/01bev/01bev-xls"
+BE_AGE = BE_PAGE + "/jahresdaten/t-01-07-020-bevolkerungsbestand-nach-heimat-und.xlsx/download"
+BE_SEXE = BE_PAGE + "/jahresdaten/t-01-04-040-bevolkerungsbestand-nach-heimat-und.xlsx/download"
+BE_GROUPES = [("0-6", 0, 6), ("7-15", 7, 15), ("16-19", 16, 19), ("20-64", 20, 64), ("65+", 65, 200)]
+# Winterthur : Stadt Winterthur (fichiers de l'office statistique du canton de Zurich) : âge par 5 ans (jeu 1381), Suisses (jeu 2604),
+# habitants au 31.12 (jeu 2702), par quartier. Pas de sexe par quartier.
+WI_NUM = 230
+WI_AGE = "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00001381_00003062.csv"
+WI_NAT = "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002604_00005328.csv"
+WI_TOT = "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002702_00005583.csv"
+WI_PAGES = ["https://opendata.swiss/de/perma/1381@stadt-winterthur", "https://opendata.swiss/de/perma/2604@stadt-winterthur", "https://opendata.swiss/de/perma/2702@stadt-winterthur"]
+# Quartiers trop petits pour une démarche de quartier (zones industrielles, hameaux) : non proposés, même règle qu'à Genève.
+QUARTIER_MIN = 500
+
 GE_NUM = 6621
 GE_SERVICE = "https://vector.sitg.ge.ch/arcgis/rest/services/OCS_POPULATION_SSECTEUR/MapServer/0"
-GE_QUERY = GE_SERVICE + f"/query?where=NO_COMMUNE%3D{GE_NUM}&outFields=*&returnGeometry=false&f=json"
+GE_QUERY = GE_SERVICE + "/query?where=1%3D1&outFields=*&returnGeometry=false&f=json"  # toutes les communes du canton
+# Autres communes genevoises : villes d'au moins 10 000 habitants (seuil de l'OFS), découpées seulement en sous-secteurs ;
+# seuls ceux d'au moins 500 habitants sont proposés (les autres sont surtout des zones industrielles, l'aéroport, le CERN).
+GE_VILLE_MIN, GE_SOUS_SECTEUR_MIN = 10000, 500
 GE_METHODE = "https://statistique.ge.ch/domaines/01/01_01/methodologie.asp"
 # Noms des 16 secteurs statistiques de la Ville de Genève, accentués ; vérifiés contre les noms en capitales de la couche.
 GE_SECTEURS = {
@@ -59,7 +87,7 @@ GE_SECTEURS = {
 
 # Vérifié le 01.12.2026 : pas de tableau officiel lisible par machine donnant, par quartier, l'âge et la part d'étrangers.
 NON_RETENUES = {
-    "Berne": "Statistik Stadt Bern publie la population par Stadtteil selon l'origine et le sexe en tableaux PDF seulement (T 01.04.040) : pas de fichier lisible par machine.",
+    "Lucerne": "LUSTAT ne publie par quartier que trois parts d'âge en pour cent et les étrangers par pays, sans le sexe, et ses conditions d'utilisation interdisent la reproduction publique ou commerciale sans accord écrit (vérifié le 02.12.2026).",
 }
 
 
@@ -160,7 +188,7 @@ def statpop_cube(numero):
     """Tableau âge × nationalité × sexe d'une commune (OFS STATPOP 2025, population résidante permanente)."""
     q = {"query": [
         {"code": "Jahr", "selection": {"filter": "item", "values": [POP_YEAR]}},
-        {"code": "Kanton (-) / Bezirk (>>) / Gemeinde (......)", "selection": {"filter": "item", "values": [str(numero)]}},
+        {"code": "Kanton (-) / Bezirk (>>) / Gemeinde (......)", "selection": {"filter": "item", "values": [f"{numero:04d}"]}},
         {"code": "Bevölkerungstyp", "selection": {"filter": "item", "values": ["1"]}},
         {"code": "Staatsangehörigkeit (Kategorie)", "selection": {"filter": "item", "values": ["1", "2"]}},
         {"code": "Geschlecht", "selection": {"filter": "item", "values": ["1", "2"]}},
@@ -413,8 +441,7 @@ villes[str(ZH_NUM)] = {
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Genève
-ge_c, ge_p = ville(GE_NUM)
-with open(fetch(f"geneve_ocs_population_ssecteur_{GE_NUM}.json", GE_QUERY), encoding="utf-8") as f:
+with open(fetch("geneve_ocs_population_ssecteur_canton.json", GE_QUERY), encoding="utf-8") as f:
     couche = json.load(f)
 assert not couche.get("exceededTransferLimit"), "réponse tronquée"
 ss = [x["attributes"] for x in couche["features"]]
@@ -430,62 +457,265 @@ def sans_accent(t):
     return re.sub(r"[\s/-]+", " ", "".join(ch for ch in unicodedata.normalize("NFD", t) if unicodedata.category(ch) != "Mn").upper())
 
 
-par_secteur = {}
+par_commune = {}
 for x in ss:
     assert set(AGES_GE) <= set(x), "colonnes d'âge inattendues"
     assert x["POP"] == x["POP_CH"] + x["POP_ETR"] == x["POP_HOMMES"] + x["POP_FEMMES"] == sum(x[k] for k in AGES_GE), x["SSECTEUR_7"]
+    par_commune.setdefault(x["NO_COMMUNE"], []).append(x)
+COLONNE_GE = {a: k for k, (b0, b1) in AGES_GE.items() for a in range(b0, min(b1, AGE_MAX) + 1)}
+assert sorted(COLONNE_GE) == list(range(AGE_MAX + 1))
+
+
+def geneve(numero, groupes, unite, decoupage):
+    """Panels d'une commune genevoise, un par groupe de sous-secteurs : {id: (nom, [sous-secteurs])}.
+    unite : « secteur » (Ville de Genève) ou « sous-secteur » (autres communes)."""
+    vc, vp = ville(numero)
+    total_ville = sum(x["POP"] for x in par_commune[numero])
+    graine = statpop_cube(numero)
+    qs = {}
+    for code, (nom, lst) in groupes.items():
+        tot = lambda champ: sum(x[champ] for x in lst)
+        total, etrangers, femmes = tot("POP"), tot("POP_ETR"), tot("POP_FEMMES")
+
+        def age(a0, a1):
+            # Les colonnes publiées (âge simple jusqu'à 19 ans, puis par 5 ans) tombent exactement sur les bornes des tranches.
+            cols = [k for k, (b0, b1) in AGES_GE.items() if a0 <= b0 and b1 <= a1]
+            assert sum(AGES_GE[k][1] - AGES_GE[k][0] + 1 for k in cols if k != "AGE_100_PLUS") == min(a1, 99) - a0 + 1 or a1 == 200
+            return sum(tot(k) for k in cols)
+
+        cube = calage(graine, [(lambda k: COLONNE_GE[k[0]], {col: tot(col) for col in AGES_GE}),
+                               (lambda k: k[1], {"CH": tot("POP_CH"), "ETR": etrangers}),
+                               (lambda k: k[2], {"H": tot("POP_HOMMES"), "F": femmes})])
+        assert abs(somme(cube) - total) < 1e-4
+        n16, tranches, structure = resume(cube)
+        src = f"OCSTAT, statistique cantonale de la population par sous-secteur statistique, {GE_ETAT} (OCS_POPULATION_SSECTEUR, SITG)"
+        lieu = "secteur" if unite == "secteur" else "sous-secteur"
+        le = f"Le {lieu}"
+        contexte = [
+            f"{le} {nom} ({vc['nom']}) : {milliers(total)} habitants ({GE_ETAT}), dont {pct(etrangers / total)} % de nationalité étrangère et {pct(femmes / total)} % de femmes (OCSTAT).",
+            f"Âges dans le {lieu} : {pct(age(0, 19) / total)} % de moins de 20 ans, {pct(age(20, 39) / total)} % de 20 à 39 ans, {pct(age(40, 64) / total)} % de 40 à 64 ans, {pct(age(65, 79) / total)} % de 65 à 79 ans, {pct(age(80, 200) / total)} % de 80 ans et plus (même source).",
+            f"{'Ville' if numero == GE_NUM else 'Commune'} de {vc['nom']} : {milliers(total_ville)} habitants selon la même source ; le {lieu} en compte {pct(total / total_ville)} %.",
+        ]
+        sources = [
+            {"label": f"OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, {GE_ETAT}, couche OCS_POPULATION_SSECTEUR du SITG", "url": GE_SERVICE},
+            {"label": "OCSTAT : méthodologie de la statistique cantonale de la population", "url": GE_METHODE},
+        ]
+        hyp = [
+            f"Population du {lieu} : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), {milliers(total_ville)} habitants pour la commune, qui n'est pas exactement la population résidante permanente de l'OFS ({milliers(round(sum(graine.values())))} à fin 2025).",
+            f"Part d'étrangers par tranche d'âge et effectifs du panel ciblé : estimations. L'OCSTAT publie par sous-secteur l'âge, la nationalité et le sexe, chacun à part ; {ESTIMATION} (âges, nationalité et sexe du {lieu}). Les tranches d'âge du panel sont exactes.",
+            f"Part de femmes : part publiée pour le {lieu}, tous âges confondus ({pct(femmes / total)} %).",
+        ]
+        detail = f"sous-secteurs : {', '.join(x['NOM_SSECTEUR'] for x in sorted(lst, key=lambda x: x['SSECTEUR_7']))}" if unite == "secteur" else "découpage de l'OCSTAT"
+        struct = {"source": src + " ; croisements estimés avec OFS STATPOP 2025", "citation": f"statistique de l'OCSTAT, {GE_ETAT}, croisements estimés", "tranches": structure}
+        e = entree(vc, vp, code, nom, detail, tranches, n16, etrangers / total, src + ", tous âges", femmes / total, src + ", tous âges", src, struct, contexte, sources, hyp)
+        qualif = "Secteur statistique" if unite == "secteur" else "Sous-secteur statistique"
+        e["description"] = e["description"].replace(f"Quartier statistique {nom} de la ville", f"{qualif} {nom} de la {'ville' if numero == GE_NUM else 'commune'}")
+        e["panel"]["univers"] = f"résidents du {lieu} {nom} ({vc['nom']}) âgés de 16 ans et plus"
+        qs[code] = e
+    villes[str(numero)] = {"num": numero, "nom": vc["nom"], "canton": vc["canton"], "decoupage": decoupage, "etat": GE_ETAT, "quartiers": qs}
+
+
+# Ville de Genève : 16 secteurs statistiques (regroupement de ses sous-secteurs).
+par_secteur = {}
+for x in par_commune[GE_NUM]:
     assert GE_SECTEURS[x["SECTEUR"]] and sans_accent(GE_SECTEURS[x["SECTEUR"]]) == sans_accent(x["NOM_SECTEUR"]), x["NOM_SECTEUR"]
     par_secteur.setdefault(x["SECTEUR"], []).append(x)
 assert sorted(par_secteur) == sorted(GE_SECTEURS), sorted(par_secteur)
-TOTAL_GE = sum(x["POP"] for x in ss)
-graine_ge = statpop_cube(GE_NUM)
-COLONNE_GE = {a: k for k, (b0, b1) in AGES_GE.items() for a in range(b0, min(b1, AGE_MAX) + 1)}
-assert sorted(COLONNE_GE) == list(range(AGE_MAX + 1))
-qs_ge = {}
-for code, lst in sorted(par_secteur.items()):
-    nom = GE_SECTEURS[code]
-    tot = lambda champ: sum(x[champ] for x in lst)
-    total, etrangers, femmes = tot("POP"), tot("POP_ETR"), tot("POP_FEMMES")
+geneve(GE_NUM, {code: (GE_SECTEURS[code], lst) for code, lst in sorted(par_secteur.items())}, "secteur", "16 secteurs statistiques (OCSTAT)")
+# Autres villes genevoises : chaque sous-secteur d'au moins GE_SOUS_SECTEUR_MIN habitants.
+for numero, lst in sorted(par_commune.items(), key=lambda x: -sum(y["POP"] for y in x[1])):
+    if numero == GE_NUM or sum(x["POP"] for x in lst) < GE_VILLE_MIN:
+        continue
+    garde = sorted((x for x in lst if x["POP"] >= GE_SOUS_SECTEUR_MIN), key=lambda x: x["SSECTEUR_7"])
+    assert len({x["NOM_SSECTEUR"] for x in garde}) == len(garde), numero
+    geneve(numero, {x["SSECTEUR_7"]: (x["NOM_SSECTEUR"], [x]) for x in garde}, "sous-secteur",
+           f"{len(garde)} sous-secteurs statistiques d'au moins {GE_SOUS_SECTEUR_MIN} habitants (OCSTAT)")
 
-    def age(a0, a1):
-        # Les colonnes publiées (âge simple jusqu'à 19 ans, puis par 5 ans) tombent exactement sur les bornes des tranches.
-        cols = [k for k, (b0, b1) in AGES_GE.items() if a0 <= b0 and b1 <= a1]
-        assert sum(AGES_GE[k][1] - AGES_GE[k][0] + 1 for k in cols if k != "AGE_100_PLUS") == min(a1, 99) - a0 + 1 or a1 == 200
-        return sum(tot(k) for k in cols)
 
-    cube = calage(graine_ge, [(lambda k: COLONNE_GE[k[0]], {col: tot(col) for col in AGES_GE}),
-                              (lambda k: k[1], {"CH": tot("POP_CH"), "ETR": etrangers}),
-                              (lambda k: k[2], {"H": tot("POP_HOMMES"), "F": femmes})])
-    assert abs(somme(cube) - total) < 1e-4
+# ---------------------------------------------------------------------------------------------------------------------
+# Villes ajoutées le 02.12.2026 : un tableau âge × nationalité × sexe par quartier, publié (Bâle) ou calé sur les totaux publiés.
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", "".join(ch for ch in unicodedata.normalize("NFD", t) if unicodedata.category(ch) != "Mn").lower()).strip("-")
+
+
+def ajoute_ville(numero, quartiers, decoupage, etat):
+    vc, _ = ville(numero)
+    villes[str(numero)] = {"num": numero, "nom": vc["nom"], "canton": vc["canton"], "decoupage": decoupage, "etat": etat, "quartiers": quartiers}
+
+
+def quartier_cube(numero, code, nom, detail, cube, total_ville, etat, src, citation, sources, hyp, femmes_publiees, qualif="Quartier statistique", lieu="quartier"):
+    """Panel d'un quartier à partir de son tableau âge × nationalité × sexe (publié ou estimé, voir hyp)."""
+    vc, vp = ville(numero)
+    total, etr = somme(cube), somme(cube, nat="ETR")
     n16, tranches, structure = resume(cube)
-    src = f"OCSTAT, statistique cantonale de la population par sous-secteur statistique, {GE_ETAT} (OCS_POPULATION_SSECTEUR, SITG)"
+    fem = somme(cube, 18, sexe="F") / somme(cube, 18)
+    src_fem = src + (" (18 ans et plus)" if femmes_publiees else " (18 ans et plus, estimation : la ville ne publie pas le sexe par quartier ; structure de la commune, OFS STATPOP 2025)")
     contexte = [
-        f"Secteur {nom} ({ge_c['nom']}) : {milliers(total)} habitants ({GE_ETAT}), dont {pct(etrangers / total)} % de nationalité étrangère et {pct(femmes / total)} % de femmes (OCSTAT).",
-        f"Âges dans le secteur : {pct(age(0, 19) / total)} % de moins de 20 ans, {pct(age(20, 39) / total)} % de 20 à 39 ans, {pct(age(40, 64) / total)} % de 40 à 64 ans, {pct(age(65, 79) / total)} % de 65 à 79 ans, {pct(age(80, 200) / total)} % de 80 ans et plus (même source).",
-        f"Ville de {ge_c['nom']} : {milliers(TOTAL_GE)} habitants selon la même source ; le secteur en compte {pct(total / TOTAL_GE)} %.",
+        f"{lieu[0].upper() + lieu[1:]} {nom} ({vc['nom']}) : {milliers(round(total))} habitants ({etat}), dont {pct(etr / total)} % de nationalité étrangère ({citation}).",
+        f"Âges dans le {lieu} : {pct(somme(cube, 0, 19) / total)} % de moins de 20 ans, {pct(somme(cube, 20, 39) / total)} % de 20 à 39 ans, {pct(somme(cube, 40, 64) / total)} % de 40 à 64 ans, {pct(somme(cube, 65, 79) / total)} % de 65 à 79 ans, {pct(somme(cube, 80) / total)} % de 80 ans et plus (même source{'' if 'estim' not in citation else ', estimation pour les âges que la ville ne détaille pas'}).",
+        f"Ville de {vc['nom']} : {milliers(total_ville)} habitants selon la même source ; le {lieu} en compte {pct(total / total_ville)} %.",
     ]
-    sources = [
-        {"label": f"OCSTAT (Office cantonal de la statistique, Genève) : statistique cantonale de la population par sous-secteur statistique, {GE_ETAT}, couche OCS_POPULATION_SSECTEUR du SITG", "url": GE_SERVICE},
-        {"label": "OCSTAT : méthodologie de la statistique cantonale de la population", "url": GE_METHODE},
-    ]
-    hyp = [
-        f"Population du secteur : statistique cantonale de la population (OCSTAT, d'après le registre de l'Office cantonal de la population et des migrations), {milliers(TOTAL_GE)} habitants pour la ville, qui n'est pas exactement la population résidante permanente de l'OFS ({milliers(round(sum(graine_ge.values())))} à fin 2025).",
-        f"Part d'étrangers par tranche d'âge et effectifs du panel ciblé : estimations. L'OCSTAT publie par sous-secteur l'âge, la nationalité et le sexe, chacun à part ; {ESTIMATION} (âges, nationalité et sexe du secteur). Les tranches d'âge du panel sont exactes.",
-        f"Part de femmes : part publiée pour le secteur, tous âges confondus ({pct(femmes / total)} %).",
-    ]
-    detail = f"sous-secteurs : {', '.join(x['NOM_SSECTEUR'] for x in sorted(lst, key=lambda x: x['SSECTEUR_7']))}"
-    struct = {"source": src + " ; croisements estimés avec OFS STATPOP 2025", "citation": f"statistique de l'OCSTAT, {GE_ETAT}, croisements estimés", "tranches": structure}
-    e = entree(ge_c, ge_p, code, nom, detail, tranches, n16, etrangers / total, src + ", tous âges", femmes / total, src + ", tous âges", src, struct, contexte, sources, hyp)
-    e["description"] = e["description"].replace(f"Quartier statistique {nom} de la ville", f"Secteur statistique {nom} de la ville")
-    e["panel"]["univers"] = f"résidents du secteur {nom} ({ge_c['nom']}) âgés de 16 ans et plus"
-    qs_ge[code] = e
+    struct = {"source": src, "citation": citation, "tranches": structure}
+    e = entree(vc, vp, code, nom, detail, tranches, n16, etr / total, src + ", tous âges", fem, src_fem, src, struct, contexte, sources, hyp)
+    if qualif != "Quartier statistique":
+        e["description"] = e["description"].replace("Quartier statistique", qualif, 1)
+    return e
 
-villes[str(GE_NUM)] = {
-    "num": GE_NUM, "nom": ge_c["nom"], "canton": ge_c["canton"],
-    "decoupage": "16 secteurs statistiques (OCSTAT)",
-    "etat": GE_ETAT,
-    "quartiers": qs_ge,
-}
+
+# Bâle : tableau publié tel quel.
+bs = {}
+with open(fetch("bale_100128_2025.csv", BS_CSV), encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f, delimiter=";"):
+        if r["gemeinde"] != "Basel":
+            continue  # Riehen et Bettingen sont des communes à part
+        assert r["jahr"] == "2025" and r["datum"] == "2025-12-31" and r["geschlecht"] in ("M", "W") and r["staatsangehoerigkeit"] in ("CH", "A")
+        x = bs.setdefault(r["wohnviertel_id"], {"nom": r["wohnviertel"], "cube": {}})
+        k = (min(int(r["person_alter"]), AGE_MAX), "CH" if r["staatsangehoerigkeit"] == "CH" else "ETR", "H" if r["geschlecht"] == "M" else "F")
+        x["cube"][k] = x["cube"].get(k, 0) + int(r["anzahl"])
+assert len(bs) == 19, sorted(bs)
+TOTAL_BS = sum(sum(x["cube"].values()) for x in bs.values())
+src_bs = "Statistisches Amt Basel-Stadt : population résidante par Wohnviertel, sexe, âge et nationalité au 31.12.2025 (jeu 100128)"
+qs_bs = {}
+for code, x in sorted(bs.items()):
+    hyp = [f"Population du quartier : population résidante selon le registre des habitants du canton de Bâle-Ville ({milliers(TOTAL_BS)} habitants pour la ville au 31.12.2025), qui n'est pas exactement la population résidante permanente de l'OFS."]
+    qs_bs[code] = quartier_cube(BS_NUM, code, x["nom"], "Wohnviertel", x["cube"], TOTAL_BS, "31 décembre 2025", src_bs,
+                                "statistique du canton de Bâle-Ville, 31.12.2025", [{"label": src_bs + ", licence CC BY 4.0", "url": BS_PAGE}], hyp, True)
+ajoute_ville(BS_NUM, qs_bs, "19 Wohnviertel (Statistisches Amt Basel-Stadt)", "31 décembre 2025")
+
+# Saint-Gall : âge (5 classes), sexe et nationalité croisés par groupe de quartiers ; âges détaillés estimés.
+sg = {}
+with open(fetch("saint_gall_quartiergruppen_2025_12.csv", SG_CSV), encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f, delimiter=";"):
+        assert r["monat_jahr"] == "2025-12" and r["geschlecht"] in ("M", "W") and r["staat_d"] in ("Schweiz", "Ausland")
+        if r["quartiergruppe"] == "nicht zuteilbar":
+            continue
+        x = sg.setdefault(r["quartiergruppe"], {"kreis": r["kreis"], "n": {}})
+        k = (r["altersklasse"], "CH" if r["staat_d"] == "Schweiz" else "ETR", "H" if r["geschlecht"] == "M" else "F")
+        x["n"][k] = x["n"].get(k, 0) + int(r["anzahl"])
+assert len(sg) == 14, sorted(sg)
+TOTAL_SG = sum(sum(x["n"].values()) for x in sg.values())
+graine_sg = statpop_cube(SG_NUM)
+CLASSE_SG = {a: c for c, a0, a1 in SG_CLASSES for a in range(a0, min(a1, AGE_MAX) + 1)}
+src_sg = "Amt für Daten und Statistik du canton de Saint-Gall : population de la ville par groupe de quartiers, classe d'âge, sexe et nationalité, fin décembre 2025"
+qs_sg = {}
+for nom, x in sorted(sg.items()):
+    cibles = {(c, n, g): x["n"].get((c, n, g), 0) for c, _, _ in SG_CLASSES for n in ("CH", "ETR") for g in ("H", "F")}
+    assert set(x["n"]) <= set(cibles), nom
+    cube = calage(graine_sg, [(lambda k: (CLASSE_SG[k[0]], k[1], k[2]), cibles)])
+    hyp = [
+        f"Population du groupe de quartiers : population de la ville en fin de mois ({milliers(TOTAL_SG)} habitants fin décembre 2025, sans les 356 personnes non attribuées), étrangers non permanents et résidences secondaires compris : ce n'est pas exactement la population résidante permanente de l'OFS.",
+        f"Tranches d'âge du panel et effectifs du panel ciblé : estimations. La statistique publie, par groupe de quartiers, le sexe et la nationalité croisés avec cinq classes d'âge (moins de 18 ans, 18 à 39, 40 à 59, 60 à 79, 80 ans et plus) ; {ESTIMATION}.",
+    ]
+    qs_sg[slug(nom)] = quartier_cube(SG_NUM, slug(nom), nom, x["kreis"], cube, TOTAL_SG, "fin décembre 2025", src_sg,
+                                     "statistique du canton de Saint-Gall, fin décembre 2025, âges détaillés estimés",
+                                     [{"label": src_sg + ", licence CC BY 4.0", "url": SG_PAGE}], hyp, True, "Groupe de quartiers", "groupe de quartiers")
+ajoute_ville(SG_NUM, qs_sg, "14 groupes de quartiers (Quartiergruppen ; les 31 quartiers ne sont pas publiés en fichier ouvert)", "fin décembre 2025")
+
+
+# Berne : marges publiées (grands groupes d'âge ; nationalité × sexe), croisement estimé.
+def lignes_be(cells, colonnes):
+    out = {}
+    for r, row in cells.items():
+        code = str(row.get("A", "")).strip()
+        if re.fullmatch(r"\d+", code) and row.get("C"):
+            out[int(code)] = (str(row["C"]).strip(), {k: num(row[c]) for k, c in colonnes.items()})
+    return out
+
+
+be_age = xlsx_sheet(fetch("berne_t-01-07-020.xlsx", BE_AGE), "2025")
+be_sexe = xlsx_sheet(fetch("berne_t-01-04-040.xlsx", BE_SEXE), "2025")
+assert "Ende 2025" in str(be_age[3]["A"]) and "Ende 2025" in str(be_sexe[3]["A"])
+assert [be_age[7].get(c) for c in "FGIJKL"] == ["Schweiz", "Ausland", "0–6", "7–15", "16–19", "20–64"] and str(be_age[7].get("M", "")).startswith("65")
+assert [be_sexe[6].get(c) for c in "DFI"] == ["Total", "Schweiz", "Ausland"] and [be_sexe[7].get(c) for c in "FGIJ"] == ["männlich", "weiblich", "männlich", "weiblich"]
+ba = lignes_be(be_age, {"total": "D", "CH": "F", "ETR": "G", "0-6": "I", "7-15": "J", "16-19": "K", "20-64": "L", "65+": "M"})
+bx = lignes_be(be_sexe, {"total": "D", "CH_H": "F", "CH_F": "G", "ETR_H": "I", "ETR_F": "J"})
+assert sorted(ba) == sorted(bx) == list(range(1, 33)), (sorted(ba), sorted(bx))
+TOTAL_BE = num(next(row["D"] for row in be_age.values() if row.get("A") == "Stadt Bern"))
+graine_be = statpop_cube(BE_NUM)
+GROUPE_BE = {a: g for g, a0, a1 in BE_GROUPES for a in range(a0, min(a1, AGE_MAX) + 1)}
+src_be = "Statistik Stadt Bern : population par statistischer Bezirk selon la nationalité et l'âge (T 01.07.020) et selon la nationalité et le sexe (T 01.04.040), fin 2025"
+qs_be = {}
+for code in range(1, 33):
+    nom, a = ba[code]
+    _, x = bx[code]
+    assert nom == bx[code][0] and a["total"] == x["total"] == a["CH"] + a["ETR"] == sum(a[g] for g, _, _ in BE_GROUPES) == x["CH_H"] + x["CH_F"] + x["ETR_H"] + x["ETR_F"], nom
+    assert x["CH_H"] + x["CH_F"] == a["CH"], nom
+    if a["total"] < QUARTIER_MIN:
+        continue
+    cube = calage(graine_be, [(lambda k: GROUPE_BE[k[0]], {g: a[g] for g, _, _ in BE_GROUPES}),
+                              (lambda k: (k[1], k[2]), {("CH", "H"): x["CH_H"], ("CH", "F"): x["CH_F"], ("ETR", "H"): x["ETR_H"], ("ETR", "F"): x["ETR_F"]})])
+    hyp = [
+        f"Population du quartier : personnes enregistrées à Berne, titulaires d'une carte du DFAE et requérants d'asile compris ({milliers(TOTAL_BE)} habitants fin 2025) : ce n'est pas exactement la population résidante permanente de l'OFS.",
+        f"Tranches d'âge du panel, part d'étrangers par tranche et effectifs du panel ciblé : estimations. Statistik Stadt Bern publie par quartier cinq groupes d'âge (0 à 6 ans, 7 à 15, 16 à 19, 20 à 64, 65 ans et plus) et le nombre d'hommes et de femmes suisses et étrangers ; {ESTIMATION}.",
+    ]
+    qs_be[str(code)] = quartier_cube(BE_NUM, str(code), nom, "statistischer Bezirk", cube, TOTAL_BE, "fin 2025", src_be,
+                                     "statistique de la Ville de Berne, fin 2025, croisements estimés",
+                                     [{"label": src_be, "url": BE_PAGE}], hyp, True)
+ajoute_ville(BE_NUM, qs_be, f"{len(qs_be)} quartiers statistiques (statistische Bezirke) d'au moins {QUARTIER_MIN} habitants", "fin 2025")
+
+# Winterthur : âge par 5 ans et nombre de Suisses par quartier ; pas de sexe ; quelques classes d'âge masquées (petits effectifs).
+wi_age, wi_masque = {}, {}
+with open(fetch("winterthur_1381_age.csv", WI_AGE), encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f):
+        if r["jahr"] != "2025" or r["geom_code"] != "quartier":
+            continue
+        q = (r["quartier_bfs_nr"], r["quartier"], r["stadtkreis"])
+        if r["ist_kleingruppe"] == "True":
+            wi_masque.setdefault(q, []).append(r["altersklasse"])
+        else:
+            wi_age.setdefault(q, {})[r["altersklasse"]] = int(r["einwohnende"])
+wi_ch = {}
+with open(fetch("winterthur_2604_nationalite.csv", WI_NAT), encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f):
+        if r["jahr"] == "2025" and r["staatenkleingruppe"] == "Schweiz":
+            assert r["anzahl_ist_kleingruppe"] == "False"
+            wi_ch[r["quartier_bfs_nr"]] = int(r["anzahl"])
+wi_tot, TOTAL_WI = {}, None
+with open(fetch("winterthur_2702_habitants.csv", WI_TOT), encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f):
+        if r["stichtag"] == "2025-12-31":
+            if r["geom_code"] == "quartier":
+                wi_tot[r["quartier_bfs_nr"]] = int(r["einwohner"])
+            elif r["geom_code"] == "gemeinde":
+                TOTAL_WI = int(r["einwohner"])
+quartiers_wi = sorted(set(wi_age) | set(wi_masque))
+assert len(quartiers_wi) == 42 and len(wi_ch) == 42 and len(wi_tot) == 42 and TOTAL_WI, (len(quartiers_wi), len(wi_ch), len(wi_tot))
+assert sum(wi_tot.values()) == TOTAL_WI, (sum(wi_tot.values()), TOTAL_WI)
+graine_wi = statpop_cube(WI_NUM)
+
+
+def classe_wi(a):
+    return "95+" if a >= 95 else f"{a // 5 * 5:02d}-{a // 5 * 5 + 4:02d}"
+
+
+src_wi = "Stadt Winterthur (fichiers de l'office statistique du canton de Zurich) : habitants par quartier au 31.12.2025 (jeu 2702), par classe d'âge de 5 ans (jeu 1381) et nombre de Suisses (jeu 2604)"
+qs_wi = {}
+for q in quartiers_wi:
+    code, nom, kreis = q
+    total, ch = wi_tot[code], wi_ch[code]
+    connus = wi_age.get(q, {})
+    masques = wi_masque.get(q, [])
+    assert not set(connus) & set(masques)
+    reste = total - sum(connus.values())
+    assert reste >= 0 and (reste == 0 or masques), (nom, reste, masques)
+    if total < QUARTIER_MIN:
+        continue
+    # Classes masquées (petits effectifs) : regroupées, avec ce qui manque pour atteindre le total publié du quartier.
+    groupe = lambda k: "masquées" if classe_wi(k[0]) in masques else classe_wi(k[0])
+    cibles = dict(connus) | ({"masquées": reste} if masques else {})
+    toutes = {classe_wi(a) for a in range(AGE_MAX + 1)}
+    cibles |= {c: 0 for c in toutes - set(cibles) - set(masques)}
+    cube = calage(graine_wi, [(groupe, cibles), (lambda k: k[1], {"CH": ch, "ETR": total - ch})])
+    hyp = [
+        f"Population du quartier : population résidante économique de Winterthur (résidence principale ou secondaire, {milliers(TOTAL_WI)} habitants au 31.12.2025) : ce n'est pas exactement la population résidante permanente de l'OFS.",
+        f"Part d'étrangers par tranche, sexe et effectifs du panel ciblé : estimations. La ville publie par quartier l'âge par classes de 5 ans et le nombre de Suisses, mais pas le sexe ; {ESTIMATION}." + (f" Classes d'âge masquées pour protéger les petits effectifs ({', '.join(sorted(masques))}) : réparties ensemble selon la commune, pour retrouver le total du quartier." if masques else ""),
+    ]
+    qs_wi[code] = quartier_cube(WI_NUM, code, nom, kreis, cube, TOTAL_WI, "31 décembre 2025", src_wi,
+                                "statistique de la Ville de Winterthur, 31.12.2025, croisements estimés",
+                                [{"label": src_wi, "url": u} for u in WI_PAGES[:1]] + [{"label": "Stadt Winterthur : nationalités par quartier (jeu 2604)", "url": WI_PAGES[1]}, {"label": "Stadt Winterthur : habitants par quartier, mensuel (jeu 2702)", "url": WI_PAGES[2]}], hyp, False)
+ajoute_ville(WI_NUM, qs_wi, f"{len(qs_wi)} quartiers statistiques d'au moins {QUARTIER_MIN} habitants (Stadt Winterthur)", "31 décembre 2025")
 
 out = {"genere_le": datetime.date.today().isoformat(), "villes": villes, "non_retenues": NON_RETENUES}
 chemin = os.path.join(ROOT, "data", "quartiers_ch.json")
