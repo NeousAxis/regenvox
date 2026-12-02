@@ -13,6 +13,7 @@ import { userFormulateur, userPersona, userNiveau } from "./requests.js";
 import { AVERTISSEMENT_FIABILITE } from "./ciblage.js";
 import { SYSTEM_OF, MAX_TOKENS_APPROFONDI } from "./cli.js";
 import { adapter } from "./vocabulaire.js";
+import { vocabulaireClient } from "./rapport.js";
 import { ROOT } from "./store.js";
 
 const spec: PanelSpec = {
@@ -156,6 +157,7 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   const sk = generatePanel(ecole.panel, ecole.cas.panel.N, 7).skeletons;
   assert.equal(sk.length, 96);
   assert.equal(new Set(sk.map((s) => s.id)).size, 96, "identifiants de membres en double");
+  assert.ok(sk.filter((s) => s.age < 18).every((s) => s.menage === "vit chez ses parents ou l'un d'eux"), "élève mineur seul ou en couple");
   assert.ok(sysApf.includes("pour un total de 5 ou 6 angles.") && !sysApf.includes("3 ou 4"), "consigne système approfondie");
   const angle = (id: number) => ({ id, formulation: "Comment pourrions-nous ensemble rendre nos repas plus proches de nos fermes ?", origine: id === 1 ? "decideur" : "formulateur", acteurs_actives: [{ acteur: "parents", levier: "santé" }], chemins_ouverts: ["a", "b", "c"], risque_de_verrouillage: "Faible : la question reste ouverte." });
   const six = { enjeu: demarche.enjeu, objectif: demarche.objectif, angles: [1, 2, 3, 4, 5, 6].map(angle) } as any;
@@ -274,6 +276,13 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.ok(generatePanel(etrangeres.panel, 48, 7).skeletons.every((s) => s.sexe === "femme" && s.nationalite === "etrangere"), "panel de femmes étrangères du quartier");
   const lgbt = cibleQ({ communaute: { nom: "LGBT", taille: 400 } });
   assert.equal(lgbt.panel.population_16_plus.valeur, 400);
+}
+
+// Vocabulaire remis au client : jamais « persona » ni « sondage » dans le rapport, accords compris.
+{
+  assert.equal(vocabulaireClient("Le persona l'infère de son profil, comme 8 personas fictifs et aucun persona."), "L'habitant simulé l'infère de son profil, comme 8 habitants simulés fictifs et aucun habitant simulé.");
+  assert.equal(vocabulaireClient("Chaque persona du panel, ce persona et du persona au persona.", "membres"), "Chaque membre simulé du panel, ce membre simulé et du membre simulé au membre simulé.");
+  assert.equal(vocabulaireClient("Un taux plausible pour un sondage communal ; Sondages et personnalité."), "Un taux plausible pour un questionnaire communal ; Questionnaires et personnalité.");
 }
 
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });

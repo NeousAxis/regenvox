@@ -31,7 +31,7 @@ try {
   const html = renderRapportPlateforme(RUN, { organisation: "Commune de Vuadens (essai)", date: "27.10.2026" });
   const sortie = path.join(process.argv[2] ?? path.join(ROOT, "runs"), "rapport_essai.html");
   fs.writeFileSync(sortie, html, "utf8");
-  const estimation = html.includes("Combien de participants attendre") && html.includes("Fiabilité de ce chiffre");
+  const estimation = html.includes("Combien de participants attendre") && html.includes("Ce chiffre est-il fiable ?");
   console.log(JSON.stringify({ appels, section_estimation: estimation, etapes_faites: etapes.filter((e) => e.endsWith(":fait")).length, etapes_total: ETAPES.length, rapport: sortie, taille_rapport: html.length }, null, 1));
 } finally {
   fs.rmSync(runDir(RUN), { recursive: true, force: true });
