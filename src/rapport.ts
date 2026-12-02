@@ -11,6 +11,32 @@ import { sectionDecidim, type LienDecidim, type FormulationExport } from "./deci
 const POSITION: Record<string, string> = { porteur: "porteurs", interesse: "intéressés", indifferent: "indifférents", reticent: "réticents", opposant: "opposants" };
 const FMT: [string, string][] = [["avis_en_ligne", "Avis en ligne"], ["atelier_presentiel", "Atelier sur place"], ["parcours_distance", "Parcours à distance"], ["atelier_si_invite_par_un_proche", "Atelier, si invité par un proche"]];
 
+// Vocabulaire remis au client (règles de Cyril) : jamais « persona » ni « sondage ». Les textes des analystes IA et les
+// hypothèses du moteur sont réécrits à l'affichage seulement : les messages envoyés aux modèles ne changent pas.
+const maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+export function vocabulaireClient(texte: string, membres: "habitants" | "membres" = "habitants"): string {
+  const habitant = membres === "habitants"; // « habitant » commence par un h muet : l'habitant, cet habitant
+  const un = habitant ? "habitant simulé" : "membre simulé";
+  const article: Record<string, string> = habitant ? { le: "l'", ce: "cet ", du: "de l'", au: "à l'" } : { le: "le ", ce: "ce ", du: "du ", au: "au " };
+  return texte
+    .replace(/\b(le|ce|du|au|Le|Ce|Du|Au) persona\b/g, (_, d: string) => (d === d.toLowerCase() ? article[d] : maj(article[d.toLowerCase()])) + un)
+    .replace(/\bpersonas\b/g, `${membres} simulés`)
+    .replace(/\bPersonas\b/g, maj(`${membres} simulés`))
+    .replace(/\bpersona\b/g, un)
+    .replace(/\bPersona\b/g, maj(un))
+    .replace(/\bsondages\b/g, "questionnaires")
+    .replace(/\bsondage\b/g, "questionnaire")
+    .replace(/\bSondages?\b/g, (x) => (x.endsWith("s") ? "Questionnaires" : "Questionnaire"));
+}
+
+// Applique vocabulaireClient au texte d'une page HTML, sauf aux citations (<blockquote>), recopiées mot pour mot.
+function vocabulaireHtml(html: string, membres: "habitants" | "membres"): string {
+  return html
+    .split(/(<blockquote>[\s\S]*?<\/blockquote>)/)
+    .map((x) => (x.startsWith("<blockquote>") ? x : x.replace(/>([^<]+)</g, (_, t: string) => `>${vocabulaireClient(t, membres)}<`)))
+    .join("");
+}
+
 // Ce que la page du rapport réutilise sans appel à l'IA : formulations comparées (pour l'import dans Decidim) et estimation.
 export function donneesSimulation(runId: string): { formulations: FormulationExport[]; recommandee: number | null; estimation: EstimationParticipants | null } {
   const f = readJson<FormulateurOut>(okPath(runId, "formulateur", "main"));
@@ -18,7 +44,10 @@ export function donneesSimulation(runId: string): { formulations: FormulationExp
   return {
     formulations: f.angles.map((a) => ({ id: a.id, formulation: a.formulation })),
     recommandee: soc?.angle_recommande.angle_id ?? null,
-    estimation: estimationParticipants(runId),
+    estimation: (() => {
+      const e = estimationParticipants(runId);
+      return e ? { ...e, formats: e.formats.map((x) => ({ ...x, raisonnement: vocabulaireClient(x.raisonnement) })) } : null;
+    })(),
   };
 }
 
@@ -135,7 +164,7 @@ ${mobReco?.effet_invitation ? `<p class="verdict">Avec la formulation recommand�
   const lectures = fac.angles.map((a) => `<li><b>Formulation ${a.angle_id}</b> : ${esc(a.lecture)}</li>`).join("");
   const sectionsTra = tra ? tra.sections.map((x) => `<h3>${esc(x.titre)}</h3><p>${esc(x.contenu).replace(/\n+/g, "</p><p>")}</p>`).join("") : "";
 
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return vocabulaireHtml(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RegenVox : ${esc(meta.organisation)}</title>
 ${STYLE}
 <style>@media print{.angle,.seg,.panel{break-inside:avoid}body{background:#fff}}@media (max-width:400px){.grid2{grid-template-columns:minmax(0,1fr)}}</style></head><body>
@@ -162,5 +191,5 @@ ${sectionsTra ? `<section class="panel"><h2>Rapport détaillé</h2>${sectionsTra
 ${sources.length ? `<h3>Sources</h3><ul>${sources.map((x) => `<li><a href="${esc(x.url)}">${esc(x.label)}</a></li>`).join("")}</ul>` : ""}
 </section>
 <footer class="foot">RegenVox, outil open source de Régénère Plus (https://regenvox.xyz, code : https://github.com/NeousAxis/regenvox). Ce rapport a été produit dans votre navigateur avec votre propre clé ; il n'a été transmis ni à Régénère Plus ni à personne d'autre que votre fournisseur d'IA.</footer>
-</div></body></html>`;
+</div></body></html>`, membres);
 }

@@ -13,6 +13,7 @@ import { userFormulateur, userPersona, userNiveau } from "./requests.js";
 import { AVERTISSEMENT_FIABILITE } from "./ciblage.js";
 import { SYSTEM_OF, MAX_TOKENS_APPROFONDI } from "./cli.js";
 import { adapter } from "./vocabulaire.js";
+import { vocabulaireClient } from "./rapport.js";
 import { ROOT } from "./store.js";
 
 const spec: PanelSpec = {
@@ -258,6 +259,13 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.ok(generatePanel(spec, 48, 7).hypotheses[1].startsWith("Agriculteurs"), "hypothèses des communes modifiées");
   const vit = adapter(`Tu vis à ${cas.cible.nom} (${cas.cible.canton}). ${cas.cible.description}`, cas);
   assert.ok(vit.startsWith("Tu vis dans le quartier Chailly / Rovéréaz, à Lausanne (VD)."), "tournure du quartier absente : " + vit.slice(0, 80));
+}
+
+// Vocabulaire remis au client : jamais « persona » ni « sondage » dans le rapport, accords compris.
+{
+  assert.equal(vocabulaireClient("Le persona l'infère de son profil, comme 8 personas fictifs et aucun persona."), "L'habitant simulé l'infère de son profil, comme 8 habitants simulés fictifs et aucun habitant simulé.");
+  assert.equal(vocabulaireClient("Chaque persona du panel, ce persona et du persona au persona.", "membres"), "Chaque membre simulé du panel, ce membre simulé et du membre simulé au membre simulé.");
+  assert.equal(vocabulaireClient("Un taux plausible pour un sondage communal ; Sondages et personnalité."), "Un taux plausible pour un questionnaire communal ; Questionnaires et personnalité.");
 }
 
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });
