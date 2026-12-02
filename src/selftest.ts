@@ -326,4 +326,30 @@ assert.equal(mm.formats.atelier_presentiel.habitants_corriges, 25);
   assert.ok(secours.length <= 900 && !/\s[—–]\s|\s-\s/.test(secours), "synthèse de secours trop longue ou avec tiret séparateur");
 }
 
+// Services compatibles (Kimi) : au premier 429, les appels passent un par un et sont retentés ; les autres erreurs remontent.
+{
+  const { limiteurCompatible } = await import("./appels.js");
+  let enCours = 0;
+  let refus = 0;
+  const lim = limiteurCompatible(async (r) => {
+    enCours++;
+    try {
+      if (enCours > 1) {
+        refus++;
+        throw Object.assign(new Error("Erreur 429 du service : Concurrency rate limit, limit: 1"), { status: 429 });
+      }
+      await new Promise((ok) => setTimeout(ok, 2));
+      return { texte: r.item, tokens_entree: 0, tokens_sortie: 0, modele: "essai" };
+    } finally {
+      enCours--;
+    }
+  }, async () => {});
+  const req = (item: string) => ({ step: "personas", item, model: "haiku", attempt: 1, system: "JSON", user: item, response_path: "" }) as any;
+  const sorties = await Promise.all(["a", "b", "c", "d", "e", "f"].map((x) => lim(req(x))));
+  assert.deepEqual(sorties.map((x) => x.texte), ["a", "b", "c", "d", "e", "f"], "appels perdus par le limiteur");
+  assert.ok(refus > 0 && refus <= 5, "refus 429 inattendus");
+  const lim2 = limiteurCompatible(async () => { throw Object.assign(new Error("Erreur 401"), { status: 401 }); }, async () => {});
+  await assert.rejects(lim2(req("x")), /401/, "une erreur autre que 429 doit remonter");
+}
+
 console.log("selftest OK", { soutien: met.soutien, coporteurs: met.coporteurs, participation: met.participation });
