@@ -35,6 +35,9 @@ export const MODEL: Record<StepName, string> = {
   niveau: "sonnet",
 };
 export const MAX_TOKENS_APPROFONDI = 96000;
+// Analyses (Opus, Sonnet) de toute simulation : le 02.12.2026, le Sociologue d'une simulation simple a été coupé à 16000
+// jetons au second passage (après la critique contradictoire). Les habitants simulés (Haiku) restent à 16000.
+export const MAX_TOKENS_ANALYSE = 48000;
 export const SYSTEM_OF: Record<StepName, string> = {
   formulateur: SYSTEM.formulateur,
   "gardien-angles": SYSTEM.gardien,
@@ -189,9 +192,9 @@ export function cmdPrepare(runId: string, step: StepName) {
     const rp = reqPath(runId, step, item);
     const sp = respPath(runId, step, item);
     if (exists(sp)) fs.rmSync(sp);
-    // Test approfondi : les analyses lisent deux fois plus d'habitants et plus de formulations, et Sonnet raisonne un cran
-    // plus loin (EFFORT_APPROFONDI dans appels.ts) ; leur réflexion déborde 16000 jetons.
-    const max = c.angles_voulus && MODEL[step] !== "haiku" ? { max_tokens: MAX_TOKENS_APPROFONDI, approfondi: true } : {};
+    // Analyses : jamais coupées. Simulation simple : 48000 jetons. Approfondie : elles lisent deux fois plus d'habitants et
+    // de formulations, et Sonnet raisonne un cran plus loin (EFFORT_APPROFONDI dans appels.ts) : 96000 jetons.
+    const max = MODEL[step] === "haiku" ? {} : c.angles_voulus ? { max_tokens: MAX_TOKENS_APPROFONDI, approfondi: true } : { max_tokens: MAX_TOKENS_ANALYSE };
     writeJson(rp, { step, item, model: MODEL[step], attempt, system: adapter(SYSTEM_OF[step], c), user, response_path: sp, ...max });
     out.push({ item, request: rp, response: sp, model: MODEL[step], attempt });
   }
