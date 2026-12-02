@@ -16,7 +16,7 @@ export type OrigineCommune = 'instance' | 'nom' | null
 
 let index: Promise<Commune[]> | null = null
 const communes = () =>
-  (index ??= fetch(`${import.meta.env.BASE_URL}communes_index.json`)
+  (index ??= fetch(`${import.meta.env.BASE_URL}communes_index.json`, { cache: 'no-cache' })
     .then((r) => (r.ok ? (r.json() as Promise<unknown>) : []))
     .then((d) => (Array.isArray(d) ? (d as Commune[]).filter((c) => typeof c?.num === 'number' && typeof c?.nom === 'string') : []))
     .catch(() => []))
