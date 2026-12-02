@@ -134,7 +134,19 @@ export function useSaisieCle({ sansGratuit = false }: { sansGratuit?: boolean } 
   }, [sansGratuit])
 
   const modifier = useCallback((maj: Partial<EtatCle>) => {
-    setEtat((e) => ({ ...e, ...maj }))
+    setEtat((e) => {
+      const suivant = { ...e, ...maj }
+      // Une clé appartient à son fournisseur : en changer vide le champ et décoche « Mémoriser », sauf retour au fournisseur
+      // de la clé mémorisée. Sinon un code d'abonnement mémorisé partirait chez OpenAI comme une clé, et une nouvelle clé
+      // remplacerait le code mémorisé (constaté le 02.12.2026).
+      if (maj.fournisseur !== undefined && maj.fournisseur !== e.fournisseur && maj.cle === undefined) {
+        const memo = lireCleMemorisee()
+        const sienne = !!memo && memo.fournisseur === maj.fournisseur
+        suivant.cle = sienne ? memo!.cle : ''
+        suivant.memoriser = sienne
+      }
+      return suivant
+    })
   }, [])
 
   // Vérifie la clé auprès du fournisseur. Rend la clé si elle est acceptée.
