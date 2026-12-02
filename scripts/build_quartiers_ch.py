@@ -67,6 +67,12 @@ WI_AGE = "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00001381_00003
 WI_NAT = "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002604_00005328.csv"
 WI_TOT = "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002702_00005583.csv"
 WI_PAGES = ["https://opendata.swiss/de/perma/1381@stadt-winterthur", "https://opendata.swiss/de/perma/2604@stadt-winterthur", "https://opendata.swiss/de/perma/2702@stadt-winterthur"]
+# OFS, City Statistics (statistique des villes) : quartiers des villes participantes, population résidante permanente 2025,
+# hommes et femmes, part de Suisses, rapports de dépendance des jeunes et des âgés (d'où trois groupes d'âge exacts).
+# Utilisé pour les villes sans fichier ouvert plus détaillé de leur propre statistique.
+OFS_CITY = {1061: "Luzern", 371: "Biel/Bienne", 5192: "Lugano"}
+OFS_CITY_PAGE = "https://opendata.swiss/fr/dataset/lebensqualitat-in-den-quartieren-der-city-statistics-stadten-demografischer-kontext-und-wohnsit1"
+OFS_CITY_API = "https://disseminate.stats.swiss/rest/data/CH1.CITYSTAT,DF_CITYSTAT_3,1.0.1/.DE1001V+DE1002V+DE1003V+DE1059I+DE1060I+DE2001I.A?startPeriod=2025&endPeriod=2025"
 # Quartiers trop petits pour une démarche de quartier (zones industrielles, hameaux) : non proposés, même règle qu'à Genève.
 QUARTIER_MIN = 500
 
@@ -87,17 +93,20 @@ GE_SECTEURS = {
 
 # Vérifié le 01.12.2026 : pas de tableau officiel lisible par machine donnant, par quartier, l'âge et la part d'étrangers.
 NON_RETENUES = {
-    "Lucerne": "LUSTAT ne publie par quartier que trois parts d'âge en pour cent et les étrangers par pays, sans le sexe, et ses conditions d'utilisation interdisent la reproduction publique ou commerciale sans accord écrit (vérifié le 02.12.2026).",
+    "Lucerne (LUSTAT)": "LUSTAT ne publie par quartier que trois parts d'âge en pour cent et les étrangers par pays, et ses conditions d'utilisation interdisent la reproduction publique ou commerciale sans accord écrit : Lucerne est construite avec la statistique des villes de l'OFS (vérifié le 02.12.2026).",
+    "Autres villes": "Vérifié le 02.12.2026 : Fribourg, Köniz et Wil ne publient leurs quartiers qu'en PDF ou en tableau de bord, Riehen seulement la nationalité par quartier ; Thoune, Schaffhouse, Coire, Zoug, Uster, Emmen, Kriens, Frauenfeld, Aarau, Rapperswil-Jona, Dübendorf, Baar, Olten, Soleure, Neuchâtel, La Chaux-de-Fonds, Sion, Yverdon-les-Bains, Montreux, Vevey, Nyon, Renens, Morges, Bulle, Delémont, Martigny, Monthey, Bellinzone, Locarno et Mendrisio ne publient rien d'exploitable par quartier.",
 }
 
 
-def fetch(name, url, body=None):
+def fetch(name, url, body=None, accept=None):
     """Renvoie le chemin local du fichier ; le télécharge s'il n'est pas déjà dans le dossier."""
     path = os.path.join(DL, name)
     if os.path.exists(path):
         return path
     data = json.dumps(body).encode("utf-8") if body is not None else None
     headers = {"User-Agent": "Mozilla/5.0 (RegenVox, construction des panels)"}
+    if accept:
+        headers["Accept"] = accept
     if data:
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers)
@@ -545,13 +554,13 @@ def ajoute_ville(numero, quartiers, decoupage, etat):
     villes[str(numero)] = {"num": numero, "nom": vc["nom"], "canton": vc["canton"], "decoupage": decoupage, "etat": etat, "quartiers": quartiers}
 
 
-def quartier_cube(numero, code, nom, detail, cube, total_ville, etat, src, citation, sources, hyp, femmes_publiees, qualif="Quartier statistique", lieu="quartier"):
+def quartier_cube(numero, code, nom, detail, cube, total_ville, etat, src, citation, sources, hyp, femmes_publiees, qualif="Quartier statistique", lieu="quartier", note_femmes=None):
     """Panel d'un quartier à partir de son tableau âge × nationalité × sexe (publié ou estimé, voir hyp)."""
     vc, vp = ville(numero)
     total, etr = somme(cube), somme(cube, nat="ETR")
     n16, tranches, structure = resume(cube)
     fem = somme(cube, 18, sexe="F") / somme(cube, 18)
-    src_fem = src + (" (18 ans et plus)" if femmes_publiees else " (18 ans et plus, estimation : la ville ne publie pas le sexe par quartier ; structure de la commune, OFS STATPOP 2025)")
+    src_fem = src + (" (18 ans et plus)" if femmes_publiees else f" (18 ans et plus, estimation : {note_femmes or 'la ville ne publie pas le sexe par quartier'} ; structure de la commune, OFS STATPOP 2025)")
     contexte = [
         f"{lieu[0].upper() + lieu[1:]} {nom} ({vc['nom']}) : {milliers(round(total))} habitants ({etat}), dont {pct(etr / total)} % de nationalité étrangère ({citation}).",
         f"Âges dans le {lieu} : {pct(somme(cube, 0, 19) / total)} % de moins de 20 ans, {pct(somme(cube, 20, 39) / total)} % de 20 à 39 ans, {pct(somme(cube, 40, 64) / total)} % de 40 à 64 ans, {pct(somme(cube, 65, 79) / total)} % de 65 à 79 ans, {pct(somme(cube, 80) / total)} % de 80 ans et plus (même source{'' if 'estim' not in citation else ', estimation pour les âges que la ville ne détaille pas'}).",
@@ -652,7 +661,7 @@ for code in range(1, 33):
     ]
     qs_be[str(code)] = quartier_cube(BE_NUM, str(code), nom, "statistischer Bezirk", cube, TOTAL_BE, "fin 2025", src_be,
                                      "statistique de la Ville de Berne, fin 2025, croisements estimés",
-                                     [{"label": src_be, "url": BE_PAGE}], hyp, True)
+                                     [{"label": src_be, "url": BE_PAGE}], hyp, False, note_femmes="le sexe est publié par quartier pour tous âges, pas pour les adultes")
 ajoute_ville(BE_NUM, qs_be, f"{len(qs_be)} quartiers statistiques (statistische Bezirke) d'au moins {QUARTIER_MIN} habitants", "fin 2025")
 
 # Winterthur : âge par 5 ans et nombre de Suisses par quartier ; pas de sexe ; quelques classes d'âge masquées (petits effectifs).
@@ -716,6 +725,49 @@ for q in quartiers_wi:
                                 "statistique de la Ville de Winterthur, 31.12.2025, croisements estimés",
                                 [{"label": src_wi, "url": u} for u in WI_PAGES[:1]] + [{"label": "Stadt Winterthur : nationalités par quartier (jeu 2604)", "url": WI_PAGES[1]}, {"label": "Stadt Winterthur : habitants par quartier, mensuel (jeu 2702)", "url": WI_PAGES[2]}], hyp, False)
 ajoute_ville(WI_NUM, qs_wi, f"{len(qs_wi)} quartiers statistiques d'au moins {QUARTIER_MIN} habitants (Stadt Winterthur)", "31 décembre 2025")
+
+
+# Lucerne, Bienne, Lugano : statistique des villes de l'OFS (City Statistics) ; trois groupes d'âge, sexe et nationalité séparés.
+oc = {}
+with open(fetch("ofs_city_statistics_quartiers_2025.csv", OFS_CITY_API, accept="application/vnd.sdmx.data+csv;labels=both"), encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f):
+        raum = r["ID_RAUM: Quartiere von Schweizer Städten"]
+        code, nom = raum.split(": ", 1)
+        assert r["TIME_PERIOD: Time Period"] == "2025"
+        oc.setdefault(code, {"nom": nom})[r["ID_INDIC_DISPR: Variablen"].split(":")[0]] = r["OBS_VALUE"]
+src_oc = "OFS, City Statistics : qualité de vie dans les quartiers des villes, contexte démographique, population résidante permanente 2025 (DF_CITYSTAT_3)"
+for numero, vnom in OFS_CITY.items():
+    vc, _ = ville(numero)
+    assert vc["nom"] == vnom, vc["nom"]
+    codes = sorted(c for c in oc if c[:-3] == str(numero) and c[-3:] not in ("099", "999"))
+    graine = statpop_cube(numero)
+    total_ville = sum(int(oc[c]["DE1001V"]) for c in sorted(c for c in oc if c[:-3] == str(numero)))
+    qs = {}
+    for c in codes:
+        x = oc[c]
+        total = int(x["DE1001V"])
+        if total < QUARTIER_MIN:
+            continue
+        hommes, femmes = int(x["DE1002V"]), int(x["DE1003V"])
+        assert hommes + femmes == total, x["nom"]
+        # Effectifs entiers retrouvés à partir des parts et rapports publiés en pleine précision.
+        suisses = float(x["DE2001I"]) * total / 100
+        adultes = total / (1 + float(x["DE1059I"]) / 100 + float(x["DE1060I"]) / 100)
+        jeunes, ages = float(x["DE1059I"]) * adultes / 100, float(x["DE1060I"]) * adultes / 100
+        for v in (suisses, adultes, jeunes, ages):
+            assert abs(v - round(v)) < 1e-6, (x["nom"], v)
+        groupes = {"0-19": round(jeunes), "20-64": round(adultes), "65+": round(ages)}
+        assert sum(groupes.values()) == total, x["nom"]
+        groupe = lambda k: "0-19" if k[0] < 20 else "20-64" if k[0] < 65 else "65+"
+        cube = calage(graine, [(groupe, groupes), (lambda k: k[1], {"CH": round(suisses), "ETR": total - round(suisses)}),
+                               (lambda k: k[2], {"H": hommes, "F": femmes})])
+        hyp = [
+            f"Tranches d'âge du panel, part d'étrangers par tranche, part de femmes adultes et effectifs du panel ciblé : estimations. L'OFS publie par quartier trois groupes d'âge (moins de 20 ans, 20 à 64, 65 ans et plus), le nombre d'hommes et de femmes et la part de Suisses, chacun à part ; {ESTIMATION}.",
+        ]
+        qs[c] = quartier_cube(numero, c, x["nom"], "quartier de la statistique des villes de l'OFS", cube, total_ville, "2025", src_oc,
+                              "statistique des villes de l'OFS, 2025, croisements estimés", [{"label": src_oc + ", licence ouverte avec mention de la source", "url": OFS_CITY_PAGE}], hyp, False,
+                              note_femmes="le sexe est publié par quartier pour tous âges, pas pour les adultes")
+    ajoute_ville(numero, qs, f"{len(qs)} quartiers d'au moins {QUARTIER_MIN} habitants (OFS, statistique des villes)", "2025")
 
 out = {"genere_le": datetime.date.today().isoformat(), "villes": villes, "non_retenues": NON_RETENUES}
 chemin = os.path.join(ROOT, "data", "quartiers_ch.json")
