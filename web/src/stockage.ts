@@ -310,7 +310,9 @@ export function lireCleMemorisee(): CleApi | null {
     if (!brut) return null
     const v: unknown = JSON.parse(brut)
     if (!estObjet(v) || typeof v.cle !== 'string' || !v.cle) return null
-    if (v.fournisseur !== 'anthropic' && v.fournisseur !== 'mistral' && v.fournisseur !== 'openai' && v.fournisseur !== 'autre' && v.fournisseur !== 'regenvox') return null
+    // « Autres modèles » n'est plus proposé (03.12.2026) : une clé mémorisée pour ces services est ignorée (pas effacée),
+    // sinon « Reprendre » relancerait la simulation chez eux sans passer par le formulaire.
+    if (v.fournisseur !== 'anthropic' && v.fournisseur !== 'mistral' && v.fournisseur !== 'openai' && v.fournisseur !== 'regenvox') return null
     const cle: CleApi = { fournisseur: v.fournisseur as Fournisseur, cle: v.cle }
     if (typeof v.adresse === 'string') cle.adresse = v.adresse
     if (estObjet(v.modeles) && typeof v.modeles.rapide === 'string' && typeof v.modeles.analyse === 'string') cle.modeles = { rapide: v.modeles.rapide, analyse: v.modeles.analyse }
