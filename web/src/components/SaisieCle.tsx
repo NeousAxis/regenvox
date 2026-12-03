@@ -231,7 +231,10 @@ export default function SaisieCle({ etat, abonnement, offre, modifier, verificat
     { code: 'anthropic', nom: 'cle.anthropic', desc: 'cle.anthropic.desc' },
     { code: 'openai', nom: 'cle.openai', desc: 'cle.openai.desc' },
     { code: 'mistral', nom: 'cle.mistral', desc: 'cle.mistral.desc' },
-    { code: 'autre', nom: 'cle.autre', desc: 'cle.autre.desc' },
+    // « Autres modèles » (DeepSeek, Qwen, OpenRouter...) retiré le 03.12.2026 : RegenVox ne conseille que des modèles
+    // éprouvés en conditions réelles, et Kimi, seul essayé, a demandé plus d'une heure. Le moteur garde ce chemin :
+    // remettre cette ligne suffit à le rouvrir.
+    // { code: 'autre', nom: 'cle.autre', desc: 'cle.autre.desc' },
   ]
   const carte = (f: Choix, premier: boolean, groupe = 'fournisseur') => {
     const coche = f.code === 'perso' ? perso : etat.fournisseur === f.code

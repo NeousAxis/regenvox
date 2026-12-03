@@ -56,6 +56,7 @@ async function clientAppel(cle: CleApi, projet?: string): Promise<Appel> {
   if (cle.fournisseur === "autre") {
     if (!cle.adresse || !cle.modeles) throw new Error("Service ou modèles non choisis.");
     const { adresse, modeles } = cle;
+    if (NON_PROPOSES.test(adresse) || NON_PROPOSES.test(modeles.rapide) || NON_PROPOSES.test(modeles.analyse)) throw new Error("Kimi (Moonshot AI) n'est pas proposé : une simulation y dure plus d'une heure. Choisissez un autre mode de lancement.");
     // Les habitants simulés (nombreux appels courts) prennent le modèle rapide, les analyses le plus capable. Au premier
     // refus 429 (compte limité à un appel à la fois, comme Kimi), les appels passent un par un (limiteurCompatible).
     return limiteurCompatible((r: Requete) => appelCompatible(adresse, cle.cle, r.model === "haiku" ? modeles.rapide : modeles.analyse, r));
